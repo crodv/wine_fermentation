@@ -1,0 +1,402 @@
+% Resultados de 16_3_clean_figures: quimica fija y gas recalibrado.
+\clearpage
+\section{Calibraci\'on y evaluaci\'on experimental del modelo}
+\label{sec:c4-calibracion-resultados}
+
+La identificaci\'on de los par\'ametros se organiz\'o en dos etapas.
+Primero se ajust\'o la cin\'etica con las mediciones de biomasa,
+nitr\'ogeno, glucosa, fructosa y etanol de LAB004--009. Luego,
+manteniendo esa qu\'imica y la regla de crecimiento por az\'ucar
+disponible, se recalibr\'o la capa de di\'oxido de carbono con
+LAB019--021. Los papeles de cada conjunto se distinguen por la
+variable evaluada: las mediciones qu\'imicas posteriores al inicio
+de LAB019--021 no intervienen en el ajuste qu\'imico, aunque sus
+mediciones de flujo s\'i determinan los par\'ametros de gas.
+LAB016--018 y LAB022--024 se reservan para evaluar el flujo sin
+reajustar esos par\'ametros.
+
+\subsection{Ajuste de los par\'ametros qu\'imicos}
+
+Se utilizaron 283 observaciones posteriores al inicio de los seis
+lotes LAB004--009: 64 de biomasa viable, 47 de nitr\'ogeno, 73 de
+glucosa, 73 de fructosa y 26 de etanol. Las concentraciones
+iniciales son entradas del modelo y no aportan residuos al ajuste.
+El objetivo qu\'imico corresponde a
+\begin{equation}
+ J_{\mathrm{q}}(\boldsymbol{\theta})=
+ \frac{1}{283}\sum_{b,s,i}
+ \left[\frac{\widehat y_{b,s}(t_i;\boldsymbol{\theta})-y_{b,s,i}}
+ {\sigma_s(y_{b,s,i})}\right]^2,
+ \label{eq:c4-objetivo-quimico}
+\end{equation}
+donde la suma recorre las observaciones disponibles de cada lote
+\(b\), especie \(s\) e instante \(t_i\). Las escalas utilizadas,
+con todas las concentraciones en \(\mathrm{g/L}\), son
+\begin{equation}
+ \begin{aligned}
+ \sigma_X&=\max(0{,}06,0{,}08|X_{v,\mathrm{obs}}|),\\
+ \sigma_N&=\max(0{,}012,0{,}08|N_{\mathrm{obs}}|),\\
+ \sigma_G&=\max(2{,}5,0{,}025|G_{\mathrm{obs}}|),\\
+ \sigma_F&=\max(2{,}5,0{,}025|F_{\mathrm{obs}}|),\\
+ \sigma_E&=\max(2,0{,}025|E_{\mathrm{obs}}|).
+ \end{aligned}
+ \label{eq:c4-escalas-calibracion}
+\end{equation}
+Estas escalas definen ponderaciones emp\'iricas; no se interpretan
+como desviaciones est\'andar determinadas experimentalmente.
+El az\'ucar total \(G+F\) se presenta como comprobaci\'on adicional,
+pero no se suma al objetivo porque glucosa y fructosa ya est\'an
+incluidas por separado.
+
+Las observaciones de nitr\'ogeno de hasta
+\(20\,\mathrm{mg\,N/L}\) se llevaron a cero y se excluyeron las
+posteriores a doce horas despu\'es del agotamiento observado.
+En LAB006 se llev\'o a cero la lectura de
+\(27\,\mathrm{mg\,N/L}\) a las 122 horas y se excluyeron los
+valores posteriores a 134 horas. Se conserv\'o el nitr\'ogeno
+inicial medido. En LAB004 y LAB005 se emplearon los recuentos
+iniciales corregidos de 10,75 y 11,25 millones de c\'elulas
+viables por mililitro, respectivamente; con la conversi\'on de
+30 pg por c\'elula corresponden a 0,3225 y
+\(0{,}3375\,\mathrm{g/L}\). Los pulsos de nitr\'ogeno se
+incorporaron como saltos, comparando una muestra coincidente con
+el pulso con el estado inmediatamente anterior a la adici\'on.
+
+El ajuste se realiz\'o mediante m\'inimos cuadrados con ocho
+par\'ametros libres, cotas positivas y dos condiciones de partida
+en coordenadas logar\'itmicas. Se conserv\'o el vector de menor
+objetivo. Ese vector se transfiri\'o al modelo que permite el
+crecimiento mientras quede glucosa o fructosa, sin un nuevo
+ajuste qu\'imico. En LAB004--009 ambas reglas conservan el mismo
+objetivo, \(J_{\mathrm{q}}=4{,}7155\). Las figuras siguientes
+utilizan exclusivamente la regla por az\'ucar disponible.
+
+\subsection{Recalibraci\'on de la capa de di\'oxido de carbono}
+
+La producci\'on de gas se obtiene de la qu\'imica simulada:
+\begin{equation}
+ q_{\mathrm{prod}}=
+ \left(\frac{\mu}{12{,}72}+\frac{\beta_G+\beta_F}{1{,}05}\right)X_v.
+ \label{eq:c4-produccion-co2-cal}
+\end{equation}
+Los factores 12,72 y 1,05 convierten, respectivamente, la formaci\'on
+de biomasa y la producci\'on de etanol en la producci\'on de
+di\'oxido de carbono utilizada por la implementaci\'on.
+Se conserva una activaci\'on gradual de esta fuente entre 5 y
+\(10\,\mathrm{g/L}\) de az\'ucar consumida. Si
+\(z=\min(1,\max(0,[(G_0+F_0)-(G+F)-5]/5))\), entonces
+\(A=3z^2-2z^3\) y \(q_{\mathrm{ef}}=Aq_{\mathrm{prod}}\).
+El crecimiento que contribuye a la fuente sigue la misma regla
+de disponibilidad de az\'ucar que los balances qu\'imicos.
+
+Se utiliza la correlaci\'on de solubilidad reproducida por Liger-Belair y colaboradores~\cite{ligerbelair2023}:
+\begin{equation}
+ C_{\mathrm{sat}}=3{,}295\exp\!\left[
+ (7\times10^{-5}a-0{,}02905)T_C-0{,}0179a-0{,}00111S\right]
+ p_{\mathrm{CO_2}},
+ \label{eq:c4-saturacion-co2-cal}
+\end{equation}
+donde \(T_C\) es la temperatura en grados Celsius,
+\(S=G+F\) se expresa en \(\mathrm{g/L}\),
+\(a=E/7{,}8924\) es el porcentaje volum\'etrico de etanol y
+\(p_{\mathrm{CO_2}}=1\,\mathrm{bar}\) es una hip\'otesis fija.
+La aplicaci\'on de esta correlaci\'on al mosto en fermentaci\'on
+constituye una extrapolaci\'on. Se utilizan el etanol y los
+az\'ucares simulados, junto con la temperatura experimental.
+
+La capa de transferencia implementada es una adaptaci\'on del
+modelo y no se atribuye a la correlaci\'on anterior. Para una
+concentraci\'on disuelta \(C_d\), se define
+\begin{align}
+ r_{\mathrm{abs}}&=\min\{q_{\mathrm{ef}},
+                     k_La\max(C_{\mathrm{sat}}-C_d,0)\},\\
+ r_{\mathrm{des}}&=k_La\max(C_d-C_{\mathrm{sat}},0),\\
+ \frac{dC_d}{dt}&=r_{\mathrm{abs}}-r_{\mathrm{des}},
+ \qquad C_d(0)=0,\\
+ q_{\mathrm{gas}}&=q_{\mathrm{ef}}-\frac{dC_d}{dt},\qquad
+ \widehat q=g\,q_{\mathrm{gas}}.
+ \label{eq:c4-transferencia-co2-cal}
+\end{align}
+La ganancia \(g\) relaciona la salida del balance con la
+observaci\'on; no forma parte del balance de masa del dep\'osito
+disuelto. El coeficiente \(k_La\) es efectivo dentro de esta
+formulaci\'on y no una medici\'on independiente de transferencia.
+
+Se ajustaron \(k_La\) y \(g\) con las medianas horarias del
+flujo de LAB019--021, manteniendo igual peso por lote:
+\begin{equation}
+ J_{\mathrm{gas}}(k_La,g)=\frac{1}{3}
+ \sum_{b\in\{019,020,021\}}\frac{1}{n_b}
+ \sum_{i=1}^{n_b}[\widehat q_b(t_i;k_La,g)-q_{b,i}]^2.
+ \label{eq:c4-objetivo-gas}
+\end{equation}
+La b\'usqueda explor\'o 65 puntos equiespaciados en el logaritmo
+de \(k_La\), incorpor\'o el valor previo y refin\'o los m\'inimos
+locales del perfil. Para cada \(k_La\) se calcul\'o la ganancia
+\'optima anal\'itica, restringida a sus cotas. Se mantuvieron las
+condiciones iniciales, las nutriciones y las retiradas de volumen.
+La conversi\'on del instrumento conserva el rango confirmado de
+0--50 SCCM, la calibraci\'on con aire y el factor de correcci\'on
+para di\'oxido de carbono de 0,74. La ganancia ajustada \(g\) es
+un par\'ametro distinto de ese factor instrumental.
+
+\subsection{Figuras de calibraci\'on y evaluaci\'on}
+
+Cada panel contiene una \'unica predicci\'on, las muestras y el
+RMSE expresado en las unidades de la variable:
+\begin{equation}
+ \mathrm{RMSE}_{b,s}=\sqrt{\frac{1}{n_{b,s}}
+ \sum_i[\widehat y_{b,s}(t_i)-y_{b,s,i}]^2}.
+ \label{eq:c4-rmse-figuras}
+\end{equation}
+Los puntos iniciales qu\'imicos se muestran con el mismo s\'imbolo
+que las muestras posteriores, pero no intervienen en el RMSE.
+Las l\'ineas verticales punteadas se\~nalan las nutriciones.
+El RMSE f\'isico de cada panel no equivale al objetivo qu\'imico
+ponderado de la ecuaci\'on~\eqref{eq:c4-objetivo-quimico}.
+
+Se presentan primero las trayectorias de calibraci\'on qu\'imica
+de LAB004--009 y luego las de evaluaci\'on qu\'imica de
+LAB019--021. En estos \'ultimos, las muestras posteriores al
+inicio no se usaron para estimar los par\'ametros qu\'imicos ni
+como entradas de sus trayectorias. A continuaci\'on se separan
+las figuras de calibraci\'on y de evaluaci\'on de gas. En
+LAB022--024 el flujo se compara en ventanas de 30 minutos y
+se conservan los intervalos sin observaciones v\'alidas.
+Los datos de evaluaci\'on de gas no seleccionan sus par\'ametros.
+
+\clearpage
+\begin{figure}[H]
+  \centering
+  \setstretch{1}
+  \includegraphics[width=\textwidth]{fig/calibracion_16_3/quimica_cal_X.pdf}
+  \caption{Calibraci\'on qu\'imica de biomasa viable en LAB004--009.}
+  \label{fig:c4-quimica-cal-X}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \setstretch{1}
+  \includegraphics[width=\textwidth]{fig/calibracion_16_3/quimica_cal_N.pdf}
+  \caption{Calibraci\'on qu\'imica de nitr\'ogeno asimilable en LAB004--009.}
+  \label{fig:c4-quimica-cal-N}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+  \centering
+  \setstretch{1}
+  \includegraphics[width=\textwidth]{fig/calibracion_16_3/quimica_cal_G.pdf}
+  \caption{Calibraci\'on qu\'imica de glucosa en LAB004--009.}
+  \label{fig:c4-quimica-cal-G}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \setstretch{1}
+  \includegraphics[width=\textwidth]{fig/calibracion_16_3/quimica_cal_F.pdf}
+  \caption{Calibraci\'on qu\'imica de fructosa en LAB004--009.}
+  \label{fig:c4-quimica-cal-F}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+  \centering
+  \setstretch{1}
+  \includegraphics[width=\textwidth]{fig/calibracion_16_3/quimica_cal_GF.pdf}
+  \caption{Calibraci\'on qu\'imica de az\'ucar total en LAB004--009.}
+  \label{fig:c4-quimica-cal-GF}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \setstretch{1}
+  \includegraphics[width=\textwidth]{fig/calibracion_16_3/quimica_cal_E.pdf}
+  \caption{Calibraci\'on qu\'imica de etanol en LAB004--009.}
+  \label{fig:c4-quimica-cal-E}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+  \centering
+  \setstretch{1}
+  \includegraphics[width=\textwidth]{fig/calibracion_16_3/quimica_holdout_X.pdf}
+  \caption{Evaluaci\'on qu\'imica de biomasa viable en LAB019--021, sin reajuste con sus muestras posteriores al inicio.}
+  \label{fig:c4-quimica-holdout-X}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \setstretch{1}
+  \includegraphics[width=\textwidth]{fig/calibracion_16_3/quimica_holdout_N.pdf}
+  \caption{Evaluaci\'on qu\'imica de nitr\'ogeno asimilable en LAB019--021, sin reajuste con sus muestras posteriores al inicio.}
+  \label{fig:c4-quimica-holdout-N}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+  \centering
+  \setstretch{1}
+  \includegraphics[width=\textwidth]{fig/calibracion_16_3/quimica_holdout_G.pdf}
+  \caption{Evaluaci\'on qu\'imica de glucosa en LAB019--021, sin reajuste con sus muestras posteriores al inicio.}
+  \label{fig:c4-quimica-holdout-G}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \setstretch{1}
+  \includegraphics[width=\textwidth]{fig/calibracion_16_3/quimica_holdout_F.pdf}
+  \caption{Evaluaci\'on qu\'imica de fructosa en LAB019--021, sin reajuste con sus muestras posteriores al inicio.}
+  \label{fig:c4-quimica-holdout-F}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+  \centering
+  \setstretch{1}
+  \includegraphics[width=\textwidth]{fig/calibracion_16_3/quimica_holdout_GF.pdf}
+  \caption{Evaluaci\'on qu\'imica de az\'ucar total en LAB019--021, sin reajuste con sus muestras posteriores al inicio.}
+  \label{fig:c4-quimica-holdout-GF}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \setstretch{1}
+  \includegraphics[width=\textwidth]{fig/calibracion_16_3/quimica_holdout_E.pdf}
+  \caption{Evaluaci\'on qu\'imica de etanol en LAB019--021, sin reajuste con sus muestras posteriores al inicio.}
+  \label{fig:c4-quimica-holdout-E}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+  \centering
+  \setstretch{1}
+  \includegraphics[width=\textwidth]{fig/calibracion_16_3/co2_cal.pdf}
+  \caption{Calibraci\'on de la capa de CO$_2$ en LAB019--021 con la qu\'imica y regla actuales.}
+  \label{fig:c4-co2-cal}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \setstretch{1}
+  \includegraphics[width=\textwidth]{fig/calibracion_16_3/co2_holdout.pdf}
+  \caption{Evaluaci\'on de CO$_2$ en LAB016--018 y LAB022--024 con la misma pareja de par\'ametros, sin reajuste.}
+  \label{fig:c4-co2-holdout}
+\end{figure}
+
+\clearpage
+\subsection{Par\'ametros utilizados y resultados del ajuste}
+
+Las tablas siguientes registran los par\'ametros de las
+predicciones presentadas. Los valores qu\'imicos corresponden al
+vector ya descrito en la Tabla~\ref{tab:c4-parametros-gf}; no se
+modificaron durante la recalibraci\'on de gas. Se incluyen las
+cotas de los ocho par\'ametros libres para precisar el alcance
+del ajuste. Las temperaturas de referencia son las definidas
+en la Secci\'on~\ref{sec:modelo-biorreactor}.
+
+\begin{table}[H]
+\centering
+\caption{Par\'ametros qu\'imicos ajustados y cotas del ajuste.}
+\label{tab:c4-cal-libres}
+\small\setstretch{1.1}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcrrr}
+\hline
+S\'imbolo & Unidad & Valor & Inferior & Superior \\
+\hline
+\(\mu_0\) & \(\mathrm{h^{-1}}\) & \(0{,}086722\) & \(0{,}0500\) & \(1{,}0000\) \\
+\(\beta_{G0}\) & \(\mathrm{g\,E/(g\,X\,h)}\) & \(0{,}428291\) & \(0{,}1000\) & \(10{,}0000\) \\
+\(\beta_{F0}\) & \(\mathrm{g\,E/(g\,X\,h)}\) & \(0{,}593521\) & \(0{,}1000\) & \(10{,}0000\) \\
+\(K_{IG0}\) & \(\mathrm{g\,G/L}\) & \(80{,}490799\) & \(5{,}0000\) & \(1000{,}0000\) \\
+\(K_{IE0}\) & \(\mathrm{g\,E/L}\) & \(168{,}120412\) & \(5{,}0000\) & \(1000{,}0000\) \\
+\(Y_{X/N}\) & \(\mathrm{g\,X/g\,N}\) & \(5{,}272368\) & \(1{,}0000\) & \(100{,}0000\) \\
+\(Y_{E/G}\) & \(\mathrm{g\,E/g\,G}\) & \(0{,}459547\) & \(0{,}1000\) & \(0{,}5114\) \\
+\(Y_{E/F}\) & \(\mathrm{g\,E/g\,F}\) & \(0{,}510598\) & \(0{,}1000\) & \(0{,}5114\) \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Par\'ametros qu\'imicos conservados fijos.}
+\label{tab:c4-cal-fijos}
+\small\setstretch{1.1}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcr}
+\hline
+S\'imbolo & Unidad & Valor \\
+\hline
+\(K_{N0}\) & \(\mathrm{g\,N/L}\) & \(0{,}008258\) \\
+\(K_{G0}\) & \(\mathrm{g\,G/L}\) & \(4{,}400775\) \\
+\(K_{F0}\) & \(\mathrm{g\,F/L}\) & \(19{,}296084\) \\
+\(k_{D0}\) & \(\mathrm{h^{-1}}\) & \(0{,}000440\) \\
+\(Y_{X/G}\) & \(\mathrm{g\,X/g\,G}\) & \(0{,}966094\) \\
+\(Y_{X/F}\) & \(\mathrm{g\,X/g\,F}\) & \(1{,}109896\) \\
+\(m_0\) & \(\mathrm{g/(g\,X\,h)}\) & \(0{,}018339\) \\
+\hline
+\end{tabular}
+\end{table}
+
+\clearpage
+Los par\'ametros de gas recalibrados permanecen dentro de las
+cotas exploradas: \(0{,}001\le k_La\le20\,\mathrm{h^{-1}}\)
+y \(0{,}05\le g\le3\). La comparaci\'on anterior--recalibrado
+utiliza en ambos casos la misma qu\'imica actual; por tanto,
+a\'isla la actualizaci\'on de la pareja de gas y no un cambio
+adicional de las trayectorias qu\'imicas.
+
+\begin{table}[H]
+\centering
+\caption{Actualizaci\'on de los par\'ametros de la capa de CO$_2$.}
+\label{tab:c4-cal-gas}
+\small\setstretch{1.1}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcrrr}
+\hline
+Par\'ametro & Unidad & Anterior & Recalibrado & Cambio [\%] \\
+\hline
+\(k_La\) & \(\mathrm{h^{-1}}\) & \(0{,}150080\) & \(0{,}153002\) & \(1{,}947\) \\
+\(g\) & \(1\) & \(0{,}646064\) & \(0{,}644121\) & \(-0{,}301\) \\
+\hline
+\end{tabular}
+\end{table}
+
+El objetivo de gas disminuye de \(0{,}0186829113\) a
+\(0{,}0186818854\,\mathrm{[g/(L\,h)]^2}\), una mejora relativa
+de apenas \(0{,}00549\%\). El coeficiente \(k_La\) aumenta
+un \(1{,}947\%\) y la ganancia disminuye un
+\(0{,}301\%\). Las predicciones resultantes son muy cercanas
+a las obtenidas con la pareja anterior. La mejora del objetivo
+conjunto no exige que disminuya el RMSE de cada lote.
+
+\begin{table}[H]
+\centering
+\caption{RMSE de flujo de CO$_2$ antes y despu\'es de la recalibraci\'on, en \(\mathrm{g/(L\,h)}\).}
+\label{tab:c4-cal-rmse-gas}
+\small\setstretch{1.1}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrr}
+\hline
+Lote & Uso del flujo & \(n\) & Anterior & Recalibrado \\
+\hline
+LAB019 & Calibraci\'on & 166 & \(0{,}116474\) & \(0{,}116419\) \\
+LAB020 & Calibraci\'on & 172 & \(0{,}076002\) & \(0{,}075740\) \\
+LAB021 & Calibraci\'on & 166 & \(0{,}191589\) & \(0{,}191718\) \\
+LAB016 & Evaluaci\'on & 152 & \(0{,}133824\) & \(0{,}133697\) \\
+LAB017 & Evaluaci\'on & 141 & \(0{,}134853\) & \(0{,}135132\) \\
+LAB018 & Evaluaci\'on & 141 & \(0{,}124677\) & \(0{,}124829\) \\
+LAB022 & Evaluaci\'on & 378 & \(0{,}214105\) & \(0{,}214229\) \\
+LAB023 & Evaluaci\'on & 378 & \(0{,}152244\) & \(0{,}152739\) \\
+LAB024 & Evaluaci\'on & 378 & \(0{,}176514\) & \(0{,}176783\) \\
+\hline
+\end{tabular}
+\end{table}
+
+No se observa una mejora general en evaluaci\'on: el RMSE
+disminuye levemente en LAB016 y aumenta en los otros cinco lotes.
+La actualizaci\'on tiene poco efecto sobre las predicciones y no
+demuestra unicidad de los par\'ametros. La ganancia y el
+coeficiente efectivo pueden compensar errores de la producci\'on
+simulada; por ello deben considerarse tambi\'en las diferencias
+entre las trayectorias qu\'imicas y las muestras de LAB019--021.

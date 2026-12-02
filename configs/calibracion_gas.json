@@ -1,0 +1,21 @@
+{
+  "descripcion": "Ajuste de kLa y ganancia de la capa de CO₂ (gas.ajustar_gas) con la química fija, como en la memoria (cap. 4).",
+  "lotes": [
+    "LAB019",
+    "LAB020",
+    "LAB021"
+  ],
+  "observaciones": "LoteValidacion.co2: medianas horarias del flujo medido, hasta el horizonte de cada lote. El objetivo compara q_pred interpolado a esas horas, con igual peso por lote.",
+  "cotas": {
+    "kLa": [
+      0.001,
+      20.0
+    ],
+    "ganancia": [
+      0.05,
+      3.0
+    ]
+  },
+  "puntos_perfil_kla": 65,
+  "_origen_cotas": "Cotas de la recalibración de gas del 16_2/16_3 (GAS_BOUNDS)."
+}

@@ -1,0 +1,31 @@
+{
+  "descripcion": "Configuración del EKF de src/fermentacion/ekf.py. Los parámetros químicos, kLa, ganancia y D_theta se leen del archivo de parámetros de la calibración; aquí van solo los ajustes del filtro.",
+  "R": 0.00218,
+  "_origen_R": "Varianza de la medición del flujo medio de 30 min [(g/(L·h))²]. Valor heredado del repositorio anterior (EKF 04/11). No es una desviación estándar confirmada del instrumento.",
+  "P0": {
+    "X_sd_min": 0.03,
+    "X_sd_relativa": 0.2,
+    "N_sd": 0.015,
+    "G_var": 12.5,
+    "F_var": 37.5,
+    "GF_cov": -12.5,
+    "E_var": 4.0,
+    "Cd_var": 0.0,
+    "_origen": "Covarianza inicial heredada del repositorio anterior (EKF 04–21): sd de X = max(0,03; 0,2·X0) g/L, sd de N = 0,015 g/L, var G = 12,5, var F = 37,5, cov G–F = −12,5, var E = 4 (g/L)². Cd(0) = 0 sin incertidumbre."
+  },
+  "ventana_h": 0.5,
+  "ventanas_validas_consecutivas": 2,
+  "_regla_ventanas": "Se asimila la media de una ventana de 30 min si esa ventana y la anterior son válidas (variante sin umbral de flujo).",
+  "paso_prediccion_h": 0.08333333333333333,
+  "_paso_prediccion": "Intervalo de predicción. Cada intervalo recibe una perturbación independiente de (mu0, betaG0, betaF0) con covarianza D_theta; Q depende de este paso.",
+  "diferencias_finitas": {
+    "paso_relativo": 1e-4,
+    "escalas": [0.3, 0.25, 80.0, 80.0, 15.0, 0.2],
+    "_descripcion": "Jacobianos por diferencias finitas hacia adelante: paso = paso_relativo · escala del estado (X, N, G, F, E, Cd) y paso_relativo · valor del parámetro."
+  },
+  "tolerancias": {
+    "rtol": 1e-9,
+    "atol": 1e-11,
+    "_descripcion": "Tolerancias del integrador del modelo dentro del EKF; más estrictas que las de la simulación para que las diferencias finitas no recojan el error del integrador."
+  }
+}

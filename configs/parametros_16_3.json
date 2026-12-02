@@ -1,0 +1,80 @@
+{
+  "calibracion": "16_3",
+  "descripcion": "Calibración G/F 16_3, la de la ppt modeloykalman_16_3_gf_sinumbral. Se conserva para comparar con nuevas calibraciones. Valores copiados sin redondear desde las salidas ejecutadas del repositorio anterior.",
+  "quimica": {
+    "mu0": 0.08672190419703954,
+    "betaG0": 0.4282909568167695,
+    "betaF0": 0.5935206388397897,
+    "Kn0": 0.008257860224319971,
+    "Kg0": 4.400775419123265,
+    "Kf0": 19.296083508118652,
+    "Kig0": 80.49079852882808,
+    "Kie0": 168.1204117857583,
+    "Kd0": 0.00044,
+    "Yxn": 5.272367998666498,
+    "Yxg": 0.9660935553477866,
+    "Yxf": 1.1098958529485594,
+    "Yeg": 0.45954668102377283,
+    "Yef": 0.5105977085906764,
+    "m0": 0.0183385793928771,
+    "_origen": "Ajustada en el notebook 16_2 del repositorio anterior (salida 'PARÁMETROS QUÍMICOS COMPLETOS'); el 16_3 la hereda sin reajustar. En LAB004–009 ningún azúcar llega a cero mientras hay nitrógeno, así que la regla de crecimiento no cambia ese ajuste.",
+    "_libres_en_el_ajuste": [
+      "mu0",
+      "betaG0",
+      "betaF0",
+      "Kig0",
+      "Kie0",
+      "Yxn",
+      "Yeg",
+      "Yef"
+    ],
+    "_unidades_referencia": "K a 20 °C; mu0 a 26,85 °C (300 K); beta a 23 °C; K_N0 en kg/m3 a 20 °C"
+  },
+  "constantes_fijas": {
+    "Cde": 0.0415,
+    "Etd": 130000.0,
+    "R": 8.314,
+    "Eac": 59453.0,
+    "Eafe": 11000.0,
+    "EaKn": 46055.0,
+    "EaKg": 46055.0,
+    "EaKf": 46055.0,
+    "EaKig": 46055.0,
+    "EaKie": 46055.0,
+    "Eam": 37681.0,
+    "corte_azucar_mantencion_kg_m3": 1.0,
+    "_origen": "Repositorio anterior: src/wine_fermentation/model.py (FIXED_CONSTANTS); leyes térmicas de Zenteno 2010 / Boulton 1979"
+  },
+  "regla_crecimiento": {
+    "valor": "alguno_16_3",
+    "_descripcion": "El crecimiento sigue mientras quede glucosa o fructosa. Al agotarse un azúcar, el crecimiento solo descuenta su parte del otro (μ/Y_XF o μ/Y_XG), tal como en el 16_3. La regla 'alguno' de modelo.py corrige ese balance."
+  },
+  "gas_modelo": {
+    "kLa": 0.15300181745040242,
+    "ganancia": 0.6441209262660845,
+    "entrenamiento": [
+      "LAB019",
+      "LAB020",
+      "LAB021"
+    ],
+    "mse_entrenamiento": 0.018681885446682384,
+    "_origen": "Repositorio anterior: notebooks/16_3_clean_figures (GAS_RECALIBRATION_JSON); solo se reajustaron kLa y ganancia con la química fija"
+  },
+  "ekf": {
+    "D_theta_orden": [
+      "mu0",
+      "betaG0",
+      "betaF0"
+    ],
+    "D_theta_diagonal": [
+      1.040762545166232e-05,
+      0.0019662539007560815,
+      0.015309699658011832
+    ],
+    "_origen_D_theta": "Repositorio anterior: última salida de notebooks/diagnostics/zenteno_lab004_009_incertidumbre_exploratoria.ipynb (D_theta_Yef_fijo); calculada alrededor de la química del 16, no del 16_2/16_3"
+  },
+  "pendientes": [
+    "D_theta se calculó con la química del 16; se recalculará con la calibración nueva.",
+    "Fijar X0 de LAB023–024 (aquí: medición Oculyze de la muestra 01; la ppt usaba 0,225 sin origen documentado). G0, F0, N0 y E0 de LAB016–018 quedaron resueltos el 2026-12-02 (media de LAB019–021 en t = 0, configs/datos_validacion.json); la 16_3 usaba S0 = 172,5 g/L por densidad, N0 = 0,21433 g/L y E0 = 0."
+  ]
+}

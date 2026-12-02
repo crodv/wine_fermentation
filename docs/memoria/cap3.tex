@@ -1,0 +1,139 @@
+% Capitulo 3. Diagramas en docs/P&ID (generar_pid.py); PDF en fig/pid.
+\chapter{Instrumentaci\'on y control del biorreactor}
+\label{cap:instrumentacion}
+
+\section{Diagrama P\&ID y funcionamiento del biorreactor}
+\label{sec:pid}
+
+La plataforma experimental est\'a formada por tres fermentadores
+id\'enticos, F1, F2 y F3, que se operan en paralelo y comparten el
+sistema de agua de temperado. La Figura~\ref{fig:pid-f1} presenta el
+diagrama de tuber\'ias e instrumentaci\'on (P\&ID) de un fermentador,
+F1, junto con los equipos comunes a los tres. Los fermentadores F2 y F3
+se conectan a las mismas l\'ineas de agua en los puntos indicados en el
+diagrama, y el sistema completo se presenta en el
+Anexo~\ref{anx:pid-completo}. En la identificaci\'on de los equipos e
+instrumentos, el primer d\'igito del n\'umero indica la unidad a la que
+pertenecen: 1, 2 y 3 para los fermentadores F1, F2 y F3, 4 para los
+ba\~nos termostatizados y 5 para el sistema de trasvase entre ba\~nos.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig/pid/PID-001_F1_memoria.pdf}
+  \caption{Diagrama P\&ID del fermentador F1 y de los equipos comunes de
+  la planta. Las derivaciones hacia F2 y F3 se indican sobre las l\'ineas
+  de agua.}
+  \label{fig:pid-f1}
+\end{figure}
+
+\subsection{Fermentador}
+
+Cada fermentador (R-100 en la Figura~\ref{fig:pid-f1}) es un recipiente
+de vidrio borosilicato de 2~L con chaqueta, que contiene el mosto
+durante la fermentaci\'on. Por la chaqueta circula agua fr\'ia o
+caliente para regular la temperatura del mosto. Por la parte superior
+del recipiente sale el CO$_2$ producido por la fermentaci\'on y entra la
+soluci\'on de nutrientes.
+
+\subsection{Circuito de agua de temperado}
+
+El agua de temperado proviene de dos ba\~nos termostatizados JeioTech
+RW-1025G de 10~L: un ba\~no fr\'io (E-401) y un ba\~no caliente
+(E-402). Cada ba\~no regula su propia temperatura con su controlador
+interno (TIC-401 y TIC-402), sin conexi\'on con el sistema de control de
+la planta. En los \'ultimos lotes, los ba\~nos se operaron a
+10~$^{\circ}$C y 27~$^{\circ}$C, respectivamente.
+
+La bomba interna de cada ba\~no (P-401 y P-402) impulsa el agua por un
+anillo de tuber\'ia de PVC de 20~$\times$~2,8~mm, formado por una l\'inea
+de suministro y una l\'inea de retorno. Las l\'ineas de suministro
+recorren los fermentadores desde F3 hasta F1 y terminan en una v\'alvula
+de purga (HV-403 en el anillo fr\'io y HV-404 en el caliente), que las
+une con la l\'inea de retorno. La purga se abre solo al purgar el
+anillo, antes de iniciar una fermentaci\'on; durante la operaci\'on
+permanece cerrada, de modo que el agua de suministro llega a cada
+fermentador y vuelve al ba\~no a trav\'es de su chaqueta.
+
+Cada fermentador se conecta a las cuatro l\'ineas mediante mangueras con
+v\'alvulas manuales (HV-111 a HV-114 en F1), que permanecen abiertas
+durante la operaci\'on y se cierran solo al purgar. Las mangueras llegan
+a una caja con cuatro v\'alvulas solenoides ON/OFF: TV-101C1 y TV-101C2
+en la entrada y la salida del agua caliente, y TV-101F1 y TV-101F2 en la
+entrada y la salida del agua fr\'ia. Las dos entradas se unen en una T
+que alimenta la conexi\'on inferior de la chaqueta, y la conexi\'on
+superior de la chaqueta vuelve por otra T hacia las dos salidas. Las
+solenoides se accionan por parejas: al abrir la pareja caliente, el agua
+del ba\~no caliente circula por la chaqueta y vuelve a ese ba\~no; al
+abrir la pareja fr\'ia ocurre lo mismo con el ba\~no fr\'io. El sistema
+de control nunca abre ambas parejas al mismo tiempo, y con las dos
+cerradas el agua de la chaqueta no se renueva.
+
+\subsection{Lazo de control de temperatura}
+
+La temperatura del mosto se mide con un sensor digital DS18B20 (TT-101)
+sumergido en el fermentador. La Raspberry Pi lee la medici\'on y ejecuta
+el controlador de temperatura (TIC-101) dentro de la interfaz de
+supervisi\'on. La salida del controlador act\'ua sobre dos canales de
+un m\'odulo de ocho rel\'es de estado s\'olido: TY-101C energiza la
+pareja de solenoides caliente y TY-101F, la pareja fr\'ia. Cada canal
+alimenta en paralelo las dos solenoides de su pareja, por lo que los
+tres fermentadores ocupan seis de los ocho canales del m\'odulo.
+
+El control implementado es de tipo ON/OFF con banda alrededor del valor
+de referencia. Cuando la temperatura del mosto supera la referencia m\'as
+la banda, se abre la pareja fr\'ia; cuando cae bajo la referencia menos
+la banda, se abre la pareja caliente; y dentro de la banda ambas parejas
+permanecen cerradas. El dise\~no del control de temperatura se describe
+en la Secci\'on~\ref{sec:control-temperatura}.
+
+\subsection{Medici\'on del flujo de CO$_2$}
+
+El CO$_2$ que sale del fermentador pasa por un caudal\'imetro m\'asico
+t\'ermico (FIT-102) con indicador local, de rango 0--50~SCCM y calibrado
+con aire. El caudal\'imetro entrega una se\~nal de 4--20~mA que la
+Raspberry Pi adquiere, registra y muestra en la interfaz (FI-102). El
+acondicionamiento de esta se\~nal, su conversi\'on a flujo de CO$_2$ y su
+filtrado se describen en las Secciones~\ref{sec:sensores}
+y~\ref{sec:senal-co2}.
+
+\subsection{Adici\'on de nutrientes}
+
+La soluci\'on de nutrientes se almacena en un recipiente (TK-104) y se
+agrega al mosto con una bomba perist\'altica (P-103), accionada por un
+motor paso a paso y su driver (KY-103). La adici\'on se programa en la
+interfaz (KC-103): la bomba funciona a una velocidad fija durante el
+tiempo definido en el calendario de nutrici\'on, o en forma manual desde
+la interfaz. La planificaci\'on de la adici\'on de YAN se describe en la
+Secci\'on~\ref{sec:adicion-yan}.
+
+\subsection{Control de nivel de los ba\~nos}
+
+Durante la operaci\'on se observ\'o que el nivel del ba\~no fr\'io
+aumenta mientras el del ba\~no caliente disminuye. Para
+mantener ambos niveles se incorpor\'o un sistema de trasvase
+independiente de la Raspberry Pi, formado por un flotador en cada ba\~no
+(LSL-501A y LSL-501B), un controlador basado en un microcontrolador
+ESP32 (LC-501) y una bomba perist\'altica reversible (P-501) accionada
+por un motor paso a paso y su driver (LY-501). Cuando un flotador indica
+nivel bajo, la bomba traslada agua desde el otro ba\~no hasta recuperar
+el nivel.
+
+% Secciones del capitulo pendientes de redactar. Las etiquetas permiten
+% referenciarlas desde la Seccion 3.1.
+\section{Sensores: acondicionamiento y calibraci\'on}
+\label{sec:sensores}
+
+\section{Actuadores: acondicionamiento y calibraci\'on}
+\label{sec:actuadores}
+
+\section{Procesamiento de la se\~nal de CO$_2$}
+\label{sec:senal-co2}
+
+\section{Plataforma Raspberry Pi y tarjetas de entrada y salida}
+\label{sec:raspberry}
+
+\section{Adici\'on de YAN por curva caracter\'istica}
+\label{sec:adicion-yan}
+
+\section{Dise\~no y control de temperatura por alcance dividido}
+\label{sec:control-temperatura}

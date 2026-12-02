@@ -1,0 +1,153 @@
+"""Pruebas internas de la capa de CO₂ y del EKF.
+
+No comparan con resultados del repositorio anterior: comprueban que el código
+cumple sus propias ecuaciones (balances, casos límite, coherencia con el modelo
+en lazo abierto y recuperación de un estado conocido en un caso sintético).
+"""
+from dataclasses import replace
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from fermentacion import ekf, gas, modelo
+
+RAIZ = Path(__file__).resolve().parents[1]
+PARAMETROS = RAIZ / "configs/parametros_16_3.json"
+THETA, _ = modelo.cargar_parametros(PARAMETROS)
+GAS = gas.cargar_gas(PARAMETROS)
+CONFIG = ekf.cargar_configuracion(RAIZ / "configs/ekf.json", PARAMETROS)
+
+
+def lote_sintetico(x0=.3, horizonte=60.):
+    tiempo = np.arange(0., horizonte + 1e-9, 1 / 12)
+    return modelo.Lote("sintetico", "SYN_GAS", tiempo, np.full(len(tiempo), 22.), ((30., .05),),
+                       {e: np.full(len(tiempo), np.nan) for e in modelo.ESTADOS},
+                       dict(X=x0, N=.2, G=100., F=100., E=0.))
+
+
+@pytest.fixture(scope="module")
+def simulacion():
+    lote = lote_sintetico()
+    return lote, gas.simular(lote, THETA, GAS)
+
+
+# --- Capa de CO₂ -------------------------------------------------------------
+
+def test_activacion():
+    np.testing.assert_allclose(gas.activacion([0., 5., 7.5, 10., 20.]), [0., 0., .5, 1., 1.])
+
+
+def test_intercambio():
+    # Bajo saturación, una fuente pequeña se disuelve completa.
+    acumulacion, q_gas = gas.intercambio(.1, cd=1., csat=1.5, kla=.5)
+    assert acumulacion == pytest.approx(.1) and q_gas == pytest.approx(0.)
+    # Bajo saturación, con fuente grande, solo se disuelve kLa·(Csat − Cd).
+    acumulacion, q_gas = gas.intercambio(.5, cd=1., csat=1.5, kla=.5)
+    assert acumulacion == pytest.approx(.25) and q_gas == pytest.approx(.25)
+    # Sobre saturación sale toda la fuente más el exceso.
+    acumulacion, q_gas = gas.intercambio(.2, cd=2., csat=1.5, kla=.5)
+    assert acumulacion == pytest.approx(-.25) and q_gas == pytest.approx(.45)
+
+
+def test_fuente_sin_azucar_es_cero():
+    assert gas.fuente(THETA, 22., [1., .1, 0., 0., 80.], 200.) == 0.
+
+
+def test_fuente_con_un_azucar_incluye_crecimiento():
+    y = [1., .1, 0., 30., 60.]
+    q = modelo.tasas(THETA, 22., *y)
+    esperado = (q["mu"] / gas.Y_X_CO2 + (q["beta_g"] + q["beta_f"]) / gas.Y_E_CO2) * y[0]
+    assert gas.fuente(THETA, 22., y, 200.) == pytest.approx(esperado, rel=1e-12)
+
+
+def test_quimica_igual_al_modelo(simulacion):
+    lote, tabla = simulacion
+    sola = modelo.simular(lote, THETA)
+    for estado, tolerancia in zip(modelo.ESTADOS, (1e-4, 1e-5, 5e-3, 5e-3, 5e-3)):
+        np.testing.assert_allclose(tabla[estado], sola[estado], atol=tolerancia)
+
+
+def test_balance_de_co2(simulacion):
+    _, tabla = simulacion
+    t = tabla.index.to_numpy()
+    producido = np.r_[0., np.cumsum(np.diff(t) * (tabla.q_ef.to_numpy()[1:] + tabla.q_ef.to_numpy()[:-1]) / 2)]
+    np.testing.assert_allclose(tabla.Cd + tabla.I, producido, rtol=2e-3, atol=2e-3)
+    assert tabla.Cd.max() > 0 and (tabla.q_gas >= -1e-12).all()
+
+
+def test_medias_de_ventana(simulacion):
+    _, tabla = simulacion
+    fines = np.arange(.5, 60.01, .5)
+    medias = gas.medias_ventana(tabla, GAS, fines)
+    t, q = tabla.index.to_numpy(), tabla.q_pred.to_numpy()
+    for fin in fines[[20, 60, 100]]:
+        dentro = (t >= fin - .5 - 1e-9) & (t <= fin + 1e-9)
+        assert medias[fin] == pytest.approx(np.trapz(q[dentro], t[dentro]) / .5, rel=5e-3, abs=1e-4)
+
+
+def test_ajuste_de_gas_recupera_parametros():
+    lote = lote_sintetico(horizonte=80.)
+    verdadero = gas.ParametrosGas(.3, .7)
+    tabla = gas.simular(lote, THETA, verdadero)
+    horas = np.arange(1., 80., 1.)
+    obs = pd.Series(np.interp(horas, tabla.index, tabla.q_pred), index=horas)
+    ajustado, mse = gas.ajustar_gas([lote], [obs], THETA, "alguno",
+                                    dict(kLa=(.01, 5.), ganancia=(.05, 3.)), puntos=17, verbose=False)
+    assert ajustado.kla == pytest.approx(.3, rel=1e-3)
+    assert ajustado.ganancia == pytest.approx(.7, rel=1e-3)
+    assert mse < 1e-10
+
+
+# --- EKF ---------------------------------------------------------------------
+
+def ventanas_desde(tabla, horizonte, validas=True):
+    fines = np.arange(.5, horizonte + 1e-9, .5)
+    return pd.DataFrame(dict(flujo=gas.medias_ventana(tabla, GAS, fines).to_numpy(),
+                             valida=validas), index=fines)
+
+
+def test_regla_de_ventanas():
+    v = pd.DataFrame(dict(valida=[True, True, False, True, True, True]))
+    np.testing.assert_array_equal(ekf.ventanas_asimilables(v, 2), [False, True, False, False, True, True])
+
+
+def test_jacobiano_contra_diferencias_centrales(simulacion):
+    lote, tabla = simulacion
+    p = ekf._Prediccion(lote, THETA, GAS, "alguno", CONFIG)
+    z = np.r_[tabla.loc[20., list(modelo.ESTADOS) + ["Cd"]].to_numpy(), 0.]
+    _, F, G = p.con_jacobianos(z, 20., 20. + 1 / 12)
+    for j in range(6):
+        h = CONFIG.paso_relativo * CONFIG.escalas[j]
+        arriba, abajo = z.copy(), z.copy()
+        arriba[j] += h
+        abajo[j] -= h
+        central = (p.propagar(arriba, 20., 20. + 1 / 12) - p.propagar(abajo, 20., 20. + 1 / 12)) / (2 * h)
+        # atol: ruido del integrador (rtol 1e-9) dividido por el paso.
+        np.testing.assert_allclose(F[:, j], central, rtol=1e-3, atol=1e-5)
+    assert np.abs(G).max() > 0
+
+
+def test_sin_correcciones_ni_ruido_sigue_al_modelo(simulacion):
+    lote, tabla = simulacion
+    config = replace(CONFIG, d_theta=np.zeros(3))
+    resultado = ekf.filtrar(lote, ventanas_desde(tabla, 60., validas=False), 60., THETA, GAS, config)
+    comun = resultado.estados.reindex(tabla.index, method="nearest", tolerance=1e-8)
+    for estado, tolerancia in zip(ekf.ESTADOS_EKF, (1e-4, 1e-5, 5e-3, 5e-3, 5e-3, 1e-4)):
+        np.testing.assert_allclose(comun[estado], tabla[estado], atol=tolerancia)
+    assert not resultado.ventanas.asimilada.any()
+
+
+def test_recupera_biomasa_en_caso_sintetico():
+    """Mediciones exactas de un lote con X0 = 0,45; el filtro parte de X0 = 0,25."""
+    verdad = gas.simular(lote_sintetico(x0=.45, horizonte=40.), THETA, GAS)
+    lote = lote_sintetico(x0=.25, horizonte=40.)
+    sin_filtro = gas.simular(lote, THETA, GAS)
+    resultado = ekf.filtrar(lote, ventanas_desde(verdad, 40.), 40., THETA, GAS, CONFIG)
+    error_abierto = abs(sin_filtro.X.iloc[-1] - verdad.X.iloc[-1])
+    error_filtro = abs(resultado.estados.X.iloc[-1] - verdad.X.iloc[-1])
+    assert error_filtro < .25 * error_abierto
+    asimiladas = resultado.ventanas[resultado.ventanas.asimilada]
+    assert len(asimiladas) == 79 and np.isfinite(asimiladas.NIS).all()
+    assert (resultado.estados.filter(like="sd_") >= 0).all().all()

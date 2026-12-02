@@ -1,0 +1,18 @@
+{
+  "quantity": "initial_viable_biomass",
+  "unit": "g/L",
+  "confirmed_on": "2026-11-21",
+  "source": "Explicit user confirmation: reference X0 values are the real corrected initial measurements",
+  "corrected_measurements": {
+    "LAB019": 0.2831619028436019,
+    "LAB020": 0.1533416694312796,
+    "LAB021": 0.27
+  },
+  "instructions": [
+    "Use these values for both the initial model state and the initial measured biomass point.",
+    "Superseded initial entries in archival chemistry tables are not other valid initial measurements.",
+    "Keep subsequent measured samples unchanged and preserve raw archives.",
+    "Use the same marker and series legend for initial and subsequent measured samples.",
+    "Sensitivity scenarios do not replace or invalidate the corrected measured initial biomass."
+  ]
+}

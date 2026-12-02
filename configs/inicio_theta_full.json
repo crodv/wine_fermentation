@@ -1,0 +1,26 @@
+{
+  "descripcion": "Vector de partida de la calibración 16_2: theta_full del repositorio anterior convertido a parámetros físicos, con Kn0 y Kd0 reemplazados por los valores de Zenteno (2010). Es el inicio del ajuste, no una calibración.",
+  "quimica": {
+    "mu0": 0.0787279167844739,
+    "betaG0": 0.4288780029973869,
+    "betaF0": 3.440399174765835,
+    "Kn0": 0.008257860224319971,
+    "Kg0": 4.400775419123265,
+    "Kf0": 19.296083508118652,
+    "Kig0": 17.84521292773551,
+    "Kie0": 24.895475735199245,
+    "Kd0": 0.00044,
+    "Yxn": 3.7346531568654466,
+    "Yxg": 0.9660935553477866,
+    "Yxf": 1.1098958529485594,
+    "Yeg": 0.2503948516302726,
+    "Yef": 0.6849268767912714,
+    "m0": 0.0183385793928771,
+    "_origen": "Repositorio anterior: configs/theta/theta_full.json (parametrización antigua sN, qN, iE…), convertido con normalize_parameters de src/wine_fermentation/model.py; luego Kn0 = 0,01 g/L a 23 °C llevado a 20 °C y Kd0 = 0,00044 1/h, como en la celda 1 del notebook 16_2.",
+    "_theta_full_sin_reemplazos": {
+      "Kn0": 0.008995989685077126,
+      "Kd0": 0.0001502495478967
+    },
+    "_nota": "Yef = 0.684927 supera la cota 0,5114; el ajuste recorta el inicio a la cota."
+  }
+}

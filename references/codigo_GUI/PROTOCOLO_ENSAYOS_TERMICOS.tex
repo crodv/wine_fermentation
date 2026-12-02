@@ -1,0 +1,233 @@
+% Protocolo de ensayos térmicos para identificar la planta del PI con PWM.
+% Compilar: latexmk -pdf PROTOCOLO_ENSAYOS_TERMICOS.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{pdflscape}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\chk}{$\square$\ }
+\setlist[itemize]{nosep,leftmargin=1.4em}
+\sloppy
+\setlist[enumerate]{nosep,leftmargin=1.6em}
+\renewcommand{\arraystretch}{1.25}
+
+\title{Protocolo de ensayos térmicos\\[2pt]
+\large Identificación de la planta para el control PI con PWM}
+\date{}
+
+\begin{document}
+\vspace*{-2.5em}
+{\let\newpage\relax\maketitle}
+\vspace{-2.5em}
+
+\section*{Condiciones}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Fluido & Vino terminado, sin fermentación activa. Sin \emph{air mixing}. \\
+Sala & 20~°C \\
+Baños & Frío 10~°C, caliente 27~°C \\
+Estado inicial & F1 = 16~°C, F2 = 18~°C, F3 = 20~°C \\
+GUI & \texttt{NEW\_GUI\_filtrado\_vFINAL\_CTRL\_TEMP.py} (registra T con 3 decimales cada 1~s) \\
+Duración & $\approx$ 5~h 10~min de ensayos + 15~min de preparación; margen de $\approx$ 2~h en una jornada de 8~h \\
+\bottomrule
+\end{tabularx}
+
+\section{Preparación ($\approx$ 15 min)}
+\begin{itemize}[label={}]
+\item \chk Confirmar fin de fermentación: flujo de CO$_2$ $\approx$ 0 en los tres fermentadores durante las últimas horas.
+\item \chk Baños encendidos y estables en 10~°C y 27~°C (anotar hora).
+\item \chk \emph{Air mixing} apagado.
+\item \chk Desactivar los calendarios de SP y de nutrición en los tres fermentadores.
+\item \chk Iniciar el CSV de temperatura de cada fermentador con nombre de ensayo, p.~ej.\ \texttt{ensayo\_AAAAMMDD\_F1.csv}.
+\item \chk Verificar en el CSV que T aparece con 3 decimales.
+\item \chk Anotar el volumen de vino en cada fermentador.
+\item \chk Verificar que no aparecen lecturas fijas de 20,000~°C (falla de sensor).
+\end{itemize}
+Desde aquí, $t = 0{:}00$ es el fin de la preparación.
+
+\section{Cronograma}
+
+Cada fermentador hace una serie de pulsos y la secuencia de escalones, o dos series de pulsos; así cada ensayo queda con una réplica en otro fermentador.
+
+\begin{center}
+\begin{tikzpicture}[x=2.35cm,y=1cm,font=\small]
+  % Eje de tiempo: 0 a 5.5 h
+  \foreach \h in {0,0.5,...,5.5} {
+    \draw[gray!35] (\h,0.35) -- (\h,-2.75);
+  }
+  \foreach \h/\lab in {0/0:00,1/1:00,2/2:00,3/3:00,4/4:00,5/5:00} {
+    \node[above] at (\h,0.35) {\lab};
+  }
+  \node[above] at (2.75,0.85) {Tiempo desde el fin de la preparación (h)};
+
+  % Estilos
+  \tikzset{
+    pul/.style={draw=black,fill=blue!18},
+    esc/.style={draw=black,fill=orange!30},
+    tra/.style={draw=black,fill=gray!20},
+    equ/.style={draw=black,fill=green!18},
+  }
+  \newcommand{\gbar}[5]{% fila, inicio, fin, estilo, texto
+    \draw[#4] (#2,-#1+0.32) rectangle (#3,-#1-0.32);
+    \node[font=\scriptsize,align=center] at ({(#2+#3)/2},-#1) {#5};
+  }
+
+  % Filas
+  \node[left] at (-0.05,0)  {\textbf{F1} (16~°C)};
+  \node[left] at (-0.05,-1) {\textbf{F2} (18~°C)};
+  \node[left] at (-0.05,-2) {\textbf{F3} (20~°C)};
+
+  % F1: P16 0:00-1:05 | trans 1:05-1:40 | eq 1:40-1:50 | S 1:50-5:10
+  \gbar{0}{0}{1.0833}{pul}{P16}
+  \gbar{0}{1.0833}{1.6667}{tra}{a 20}
+  \gbar{0}{1.6667}{1.8333}{equ}{}
+  \gbar{0}{1.8333}{5.1667}{esc}{S (réplica)}
+
+  % F2: trans 0:00-0:15 | P20 0:15-1:20 | trans 1:20-1:45 | P16 1:45-2:50
+  \gbar{1}{0}{0.25}{tra}{}
+  \gbar{1}{0.25}{1.3333}{pul}{P20}
+  \gbar{1}{1.3333}{1.75}{tra}{a 16}
+  \gbar{1}{1.75}{2.8333}{pul}{P16 (réplica)}
+
+  % F3: eq 0:00-0:10 | S 0:10-3:30 | trans 3:30-3:50 | P20 3:50-4:55
+  \gbar{2}{0}{0.1667}{equ}{}
+  \gbar{2}{0.1667}{3.5}{esc}{S}
+  \gbar{2}{3.5}{3.8333}{tra}{a 20}
+  \gbar{2}{3.8333}{4.9167}{pul}{P20 (réplica)}
+
+  % Leyenda
+  \begin{scope}[yshift=-3.25cm]
+    \draw[pul] (0,0.12) rectangle (0.18,-0.12); \node[right] at (0.2,0) {Serie de pulsos (§3)};
+    \draw[esc] (2.6,0.12) rectangle (2.78,-0.12); \node[right] at (2.8,0) {Secuencia de escalones (§4)};
+    \draw[tra] (0,-0.38) rectangle (0.18,-0.62); \node[right] at (0.2,-0.5) {Transición en automático};
+    \draw[equ] (2.6,-0.38) rectangle (2.78,-0.62); \node[right] at (2.8,-0.5) {Verificar equilibrio};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Hora} & \textbf{F1 (16~°C)} & \textbf{F2 (18~°C)} & \textbf{F3 (20~°C)} \\
+\midrule
+0:00 & Pulsos a 16~°C (P16) & Automático SP 20 hasta 20~°C & Verificar equilibrio \\
+0:10 & & & Escalones (S) \\
+0:15 & & Pulsos a 20~°C (P20) & \\
+1:05 & Automático SP 20 hasta 20~°C & & \\
+1:20 & & Automático SP 16 hasta 16~°C & \\
+1:40 & Verificar equilibrio & & \\
+1:45 & & Pulsos a 16~°C (P16, réplica) & \\
+1:50 & Escalones (S, réplica) & & \\
+2:50 & & Fin: automático SP 18 & \\
+3:30 & & & Automático SP 20 hasta 20~°C \\
+3:50 & & & Pulsos a 20~°C (P20, réplica) \\
+4:55 & & & Fin: automático SP 20 \\
+5:10 & Fin: automático SP 18 & & \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{itemize}
+\item Las duraciones de los escalones son estimadas (constante de tiempo supuesta de 20--30~min). Se rigen por los criterios de término de la §4, no por el reloj.
+\item No dar dos pulsos al mismo tiempo en distintos fermentadores. Con este cronograma, los pulsos de F1 y F2 quedan desfasados 5~min; si algo se atrasa, mantener al menos 3~min de separación.
+\end{itemize}
+
+\section{Serie de pulsos (P16 o P20) --- $\approx$ 1 h 05 min}
+
+\textbf{Objetivo:} respuesta a pulsos de 30, 60 y 120~s de cada lado en el punto de operación.
+
+\begin{enumerate}
+\item Dejar el fermentador en automático con el SP del ensayo (16 o 20~°C). Esperar a que se cumplan las dos condiciones:
+  \begin{itemize}
+  \item T está a $\pm$0,1~°C del SP.
+  \item El control no está enfriando ni calentando: los indicadores de frío y de caliente de la GUI están apagados.
+  \end{itemize}
+  Así la serie parte desde el reposo, sin el efecto de una apertura reciente del control.
+\item Activar \textsf{Modo manual (forzar)} y presionar \textsf{Cerrar TODO}.
+\item Base: esperar 5~min sin tocar nada.
+\item Aplicar los pulsos en este orden, uno cada 10~min. Alternar frío y caliente mantiene T cerca del punto de operación.
+
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+\textbf{Minuto} & \textbf{Pulso} \\
+\midrule
+0  & FRÍO 30~s \\
+10 & CALIENTE 30~s \\
+20 & FRÍO 60~s \\
+30 & CALIENTE 60~s \\
+40 & FRÍO 120~s \\
+50 & CALIENTE 120~s \\
+60 & Fin de la observación del último pulso \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Cada pulso: \textsf{Forzar FRÍO} (o \textsf{Forzar CALIENTE}), cronometrar, \textsf{Cerrar TODO}. La duración exacta queda registrada en el CSV (columnas \texttt{cold}/\texttt{hot}), así que un error de 1--2~s con el cronómetro no importa.
+\item Al terminar, desactivar el modo manual (vuelve a automático).
+\end{enumerate}
+
+\section{Secuencia de escalones (S) --- $\approx$ 3 h 20 min}
+
+\textbf{Objetivo:} constante de intercambio de la chaqueta en frío y en caliente, retardo y pérdidas al ambiente.
+
+\begin{enumerate}
+\item \textbf{Equilibrio:} modo manual, \textsf{Cerrar TODO}. Verificar que T está estable cerca de 20~°C (variación $\le$ 0,05~°C en 10~min).
+\item \textbf{Escalón frío:} \textsf{Forzar FRÍO} y dejar abierto.\\
+Término: T $\le$ 12,0~°C, o 75~min como máximo. Estimado: 40--60~min.
+\item \textbf{Deriva libre:} \textsf{Cerrar TODO} y no tocar durante 45~min.
+\item \textbf{Escalón caliente:} \textsf{Forzar CALIENTE} y dejar abierto.\\
+Término: T $\ge$ 25,0~°C, o 75~min como máximo. Estimado: 50--70~min.
+\item \textbf{Deriva libre:} \textsf{Cerrar TODO} y no tocar durante 45~min.
+\item Desactivar el modo manual y fijar el SP siguiente según el cronograma.
+\end{enumerate}
+
+\section{Bitácora}
+
+Solo lo que la GUI no registra: inicio y fin de cada ensayo y etapa; temperaturas de los baños y de la sala al inicio de cada ensayo y cada hora; volumen de vino (una vez); anomalías (burbujeo al calentar por desgasificación de CO$_2$, lecturas raras, cortes de la GUI, intervenciones no planificadas).
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|p{1.1cm}|p{0.9cm}|X|p{1.4cm}|p{1.4cm}|p{1.1cm}|X|}
+\hline
+\textbf{Hora} & \textbf{Ferm.} & \textbf{Ensayo / evento} & \textbf{T baño frío} & \textbf{T baño cal.} & \textbf{T sala} & \textbf{Observaciones} \\
+\hline
+ & & & & & & \\[0.35cm] \hline
+ & & & & & & \\[0.35cm] \hline
+ & & & & & & \\[0.35cm] \hline
+ & & & & & & \\[0.35cm] \hline
+ & & & & & & \\[0.35cm] \hline
+ & & & & & & \\[0.35cm] \hline
+ & & & & & & \\[0.35cm] \hline
+ & & & & & & \\[0.35cm] \hline
+ & & & & & & \\[0.35cm] \hline
+ & & & & & & \\[0.35cm] \hline
+ & & & & & & \\[0.35cm] \hline
+ & & & & & & \\[0.35cm] \hline
+\end{tabularx}
+\end{center}
+
+\section{Al terminar}
+\begin{itemize}[label={}]
+\item \chk Detener los CSV y copiar los tres archivos y \texttt{Backup/backup\_global\_temperatura.csv}.
+\item \chk Fotografiar o transcribir la bitácora.
+\item \chk Dejar los fermentadores en automático o con todo cerrado.
+\end{itemize}
+
+\section{Queda para otra jornada}
+\begin{itemize}
+\item PWM a ciclo fijo (25~\% y 50~\%): requiere un modo de ensayo en la GUI.
+\item Ensayos en lazo cerrado: ON/OFF de referencia y PI (cambios de SP, perturbación, otras temperaturas de baño), después de identificar y simular.
+\end{itemize}
+
+\end{document}

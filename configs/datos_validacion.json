@@ -1,0 +1,121 @@
+{
+  "descripcion": "Preparación de los lotes LAB016–024 (validación del modelo químico y del CO₂). Reproduce la preparación de los notebooks 16_2/16_3 del repositorio anterior.",
+  "zona_horaria": "America/Santiago",
+  "temperatura": {
+    "_descripcion": "Mediana por minuto, huecos de hasta 2 min interpolados; por tramo continuo, mediana centrada de 20 min y luego media centrada de 45 min.",
+    "huecos_max_min": 2,
+    "mediana": "20min",
+    "media": "45min"
+  },
+  "co2_ventanas": {
+    "_descripcion": "Medias de 30 min del flujo crudo convertido a g/(L·h) con el volumen vigente, para LAB016–024. Una ventana (fin − 0,5 h, fin] es válida con al menos 30 lecturas y sin huecos mayores a 2 min. Conversión: flujo_sccm · 44,0095 · 60 · factor_CO2 / (1000 · volumen molar), con factor_CO2 de configs/co2_instrument.json.",
+    "ventana_h": 0.5,
+    "lecturas_min": 30,
+    "hueco_max_h": 0.03333333333333333,
+    "volumen_molar_L_mol": 24.16
+  },
+  "iniciales_heredadas": [
+    {
+      "_descripcion": "LAB016–018 no tienen química inicial medida. G0, F0, N0 y E0 son la media de la muestra en t = 0 de LAB019–021: mismo mosto y los lotes más cercanos en el tiempo (LAB016–018 parten el 2026-09-01; LAB019–021, el 2026-09-21). Decisión del usuario del 2026-12-02. Son entradas del modelo, no observaciones. X0 se mantiene en 0,39 g/L (13 millones de células viables/mL, recuento del usuario).",
+      "lotes": [
+        "LAB016",
+        "LAB017",
+        "LAB018"
+      ],
+      "desde": [
+        "LAB019",
+        "LAB020",
+        "LAB021"
+      ],
+      "estados": [
+        "G",
+        "F",
+        "N",
+        "E"
+      ]
+    },
+    {
+      "_descripcion": "LAB022–024 no tienen etanol medido. E0 es la media de LAB019–021 en t = 0 (mismo mosto). Decisión del usuario del 2026-12-02; reemplaza el valor fijo 10,010194 g/L, de origen no documentado. Es una entrada del modelo, no una observación.",
+      "lotes": [
+        "LAB022",
+        "LAB023",
+        "LAB024"
+      ],
+      "desde": [
+        "LAB019",
+        "LAB020",
+        "LAB021"
+      ],
+      "estados": [
+        "E"
+      ]
+    }
+  ],
+  "lab016_021": {
+    "lotes": [
+      "LAB016",
+      "LAB017",
+      "LAB018",
+      "LAB019",
+      "LAB020",
+      "LAB021"
+    ],
+    "paso_malla_h": 0.08333333333333333,
+    "inicio_lab019_021_local": "2026-09-21 17:00:00",
+    "ventana_previa_h": 6.0,
+    "volumen_inicial_L": 2.0,
+    "lotes_con_pulso_por_volumen": [
+      "LAB019",
+      "LAB020",
+      "LAB021"
+    ],
+    "lotes_con_pulsos_unidos": [
+      "LAB017"
+    ],
+    "horizontes_h": {
+      "LAB016": 151.1,
+      "LAB017": 141.0,
+      "LAB018": 141.0,
+      "LAB019": 166.0,
+      "LAB020": 172.33333333333331,
+      "LAB021": 166.0,
+      "_descripcion": "Fin de la comparación de CO₂ y química. Calculados por el repositorio anterior (src/wine_fermentation/models/historical/calibration.py, _choose_horizons): máximo entre la última muestra química y el inicio de 2 h seguidas con CO₂ filtrado ≤ 0,02 g/(L·h), acotado por los datos disponibles. Se guardan como valores fijos."
+    },
+    "densidad_a_azucar": {
+      "_descripcion": "G+F medido en LAB016–018 desde la densidad: pendiente · (ρ − referencia), sin restar 16 g/L. Confirmado por el usuario el 2026-11-25; aplica solo a estos lotes.",
+      "lotes": [
+        "LAB016",
+        "LAB017",
+        "LAB018"
+      ],
+      "pendiente": 2.5,
+      "densidad_referencia_g_L": 1000.0
+    }
+  },
+  "lab022_024": {
+    "lotes": [
+      "LAB022",
+      "LAB023",
+      "LAB024"
+    ],
+    "inicio_h": 0.25,
+    "horizonte_h": 190.0,
+    "paso_malla_h": 0.08333333333333333,
+    "ventana_previa_temperatura_h": 6.0,
+    "factor_biomasa_g_L_por_millon_mL": 0.03,
+    "pulso": {
+      "_descripcion": "Masa de N por pulso: 1,0 g de SFX con 10 % de YAN equivalente y 0,4 g de FDA ((NH4)2HPO4, 2·14,007/132,1 de N). Se divide por el volumen al momento del pulso.",
+      "sfx_g": 1.0,
+      "sfx_fraccion_yan": 0.1,
+      "fda_g": 0.4,
+      "fda_masa_molar_g_mol": 132.1,
+      "n_masa_molar_g_mol": 14.007
+    },
+    "retiro_por_muestra_L": 0.05,
+    "observacion_retiro": "se quitan 50ml",
+    "amonio_fraccion_n": 0.8225
+  },
+  "pendientes": [
+    "X0 de LAB023–024: aquí se usa la medición Oculyze de la muestra 01 (como el 16_2). El EKF 16_3 de la ppt usaba 0,225 g/L para ambos lotes; el origen de ese valor no está documentado."
+  ]
+}

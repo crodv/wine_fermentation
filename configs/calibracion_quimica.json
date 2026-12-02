@@ -1,0 +1,48 @@
+{
+  "descripcion": "Datos y ajuste de la calibración química G/F en LAB004–009. Reproduce el tratamiento y el optimizador de la calibración 16_2/16_3 del repositorio anterior.",
+  "lotes": ["LAB004", "LAB005", "LAB006", "LAB007", "LAB008", "LAB009"],
+  "biomasa_inicial": {
+    "_descripcion": "Recuentos iniciales de células viables corregidos por el usuario. X0 = recuento [millones/mL] · factor [g/L por millón/mL]. Reemplazan la X inicial y la muestra en t = 0.",
+    "factor_g_L_por_millon_mL": 0.03,
+    "recuento_corregido_millones_mL": {"LAB004": 10.75, "LAB005": 11.25}
+  },
+  "pulso_nutricion": {
+    "_descripcion": "Un pulso por lote, a la hora real registrada en la planilla depurada.",
+    "dosis_g_N_L": 0.08,
+    "dosis_planilla_mg_N_L": 80.0
+  },
+  "tratamiento_yan": {
+    "_descripcion": "Lecturas de YAN de hasta 20 mg N/L se llevan a cero. El agotamiento es la primera lectura igual a cero desde el último pulso; se excluyen las muestras posteriores a agotamiento + 12 h. Se conserva el YAN inicial medido.",
+    "umbral_cero_g_N_L": 0.020,
+    "horas_tras_agotamiento": 12.0,
+    "agotamiento_manual": {
+      "LAB006": {"t_h": 122.0, "lectura_original_g_N_L": 0.027}
+    }
+  },
+  "ponderacion": {
+    "_descripcion": "Residuo estandarizado (predicción − observación)/σ. σ = max(piso, relativo·|observación|). Biomasa con la ponderación de pyomo-doe (16_2).",
+    "piso": {"X": 0.06, "N": 0.012, "G": 2.5, "F": 2.5, "E": 2.0},
+    "relativo": {"X": 0.08, "N": 0.08, "G": 0.025, "F": 0.025, "E": 0.025}
+  },
+  "ajuste": {
+    "_descripcion": "Mínimos cuadrados acotados en escala logarítmica, dos inicios: el vector de partida y una perturbación lognormal (σ = 0,2). Los demás parámetros quedan fijos en el vector de partida.",
+    "libres": ["mu0", "betaG0", "betaF0", "Kig0", "Kie0", "Yxn", "Yeg", "Yef"],
+    "cotas": {
+      "mu0": [0.05, 1.0],
+      "betaG0": [0.1, 10.0],
+      "betaF0": [0.1, 10.0],
+      "Kig0": [5.0, 1000.0],
+      "Kie0": [5.0, 1000.0],
+      "Yxn": [1.0, 100.0],
+      "Yeg": [0.1, 0.5114],
+      "Yef": [0.1, 0.5114]
+    },
+    "semilla": 20261101,
+    "perturbacion_log": 0.2,
+    "max_nfev": 100,
+    "diff_step": 0.001,
+    "ftol": 2e-05,
+    "xtol": 2e-05,
+    "gtol": 2e-05
+  }
+}

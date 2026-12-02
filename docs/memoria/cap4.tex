@@ -1,0 +1,270 @@
+% Modelo G/F de notebooks/16_3_zenteno_gf_crecimiento_azucar_disponible.
+% Parametros de notebooks/16_2_zenteno_recalibration_legacy_biomass_weight.
+% Las ecuaciones omiten las protecciones numericas de 1e-8.
+\renewcommand{\tableshortname}{Tabla}
+\chapter{Estimaci\'on de biomasa y nitr\'ogeno}
+\label{cap:estimacion}
+
+\section{Modelo cin\'etico y din\'amico del biorreactor}
+\label{sec:modelo-biorreactor}
+
+El modelo G/F se basa en los balances y las expresiones cin\'eticas
+de Zenteno y colaboradores~\cite{zenteno2010}, adaptados a un
+biorreactor de un compartimento con mezcla homog\'enea. Describe
+la evoluci\'on de la biomasa viable \(X_v\), el nitr\'ogeno asimilable
+por la levadura \(N\), la glucosa \(G\), la fructosa \(F\) y el
+etanol \(E\). Las concentraciones se expresan en \(\mathrm{g/L}\)
+y el tiempo \(t\) en horas. La temperatura del mosto \(T\) se
+expresa en kelvin y se utiliza como entrada a partir del perfil
+experimental de cada lote.
+
+Entre adiciones de nitr\'ogeno y mientras ambos az\'ucares est\'an
+presentes, los balances de materia forman el sistema
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    \frac{dX_v}{dt} &= (\mu-k_D)X_v,\\[6pt]
+    \frac{dN}{dt} &= -\frac{\mu}{Y_{X/N}}X_v,\\[6pt]
+    \frac{dG}{dt} &=
+      -\left(\frac{\mu}{Y_{X/G}}+\frac{\beta_G}{Y_{E/G}}
+             +m\,\frac{G}{G+F+1}\right)X_v,\\[6pt]
+    \frac{dF}{dt} &=
+      -\left(\frac{\mu}{Y_{X/F}}+\frac{\beta_F}{Y_{E/F}}
+             +m\,\frac{F}{G+F+1}\right)X_v,\\[6pt]
+    \frac{dE}{dt} &= (\beta_G+\beta_F)X_v .
+  \end{aligned}
+  \right.
+  \label{eq:c4-sistema-gf}
+\end{equation}
+
+Los rendimientos \(Y_{X/N}\), \(Y_{X/G}\) y \(Y_{X/F}\) relacionan
+la biomasa formada con el consumo de nitr\'ogeno, glucosa y
+fructosa, respectivamente. Los rendimientos \(Y_{E/G}\) y
+\(Y_{E/F}\) relacionan el etanol producido con el consumo de cada
+az\'ucar.
+
+\subsection{Crecimiento y consumo de az\'ucares}
+
+El nitr\'ogeno asimilable limita la tasa espec\'ifica de
+crecimiento. El crecimiento puede continuar mientras quede
+glucosa o fructosa.
+\begin{equation}
+  \mu =
+  \begin{cases}
+    \displaystyle\mu_{\max}(T)\frac{N}{N+K_N(T)}, & G+F>0,\\[6pt]
+    0, & G+F=0 .
+  \end{cases}
+  \label{eq:c4-crecimiento}
+\end{equation}
+La constante \(K_N\) representa la concentraci\'on de
+nitr\'ogeno para la cual la tasa de crecimiento alcanza la mitad
+de \(\mu_{\max}\), cuando hay az\'ucar disponible.
+
+Las tasas espec\'ificas de producci\'on de etanol a partir de
+glucosa y fructosa se expresan como
+\begin{align}
+  \beta_G &=
+    \beta_{G\max}(T)\frac{G}{G+K_G(T)}
+    \frac{K_{IE}(T)}{E+K_{IE}(T)}, \label{eq:c4-beta-g}\\[4pt]
+  \beta_F &=
+    \beta_{F\max}(T)\frac{F}{F+K_F(T)}
+    \frac{K_{IG}(T)}{G+K_{IG}(T)}
+    \frac{K_{IE}(T)}{E+K_{IE}(T)} .
+    \label{eq:c4-beta-f}
+\end{align}
+Las constantes \(K_G\) y \(K_F\) describen la saturaci\'on por
+glucosa y fructosa. \(K_{IE}\) describe la inhibici\'on por
+etanol sobre ambas tasas y \(K_{IG}\) la inhibici\'on que ejerce
+la glucosa sobre el consumo de fructosa.
+
+En los balances de az\'ucar, el mantenimiento se distribuye
+seg\'un la proporci\'on de glucosa y fructosa disponible.
+Se incorpora el factor \((G+F)/(G+F+1)\) para atenuar ese consumo
+cerca del agotamiento. Al combinarlo con las proporciones de cada
+az\'ucar se obtienen los t\'erminos \(mG/(G+F+1)\) y
+\(mF/(G+F+1)\) de la ecuaci\'on~\eqref{eq:c4-sistema-gf}.
+El valor constante del denominador corresponde a
+\(1\,\mathrm{g/L}\).
+
+Al agotarse la glucosa se impone \(G=0\) y \(dG/dt=0\), y
+al agotarse la fructosa se impone \(F=0\) y \(dF/dt=0\).
+Los balances restantes conservan su forma mientras quede
+az\'ucar disponible.
+
+\begin{samepage}
+Una adici\'on de nitr\'ogeno en el instante \(t_i\) se incorpora
+como un incremento de concentraci\'on.
+\begin{equation}
+  N(t_i^+)=N(t_i^-)+\Delta N_i .
+  \label{eq:c4-pulso-nitrogeno}
+\end{equation}
+Aqu\'i \(\Delta N_i\) es el aporte de nitr\'ogeno asimilable
+por unidad de volumen de mosto. Los signos \(-\) y \(+\)
+indican los estados inmediatamente anterior y posterior a la
+adici\'on.
+\end{samepage}
+
+\subsection{Dependencia con la temperatura}
+
+Se emplean las expresiones de temperatura de Zenteno y
+colaboradores~\cite{zenteno2010}. Las tasas m\'aximas de
+crecimiento y de producci\'on de etanol se calculan como
+\begin{align}
+  \mu_{\max}(T) &=
+    \mu_0\exp\!\left[\frac{E_{ac}(T-300)}{300\,R\,T}\right],
+    \label{eq:c4-temperatura-mu}\\[4pt]
+  \beta_{G\max}(T) &=
+    \beta_{G0}\exp\!\left[
+      \frac{E_{afe}(T-296{,}15)}{296{,}15\,R\,T}\right],
+    \label{eq:c4-temperatura-beta-g}\\[4pt]
+  \beta_{F\max}(T) &=
+    \beta_{F0}\exp\!\left[
+      \frac{E_{afe}(T-296{,}15)}{296{,}15\,R\,T}\right].
+    \label{eq:c4-temperatura-beta-f}
+\end{align}
+Los valores \(\mu_0\), \(\beta_{G0}\) y \(\beta_{F0}\)
+corresponden a las temperaturas de referencia de \(300\,\mathrm{K}\)
+para el crecimiento y \(296{,}15\,\mathrm{K}\) para la
+producci\'on de etanol.
+
+Las constantes de saturaci\'on e inhibici\'on se calculan con
+una temperatura de referencia de \(293{,}15\,\mathrm{K}\).
+\begin{align}
+  K_N(T) &= K_{N0}\exp\!\left[
+    \frac{E_{akn}(T-293{,}15)}{293{,}15\,R\,T}\right],
+    \label{eq:c4-temperatura-kn}\\[4pt]
+  K_G(T) &= K_{G0}\exp\!\left[
+    \frac{E_{akg}(T-293{,}15)}{293{,}15\,R\,T}\right],
+    \label{eq:c4-temperatura-kg}\\[4pt]
+  K_F(T) &= K_{F0}\exp\!\left[
+    \frac{E_{akf}(T-293{,}15)}{293{,}15\,R\,T}\right],
+    \label{eq:c4-temperatura-kf}\\[4pt]
+  K_{IG}(T) &= K_{IG0}\exp\!\left[
+    \frac{E_{akig}(T-293{,}15)}{293{,}15\,R\,T}\right],
+    \label{eq:c4-temperatura-kig}\\[4pt]
+  K_{IE}(T) &= K_{IE0}\exp\!\left[
+    \frac{E_{akie}(T-293{,}15)}{293{,}15\,R\,T}\right].
+    \label{eq:c4-temperatura-kie}
+\end{align}
+
+El coeficiente de mantenimiento depende de la temperatura
+seg\'un
+\begin{equation}
+  m(T)=m_0\exp\!\left[
+    \frac{E_{am}(T-293{,}3)}{293{,}3\,R\,T}\right].
+  \label{eq:c4-temperatura-mantenimiento}
+\end{equation}
+El valor \(m_0\) corresponde a \(293{,}3\,\mathrm{K}\).
+Las energ\'ias de activaci\'on se conservan de la formulaci\'on
+de referencia y sus valores, en \(\mathrm{kJ/kmol}\), son
+\begin{equation}
+  \begin{aligned}
+    E_{ac} &= 59\,453, & E_{afe} &= 11\,000,\\
+    E_{akn}=E_{akg}=E_{akf} &= 46\,055, &
+    E_{akig}=E_{akie} &= 46\,055,\\
+    E_{am} &= 37\,681 .
+  \end{aligned}
+  \label{eq:c4-energias-activacion}
+\end{equation}
+La constante de los gases es
+\(R=8{,}314\,\mathrm{kJ/(kmol\,K)}\).
+
+\subsection{Muerte celular}
+
+La tasa espec\'ifica de muerte \(k_D\) considera el efecto
+combinado del etanol y la temperatura. Se activa cuando la
+temperatura del mosto alcanza el umbral \(T_D\).
+\begin{align}
+  k_D &=
+    \begin{cases}
+      \displaystyle k_{D0}\exp\!\left[C_{de}E+
+        \frac{E_{td}(T-305{,}65)}{305{,}65\,R\,T}\right],
+        & T\ge T_D,\\[6pt]
+      0, & T<T_D,
+    \end{cases}
+    \label{eq:c4-muerte}\\[4pt]
+  T_D &= -0{,}0001E^3+0{,}0049E^2-0{,}1279E+315{,}89 .
+    \label{eq:c4-temperatura-muerte}
+\end{align}
+En estas expresiones \(E\) se introduce en \(\mathrm{g/L}\)
+y \(T_D\) queda en kelvin. \(k_{D0}\) es el coeficiente de
+referencia de muerte celular, \(C_{de}\) describe el efecto del
+etanol y \(E_{td}\) corresponde a la energ\'ia de activaci\'on
+de la muerte t\'ermica. Se utilizan los valores fijos
+\(C_{de}=0{,}0415\,\mathrm{L/g}\) y
+\(E_{td}=130\,000\,\mathrm{kJ/kmol}\).
+
+\clearpage
+\subsection{Par\'ametros y calibraci\'on del modelo G/F}
+
+Se ajustaron ocho par\'ametros con los lotes LAB004--LAB009
+mediante m\'inimos cuadrados ponderados, con la escala de biomasa
+\(\sigma_X=\max(0{,}06,\,0{,}08|X_{v,\mathrm{obs}}|)\),
+en \(\mathrm{g/L}\). Se conservaron las condiciones iniciales
+corregidas, las temperaturas y las adiciones de nitr\'ogeno.
+El modelo con crecimiento mientras quede glucosa o fructosa
+utiliza esos par\'ametros y obtiene un promedio de cuadrados
+de los residuos ponderados de \(4{,}7155\) en los lotes de
+calibraci\'on. Los valores ajustados se presentan en la
+Tabla~\ref{tab:c4-parametros-gf}.
+
+
+Los par\'ametros fijos conservaron sus valores durante el ajuste.
+\(K_{N0}\) equivale a \(K_N(296{,}15\,\mathrm{K})=
+0{,}010\,\mathrm{g\,N/L}\), seg\'un Zenteno y
+colaboradores~\cite{zenteno2010}.
+
+\begin{table}[H]
+  \centering
+  \caption{Par\'ametros del modelo G/F.}
+  \label{tab:c4-parametros-gf}
+  \small
+  \setstretch{1}
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.8cm}cr@{}}
+    \hline
+    S\'imbolo & Descripci\'on & Unidad & Valor \\
+    \hline
+    \multicolumn{4}{l}{\textit{Par\'ametros ajustados}} \\
+    \(\mu_0\) & Tasa espec\'ifica m\'axima de crecimiento
+      & \(\mathrm{h^{-1}}\) & \(0{,}086722\) \\
+    \(\beta_{G0}\) & Tasa espec\'ifica m\'axima de producci\'on
+      de etanol a partir de glucosa
+      & \(\mathrm{g\,E/(g\,X\,h)}\) & \(0{,}428291\) \\
+    \(\beta_{F0}\) & Tasa espec\'ifica m\'axima de producci\'on
+      de etanol a partir de fructosa
+      & \(\mathrm{g\,E/(g\,X\,h)}\) & \(0{,}593521\) \\
+    \(K_{IG0}\) & Constante de inhibici\'on por glucosa
+      & \(\mathrm{g\,G/L}\) & \(80{,}490799\) \\
+    \(K_{IE0}\) & Constante de inhibici\'on por etanol
+      & \(\mathrm{g\,E/L}\) & \(168{,}120412\) \\
+    \(Y_{X/N}\) & Rendimiento de biomasa por nitr\'ogeno
+      & \(\mathrm{g\,X/g\,N}\) & \(5{,}272368\) \\
+    \(Y_{E/G}\) & Rendimiento de etanol por glucosa
+      & \(\mathrm{g\,E/g\,G}\) & \(0{,}459547\) \\
+    \(Y_{E/F}\) & Rendimiento de etanol por fructosa
+      & \(\mathrm{g\,E/g\,F}\) & \(0{,}510598\) \\
+    \hline
+    \multicolumn{4}{l}{\textit{Par\'ametros fijos}} \\
+    \(K_{N0}\) & Constante de saturaci\'on de nitr\'ogeno
+      & \(\mathrm{g\,N/L}\) & \(0{,}008258\) \\
+    \(K_{G0}\) & Constante de saturaci\'on de glucosa
+      & \(\mathrm{g\,G/L}\) & \(4{,}400775\) \\
+    \(K_{F0}\) & Constante de saturaci\'on de fructosa
+      & \(\mathrm{g\,F/L}\) & \(19{,}296084\) \\
+    \(k_{D0}\) & Coeficiente de referencia de muerte celular
+      & \(\mathrm{h^{-1}}\) & \(0{,}000440\) \\
+    \(Y_{X/G}\) & Rendimiento de biomasa por glucosa
+      & \(\mathrm{g\,X/g\,G}\) & \(0{,}966094\) \\
+    \(Y_{X/F}\) & Rendimiento de biomasa por fructosa
+      & \(\mathrm{g\,X/g\,F}\) & \(1{,}109896\) \\
+    \(m_0\) & Coeficiente de mantenimiento
+      & \(\mathrm{g/(g\,X\,h)}\) & \(0{,}018339\) \\
+    \hline
+  \end{tabular}
+\end{table}
+
+
+% Resultados experimentales: contenido previo conservado.
+\input{cap4_calibracion}
