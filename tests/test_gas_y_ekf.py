@@ -151,3 +151,45 @@ def test_recupera_biomasa_en_caso_sintetico():
     asimiladas = resultado.ventanas[resultado.ventanas.asimilada]
     assert len(asimiladas) == 79 and np.isfinite(asimiladas.NIS).all()
     assert (resultado.estados.filter(like="sd_") >= 0).all().all()
+
+
+# --- Opciones exploratorias: latencia y YAN no asimilable --------------------
+
+def test_opciones_apagadas_no_cambian_nada(simulacion):
+    lote, base = simulacion
+    otra = gas.simular(replace(lote, latencia_h=0., yan_no_asimilable=0.), THETA, GAS)
+    pd.testing.assert_frame_equal(base, otra)
+
+
+def test_latencia_congela_quimica_y_co2():
+    lote = replace(lote_sintetico(), latencia_h=12.)
+    tabla = gas.simular(lote, THETA, GAS)
+    antes = tabla.loc[tabla.index < 12.]
+    for e in modelo.ESTADOS:
+        assert (antes[e] == lote.iniciales[e]).all()
+    assert (antes.q_ef == 0.).all() and (antes.q_pred == 0.).all() and (antes.I == 0.).all()
+    # Después de la latencia la levadura trabaja: se consume azúcar.
+    assert tabla.GF.iloc[-1] < tabla.GF.iloc[0]
+
+
+def test_latencia_equivale_a_desplazar_el_inicio():
+    """A temperatura constante y sin pulsos, latencia λ = mismo lote iniciado λ horas después."""
+    t = np.arange(0., 40. + 1e-9, 1 / 12)
+    base = modelo.Lote("sintetico", "SYN_LAT", t, np.full(len(t), 22.), (),
+                       {e: np.full(len(t), np.nan) for e in modelo.ESTADOS},
+                       dict(X=.3, N=.2, G=100., F=100., E=0.))
+    con = modelo.simular(replace(base, latencia_h=10.), THETA)
+    sin = modelo.simular(replace(base, tiempo=t[t <= 30. + 1e-9],
+                                 temperatura_c=np.full(int((t <= 30. + 1e-9).sum()), 22.)), THETA)
+    np.testing.assert_allclose(con.loc[con.index >= 10. - 1e-9].to_numpy(), sin.to_numpy(), rtol=1e-4, atol=1e-6)
+
+
+def test_yan_no_asimilable():
+    lote = lote_sintetico()
+    piso = replace(lote, yan_no_asimilable=.05)
+    tabla = modelo.simular(piso, THETA)
+    assert tabla.N.min() >= .05 - 1e-6
+    # Con un piso mayor que el YAN disponible no hay crecimiento ni consumo de N.
+    sin_n = modelo.simular(replace(lote, yan_no_asimilable=1., pulsos=()), THETA)
+    assert (sin_n.N == lote.iniciales["N"]).all()
+    assert sin_n.X.max() <= lote.iniciales["X"] + 1e-12

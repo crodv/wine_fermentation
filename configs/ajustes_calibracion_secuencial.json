@@ -37,5 +37,20 @@
   "ejecucion": {
     "recalibrar": false,
     "descripcion": "Por defecto se presentan y verifican los parámetros válidos guardados. Activar solo para repetir la estimación con los mismos datos y opciones."
+  },
+  "exploracion": {
+    "_descripcion": "Solo branch exploracion/ea-etanol. Variantes calculadas en memoria en la sección 10 del notebook; no modifican configs/parametros_calibracion_secuencial.json.",
+    "eafe_perfil_J_mol": [11000.0, 25000.0, 40000.0, 55000.0, 70000.0, 85000.0],
+    "_eafe_perfil": "En cada valor se reajustan los ocho libres en LAB004–009 (mismo objetivo, cotas y optimizador; inicio en el óptimo vigente) y kLa y ganancia en LAB019–021.",
+    "eafe_libre_inicio_J_mol": 55000.0,
+    "eafe_libre_cotas_J_mol": [1000.0, 200000.0],
+    "latencia_h": [0.0, 6.0, 12.0, 18.0, 24.0, 30.0],
+    "yan_no_asimilable_mg_L": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0],
+    "_latencia_y_yan": "Sin reajuste: la calibración vigente con la latencia o el YAN no asimilable aplicados a cada lote de evaluación. Mismo valor para los tres lotes de una campaña.",
+    "campanas": {
+      "LAB019–021": ["LAB019", "LAB020", "LAB021"],
+      "LAB022–024": ["LAB022", "LAB023", "LAB024"],
+      "LAB025–027": ["LAB025", "LAB026", "LAB027"]
+    }
   }
 }

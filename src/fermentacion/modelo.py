@@ -46,7 +46,8 @@ PARAMETROS = ("mu0", "betaG0", "betaF0", "Kn0", "Kg0", "Kf0", "Kig0", "Kie0",
 REGLAS = ("alguno", "alguno_16_3")
 
 # Energías de activación [J/mol] y constantes de muerte, de Zenteno (2010) y
-# Boulton (1979). Son parte de la estructura del modelo, no de la calibración.
+# Boulton (1979). Son los valores por omisión: si el archivo de parámetros trae
+# `constantes_fijas`, `cargar_parametros` los agrega a theta y `tasas` usa esos.
 R_GAS = 8.314
 EAC = 59453.        # crecimiento, referencia 300 K
 EAFE = 11000.       # producción de etanol, referencia 296,15 K
@@ -54,6 +55,8 @@ EAK = 46055.        # constantes de saturación e inhibición, referencia 293,15
 EAM = 37681.        # mantención, referencia 293,3 K
 CDE = .0415         # efecto del etanol en la muerte [L/g]
 ETD = 130000.       # muerte térmica, referencia 305,65 K
+CONSTANTES_TERMICAS = dict(Eac=EAC, Eafe=EAFE, EaKn=EAK, EaKg=EAK, EaKf=EAK, EaKig=EAK,
+                           EaKie=EAK, Eam=EAM, Cde=CDE, Etd=ETD)
 CORTE_AZUCAR_MANTENCION = 1.   # g/L
 _EPS = 1e-8
 
@@ -72,6 +75,13 @@ class Lote:
 
     `pulsos` es una tupla de pares (hora, dosis en g N/L). `observaciones`
     guarda las mediciones en la malla `tiempo` (NaN donde no hay muestra).
+
+    Opciones exploratorias, apagadas por omisión (el modelo vigente no cambia):
+
+    - `latencia_h`: horas desde el inicio durante las que la levadura no
+      crece, no consume ni produce (todas las tasas en cero).
+    - `yan_no_asimilable`: YAN [g N/L] que la levadura no puede usar; el
+      crecimiento ve max(N − yan_no_asimilable, 0).
     """
     medio: str
     nombre: str
@@ -80,38 +90,61 @@ class Lote:
     pulsos: tuple
     observaciones: dict
     iniciales: dict
+    latencia_h: float = 0.
+    yan_no_asimilable: float = 0.
 
     def temperatura(self, t):
         return float(np.interp(float(t), self.tiempo, self.temperatura_c))
+
+    @property
+    def fin_latencia(self):
+        return float(self.tiempo[0]) + float(self.latencia_h)
+
+    def activo(self, t):
+        """La levadura está activa desde el fin de la latencia."""
+        return self.latencia_h <= 0. or float(t) >= self.fin_latencia
+
+    def yan_asimilable(self, n):
+        return max(float(n) - float(self.yan_no_asimilable), 0.)
 
 
 def cargar_parametros(ruta):
     """Lee la química y la regla de crecimiento de un archivo de `configs/`.
 
     Devuelve (theta, regla). Un vector de inicio sin regla devuelve regla None.
+    Las constantes térmicas de `constantes_fijas` (claves de
+    `CONSTANTES_TERMICAS`) se agregan a theta; las que falten toman el valor
+    por omisión del módulo.
     """
     datos = json.loads(Path(ruta).read_text(encoding="utf-8"))
     theta = {k: float(datos["quimica"][k]) for k in PARAMETROS}
+    fijas = datos.get("constantes_fijas", {})
+    theta.update({k: float(fijas[k]) for k in CONSTANTES_TERMICAS if k in fijas})
     return theta, datos.get("regla_crecimiento", {}).get("valor")
+
+
+def _arrhenius(ea, tk, referencia):
+    return math.exp(ea * (tk - referencia) / (referencia * R_GAS * tk))
 
 
 def tasas(theta, temperatura_c, x, n, g, f, e):
     """Tasas específicas a una temperatura y un estado dados."""
     x, n, g, f, e = (max(float(v), 0.) for v in (x, n, g, f, e))
     tk = float(temperatura_c) + 273.15
-    a_mu = math.exp(EAC * (tk - 300.) / (300. * R_GAS * tk))
-    a_beta = math.exp(EAFE * (tk - 296.15) / (296.15 * R_GAS * tk))
-    a_k = math.exp(EAK * (tk - 293.15) / (293.15 * R_GAS * tk))
-    kn, kg, kf = theta["Kn0"] * a_k, theta["Kg0"] * a_k, theta["Kf0"] * a_k
+    c = {k: theta.get(k, v) for k, v in CONSTANTES_TERMICAS.items()}
+    a_mu = _arrhenius(c["Eac"], tk, 300.)
+    a_beta = _arrhenius(c["Eafe"], tk, 296.15)
+    a_k = {k: _arrhenius(c["Ea" + k], tk, 293.15) for k in ("Kn", "Kg", "Kf", "Kig", "Kie")}
+    kn, kg, kf = theta["Kn0"] * a_k["Kn"], theta["Kg0"] * a_k["Kg"], theta["Kf0"] * a_k["Kf"]
     # El +_EPS dentro de las inhibiciones se conserva para reproducir la 16_3.
-    kig, kie = theta["Kig0"] * (a_k + _EPS), theta["Kie0"] * (a_k + _EPS)
+    kig, kie = theta["Kig0"] * (a_k["Kig"] + _EPS), theta["Kie0"] * (a_k["Kie"] + _EPS)
     mu = theta["mu0"] * a_mu * n / (n + kn + _EPS)
     beta_g = theta["betaG0"] * a_beta * g / (g + kg + _EPS) * (kie / (e + kie))
     beta_f = (theta["betaF0"] * a_beta * f / (f + kf + _EPS)
               * (kig / (g + kig)) * (kie / (e + kie)))
-    mantencion = theta["m0"] * math.exp(EAM * (tk - 293.3) / (293.3 * R_GAS * tk))
+    mantencion = theta["m0"] * _arrhenius(c["Eam"], tk, 293.3)
     t_muerte = -.0001 * e**3 + .0049 * e**2 - .1279 * e + 315.89
-    kd = (theta["Kd0"] * math.exp(CDE * e + ETD * (tk - 305.65) / (305.65 * R_GAS * tk))
+    kd = (theta["Kd0"] * math.exp(c["Cde"] * e + c["Etd"] * (tk - 305.65) / (305.65 * R_GAS * tk))
           if tk >= t_muerte else 0.)
     azucar = g + f + _EPS
     return dict(mu=mu, beta_g=beta_g, beta_f=beta_f, kd=kd, mantencion=mantencion,
@@ -131,8 +164,10 @@ def derivadas(t, y, theta, lote, regla="alguno"):
     """
     if regla not in REGLAS:
         raise ValueError(f"Regla desconocida: {regla}")
+    if not lote.activo(t):
+        return np.zeros(5)
     x, n, g, f, e = (max(float(v), 0.) for v in y)
-    q = tasas(theta, lote.temperatura(t), x, n, g, f, e)
+    q = tasas(theta, lote.temperatura(t), x, lote.yan_asimilable(n), g, f, e)
     mu, bg, bf = q["mu"], q["beta_g"], q["beta_f"]
     m = q["mantencion"] * q["disponibilidad_mantencion"]
     # Balance base de Zenteno: el crecimiento consume los dos azúcares.
@@ -239,7 +274,9 @@ def simular(lote, theta, regla="alguno", extra=None, iniciales_extra=(), toleran
     registros = {float(tiempos[0]): estado.copy()}
     ahora = float(tiempos[0])
     saltos = []
-    for fin in sorted({float(tiempos[-1]), *eventos}):
+    # El fin de la latencia es una discontinuidad de las tasas: se integra por tramos.
+    cortes = {lote.fin_latencia} if tiempos[0] < lote.fin_latencia < tiempos[-1] else set()
+    for fin in sorted({float(tiempos[-1]), *eventos, *cortes}):
         pedidos = np.unique(np.r_[tiempos[(tiempos > ahora) & (tiempos <= fin)], fin])
         v = integrar(theta, lote, regla, ahora, fin, estado, pedidos, extra, tolerancias)
         if not np.isfinite(v).all() or np.any(v[:5].min(axis=1) < -_MINIMOS_ADMITIDOS):

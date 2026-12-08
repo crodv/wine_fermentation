@@ -28,8 +28,25 @@ def lotes():
 
 def test_parametros_16_3():
     assert REGLA == "alguno_16_3"
-    assert set(THETA) == set(modelo.PARAMETROS)
+    assert set(THETA) == set(modelo.PARAMETROS) | set(modelo.CONSTANTES_TERMICAS)
     assert THETA["Kie0"] == pytest.approx(168.1204117857583, rel=1e-15)
+    # Las constantes térmicas del archivo coinciden con los valores por omisión.
+    assert all(THETA[k] == v for k, v in modelo.CONSTANTES_TERMICAS.items())
+
+
+def test_constantes_termicas_desde_theta():
+    """Sin constantes en theta se usan las del módulo; Eafe escala solo β."""
+    solo = {k: THETA[k] for k in modelo.PARAMETROS}
+    estado = (1., .1, 50., 60., 30.)
+    for t in (16., 23., 28.):
+        assert modelo.tasas(solo, t, *estado) == modelo.tasas(THETA, t, *estado)
+    base = modelo.tasas(THETA, 16., *estado)
+    otra = modelo.tasas({**THETA, "Eafe": 55000.}, 16., *estado)
+    tk = 16. + 273.15
+    razon = np.exp((55000. - 11000.) * (tk - 296.15) / (296.15 * modelo.R_GAS * tk))
+    assert otra["beta_g"] / base["beta_g"] == pytest.approx(razon, rel=1e-12)
+    assert otra["beta_f"] / base["beta_f"] == pytest.approx(razon, rel=1e-12)
+    assert otra["mu"] == base["mu"] and otra["mantencion"] == base["mantencion"]
 
 
 def test_preparacion_de_lotes(lotes):

@@ -65,9 +65,17 @@ def activacion(consumido):
     return z * z * (3. - 2. * z)
 
 
-def fuente(theta, temperatura_c, y, s0):
-    """Producción efectiva de CO₂, q_ef [g/(L·h)], para un estado X, N, G, F, E."""
+def fuente(theta, temperatura_c, y, s0, lote=None, t=None):
+    """Producción efectiva de CO₂, q_ef [g/(L·h)], para un estado X, N, G, F, E.
+
+    Con `lote` y `t` se aplican sus opciones de latencia y de YAN no
+    asimilable, igual que en `modelo.derivadas`.
+    """
+    if lote is not None and not lote.activo(t):
+        return 0.
     x, n, g, f, e = (max(float(v), 0.) for v in y[:5])
+    if lote is not None:
+        n = lote.yan_asimilable(n)
     q = modelo.tasas(theta, temperatura_c, x, n, g, f, e)
     mu = q["mu"] if modelo.hay_azucar(y) else 0.
     produccion = (mu / Y_X_CO2 + (q["beta_g"] + q["beta_f"]) / Y_E_CO2) * x
@@ -90,7 +98,7 @@ def derivadas_gas(theta, lote, gas, s0):
     """Función `extra` de `modelo.integrar` para los estados Cd e I."""
     def extra(t, y):
         temperatura = lote.temperatura(t)
-        q_ef = fuente(theta, temperatura, y, s0)
+        q_ef = fuente(theta, temperatura, y, s0, lote, t)
         csat = float(saturacion(temperatura, y[4], y[2] + y[3]))
         acumulacion, q_gas = intercambio(q_ef, y[5], csat, gas.kla)
         return np.array([acumulacion, q_gas])
@@ -110,7 +118,7 @@ def simular(lote, theta, gas, regla="alguno", tolerancias=None):
     filas = []
     for t, y in zip(tabla.index, tabla[list(modelo.ESTADOS) + ["Cd"]].to_numpy()):
         temperatura = lote.temperatura(t)
-        q_ef = fuente(theta, temperatura, y, s0)
+        q_ef = fuente(theta, temperatura, y, s0, lote, t)
         csat = float(saturacion(temperatura, y[4], y[2] + y[3]))
         filas.append((csat, q_ef, intercambio(q_ef, y[5], csat, gas.kla)[1]))
     tabla[["Csat", "q_ef", "q_gas"]] = np.array(filas)
