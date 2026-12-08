@@ -1,0 +1,131 @@
+{
+  "calibracion": "yan_tratado_secuencial",
+  "descripcion": "Recalibración yan_tratado_secuencial: YAN tratado, esquema secuencial. Generado por el notebook indicado; no editar a mano.",
+  "notebook": "notebooks/calibraciones/cal_yan_tratado_secuencial.source.ipynb",
+  "ajustes": "configs/ajustes_recalibracion.json (variantes.yan_tratado_secuencial)",
+  "fecha": "2026-12-04",
+  "quimica": {
+    "mu0": 0.08517843237862503,
+    "betaG0": 0.6476409599733315,
+    "betaF0": 0.4514897338865513,
+    "Kn0": 0.008257860224319971,
+    "Kg0": 41.030170282474394,
+    "Kf0": 19.296083508118652,
+    "Kig0": 110.12313247871812,
+    "Kie0": 999.9995264594643,
+    "Kd0": 0.00044,
+    "Yxn": 5.282582514983549,
+    "Yxg": 0.9660935553477866,
+    "Yxf": 1.1098958529485594,
+    "Yeg": 0.4625530181332913,
+    "Yef": 0.5113750673286331,
+    "m0": 0.0183385793928771,
+    "_libres_en_el_ajuste": [
+      "mu0",
+      "betaG0",
+      "betaF0",
+      "Kig0",
+      "Kie0",
+      "Yxn",
+      "Yeg",
+      "Yef",
+      "Kg0"
+    ],
+    "_fijos_desde": "configs/parametros_16_3.json",
+    "_unidades_referencia": "K a 20 °C; mu0 a 26,85 °C (300 K); beta a 23 °C; K_N0 en kg/m3 a 20 °C",
+    "_ajuste": {
+      "lotes": [
+        "LAB004",
+        "LAB005",
+        "LAB006",
+        "LAB007",
+        "LAB008",
+        "LAB009"
+      ],
+      "yan": "tratado",
+      "objetivo": 1243.0239972500058,
+      "n_residuos": 283,
+      "s2": 4.536583931569364,
+      "mejor_inicio": "inicio_theta_full",
+      "corridas": [
+        {
+          "inicio": "16_3",
+          "objetivo": 1243.0306973252648,
+          "evaluaciones": 21,
+          "jacobianos": 12,
+          "estado": 3,
+          "en_cota": "Kie0, Yef"
+        },
+        {
+          "inicio": "inicio_theta_full",
+          "objetivo": 1243.0239972500058,
+          "evaluaciones": 28,
+          "jacobianos": 19,
+          "estado": 3,
+          "en_cota": "Kie0"
+        },
+        {
+          "inicio": "perturbado_16_3",
+          "objetivo": 1243.0288491123172,
+          "evaluaciones": 18,
+          "jacobianos": 13,
+          "estado": 2,
+          "en_cota": "Kie0"
+        }
+      ],
+      "se_ln": {
+        "mu0": 0.023777305855313305,
+        "betaG0": 0.24456899700291762,
+        "betaF0": 0.2971666807178231,
+        "Kig0": 0.5604145369288712,
+        "Kie0": 2.982879736313353,
+        "Yxn": 0.027471255251884208,
+        "Yeg": 0.18045876733750107,
+        "Yef": 0.18290350426465973,
+        "Kg0": 0.46943070641307827
+      }
+    }
+  },
+  "constantes_fijas": {
+    "Cde": 0.0415,
+    "Etd": 130000.0,
+    "R": 8.314,
+    "Eac": 59453.0,
+    "Eafe": 11000.0,
+    "EaKn": 46055.0,
+    "EaKg": 46055.0,
+    "EaKf": 46055.0,
+    "EaKig": 46055.0,
+    "EaKie": 46055.0,
+    "Eam": 37681.0,
+    "corte_azucar_mantencion_kg_m3": 1.0,
+    "_origen": "Repositorio anterior: src/wine_fermentation/model.py (FIXED_CONSTANTS); leyes térmicas de Zenteno 2010 / Boulton 1979"
+  },
+  "regla_crecimiento": {
+    "valor": "alguno",
+    "_descripcion": "Regla vigente de modelo.py: al agotarse un azúcar, el otro paga todo el crecimiento."
+  },
+  "gas_modelo": {
+    "kLa": 0.1302706931366735,
+    "ganancia": 0.6627664053459743,
+    "entrenamiento": [
+      "LAB019",
+      "LAB020",
+      "LAB021"
+    ],
+    "observacion": "medias de ventanas de 30 min asimilables por el EKF, comparadas con la media predicha (gas.medias_ventana)",
+    "n_ventanas": {
+      "LAB019": 331,
+      "LAB020": 343,
+      "LAB021": 331
+    },
+    "mse_entrenamiento": 0.019418442361565914,
+    "kLa_mse_1pct_1_h": [
+      0.0730768241039882,
+      0.2736845811955378
+    ]
+  },
+  "pendientes": [
+    "Sin sección ekf: D_theta debe calcularse para esta calibración antes de usarla en el EKF."
+  ]
+}

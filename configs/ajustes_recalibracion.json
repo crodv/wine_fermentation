@@ -1,0 +1,129 @@
+{
+  "descripcion": "Ajustes de las recalibraciones de 2026-12: cuatro variantes = {YAN tratado, YAN crudo} × {secuencial, conjunta}. Cada variante tiene su notebook en notebooks/calibraciones/ y escribe su propio archivo de parámetros en configs/. configs/parametros_16_3.json no se modifica.",
+  "fecha": "2026-12-04",
+  "regla_crecimiento": "alguno",
+  "variantes": {
+    "yan_tratado_secuencial": {
+      "yan_tratado": true,
+      "esquema": "secuencial",
+      "notebook": "notebooks/calibraciones/cal_yan_tratado_secuencial.source.ipynb",
+      "parametros": "configs/parametros_yan_tratado_secuencial.json"
+    },
+    "yan_crudo_secuencial": {
+      "yan_tratado": false,
+      "esquema": "secuencial",
+      "notebook": "notebooks/calibraciones/cal_yan_crudo_secuencial.source.ipynb",
+      "parametros": "configs/parametros_yan_crudo_secuencial.json"
+    },
+    "yan_tratado_conjunta": {
+      "yan_tratado": true,
+      "esquema": "conjunta",
+      "notebook": "notebooks/calibraciones/cal_yan_tratado_conjunta.source.ipynb",
+      "parametros": "configs/parametros_yan_tratado_conjunta.json",
+      "secuencial_de_partida": "yan_tratado_secuencial"
+    },
+    "yan_crudo_conjunta": {
+      "yan_tratado": false,
+      "esquema": "conjunta",
+      "notebook": "notebooks/calibraciones/cal_yan_crudo_conjunta.source.ipynb",
+      "parametros": "configs/parametros_yan_crudo_conjunta.json",
+      "secuencial_de_partida": "yan_crudo_secuencial"
+    },
+    "yan_tratado_conjunta_sin_x019_021": {
+      "yan_tratado": true,
+      "esquema": "conjunta",
+      "notebook": "notebooks/calibraciones/cal_yan_tratado_conjunta_sin_x019_021.source.ipynb",
+      "parametros": "configs/parametros_yan_tratado_conjunta_sin_x019_021.json",
+      "secuencial_de_partida": "yan_tratado_secuencial",
+      "comparar_con": "yan_tratado_conjunta",
+      "excluir_del_ajuste": {"X": ["LAB019", "LAB020", "LAB021"]}
+    },
+    "yan_crudo_conjunta_sin_x019_021": {
+      "yan_tratado": false,
+      "esquema": "conjunta",
+      "notebook": "notebooks/calibraciones/cal_yan_crudo_conjunta_sin_x019_021.source.ipynb",
+      "parametros": "configs/parametros_yan_crudo_conjunta_sin_x019_021.json",
+      "secuencial_de_partida": "yan_crudo_secuencial",
+      "comparar_con": "yan_crudo_conjunta",
+      "excluir_del_ajuste": {"X": ["LAB019", "LAB020", "LAB021"]}
+    }
+  },
+  "_variantes": "YAN tratado: tratamiento_yan de configs/calibracion_quimica.json (lecturas ≤ 20 mg N/L a cero y exclusión desde agotamiento + 12 h), también en LAB019–021 cuando entran al ajuste. YAN crudo: todas las lecturas de YAN tal como están en las tablas depuradas, sin llevar a cero ni excluir. El resto de la preparación es igual (biomasa inicial corregida, pulso real, valores negativos de la tabla depurada a cero).",
+  "_excluir_del_ajuste": "Decisión del usuario del 2026-12-05: las variantes *_sin_x019_021 sacan del objetivo la biomasa viable de LAB019–021. Esos lotes casi no se airearon antes de muestrear y, sin agitación, sus muestras de biomasa no representan el mosto; LAB004–009 se airearon más y su biomasa sí es representativa (a cambio, su CO₂ no se usa). Se mantienen la X₀ corregida como condición inicial (configs/biomass_initial_conditions.json), la demás química de LAB019–021 y su CO₂. Los pesos del CO₂ salen de la calibración secuencial de la misma variante del YAN, que no usa la química de LAB019–021. `comparar_con` es la conjunta con esa biomasa, que el notebook muestra como referencia.",
+  "esquemas": {
+    "secuencial": {
+      "_descripcion": "Como la 16_3: primero la química con LAB004–009 y luego kLa y ganancia con la química fija (gas.ajustar_gas, perfil de kLa y ganancia analítica) en el CO₂ de LAB019–021.",
+      "quimica": ["LAB004", "LAB005", "LAB006", "LAB007", "LAB008", "LAB009"],
+      "co2": ["LAB019", "LAB020", "LAB021"]
+    },
+    "conjunta": {
+      "_descripcion": "Química y gas a la vez, con la química de LAB004–009 y de LAB019–021 y el CO₂ de LAB019–021. Cada serie de CO₂ se pondera con peso = √(n_eff/n)/σ, con σ y la autocorrelación de rezago 1 de los residuos de la calibración secuencial de la misma variante de YAN (calibracion.pesos_co2; n_eff del modelo AR(1), Zięba 2010, Metrol. Meas. Syst. 17(1):3–16, ec. 15). Así cada serie aporta del orden de n_eff residuos independientes en vez de cientos de ventanas autocorrelacionadas.",
+      "quimica": ["LAB004", "LAB005", "LAB006", "LAB007", "LAB008", "LAB009", "LAB019", "LAB020", "LAB021"],
+      "co2": ["LAB019", "LAB020", "LAB021"]
+    }
+  },
+  "co2": {
+    "_descripcion": "Observación de CO₂ en los ajustes: medias de ventanas de 30 min (LoteValidacion.ventanas_co2, factor de configs/co2_instrument.json) que el EKF asimila (ekf.ventanas_asimilables con ventanas_validas_consecutivas de configs/ekf.json), completas dentro de [inicio, horizonte]. Se comparan con la media predicha en la misma ventana (gas.medias_ventana). La 16_3 usaba medianas horarias comparadas con el flujo instantáneo; el cambio alinea la calibración con lo que observa el EKF.",
+    "ventana_h": 0.5
+  },
+  "holdout": {
+    "_descripcion": "Lotes que no entran al ajuste de cada esquema, para la comparación a lazo abierto. LAB025–027 según configs/datos_lab025_027.json (sección modelo).",
+    "secuencial": {
+      "quimica": ["LAB016", "LAB017", "LAB018", "LAB019", "LAB020", "LAB021", "LAB022", "LAB023", "LAB024", "LAB025", "LAB026", "LAB027"],
+      "co2": ["LAB016", "LAB017", "LAB018", "LAB022", "LAB023", "LAB024", "LAB025", "LAB026", "LAB027"]
+    },
+    "conjunta": {
+      "quimica": ["LAB016", "LAB017", "LAB018", "LAB022", "LAB023", "LAB024", "LAB025", "LAB026", "LAB027"],
+      "co2": ["LAB016", "LAB017", "LAB018", "LAB022", "LAB023", "LAB024", "LAB025", "LAB026", "LAB027"]
+    }
+  },
+  "ponderacion": {
+    "_descripcion": "Residuo químico estandarizado (predicción − observación)/σ, σ = max(piso, relativo·|observación|), la de configs/calibracion_quimica.json. GF (ensayo GLU-FRU-320 de LAB019–021, usado solo donde falta G o F) usa la misma forma que G y F por ser una sola medición directa de la suma.",
+    "piso": {"X": 0.06, "N": 0.012, "G": 2.5, "F": 2.5, "GF": 2.5, "E": 2.0},
+    "relativo": {"X": 0.08, "N": 0.08, "G": 0.025, "F": 0.025, "GF": 0.025, "E": 0.025}
+  },
+  "libres": {
+    "quimica": ["mu0", "betaG0", "betaF0", "Kig0", "Kie0", "Yxn", "Yeg", "Yef", "Kg0"],
+    "gas": ["kLa", "ganancia"],
+    "_origen": "notebooks/analisis/sensibilidad_identificabilidad.executed.ipynb: orden de estimabilidad por ortogonalización en el punto 16_3, agregando parámetros mientras el índice de colinealidad γ < 20 y el error estándar aproximado de ln θ < 1 en todo el conjunto. El mismo conjunto cumple el criterio en el esquema secuencial y en el conjunto. Los demás quedan fijos en el valor de configs/parametros_16_3.json."
+  },
+  "cotas": {
+    "mu0": [0.05, 1.0],
+    "betaG0": [0.1, 10.0],
+    "betaF0": [0.1, 10.0],
+    "Kn0": [0.001, 0.1],
+    "Kg0": [0.5, 100.0],
+    "Kf0": [0.5, 100.0],
+    "Kig0": [5.0, 1000.0],
+    "Kie0": [5.0, 1000.0],
+    "Kd0": [1e-05, 0.01],
+    "Yxn": [1.0, 100.0],
+    "Yxg": [0.1, 10.0],
+    "Yxf": [0.1, 10.0],
+    "Yeg": [0.1, 0.5114],
+    "Yef": [0.1, 0.5114],
+    "m0": [0.0001, 0.2],
+    "kLa": [0.001, 20.0],
+    "ganancia": [0.05, 3.0]
+  },
+  "_origen_cotas": "mu0, betaG0, betaF0, Kig0, Kie0, Yxn, Yeg y Yef: cotas de configs/calibracion_quimica.json (16_2). Yeg, Yef ≤ 0,5114 g/g: máximo estequiométrico 2·46,07/180,16. kLa y ganancia: configs/calibracion_gas.json. Las demás abarcan al menos un orden de magnitud a cada lado de los valores de literatura (Zenteno et al. 2010, tabla 2; Coleman et al. 2007) y de la 16_3; solo se usan si el parámetro queda libre.",
+  "inicios": {
+    "16_3": {"desde": "configs/parametros_16_3.json"},
+    "inicio_theta_full": {"desde": "configs/inicio_theta_full.json"},
+    "perturbado_16_3": {"desde": "configs/parametros_16_3.json", "sigma_log": 0.2, "semilla": 20261204}
+  },
+  "_inicios": "Cada inicio se recorta a las cotas. En el esquema conjunto se agrega como inicio el resultado de la calibración secuencial de la misma variante de YAN (secuencial_de_partida). Los parámetros fijos se toman siempre de configs/parametros_16_3.json; el gas de partida es el de la 16_3 (o el secuencial, en el esquema conjunto).",
+  "optimizador": {
+    "max_nfev": 150,
+    "diff_step": 0.001,
+    "ftol": 1e-06,
+    "xtol": 1e-06,
+    "gtol": 1e-06,
+    "_descripcion": "scipy least_squares (trf) en ln(parámetro), con Jacobiano por diferencias hacia adelante evaluado en paralelo (calibracion.ajustar_bloques)."
+  },
+  "gas_secuencial": {
+    "cotas": {"kLa": [0.001, 20.0], "ganancia": [0.05, 3.0]},
+    "puntos_perfil_kla": 65,
+    "_descripcion": "Como configs/calibracion_gas.json, pero con medias de ventanas de 30 min (sección co2)."
+  }
+}

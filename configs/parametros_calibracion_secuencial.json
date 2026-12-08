@@ -1,0 +1,1118 @@
+{
+  "calibracion": "calibracion_secuencial",
+  "descripcion": "Recalibración secuencial solicitada por el usuario: ocho libres y valores fijos del esquema 16_2/16_3, con la regla de crecimiento corregida actual y el criterio histórico de CO2.",
+  "notebook": "notebooks/calibraciones/calibracion_secuencial.source.ipynb",
+  "ajustes": "configs/ajustes_calibracion_secuencial.json",
+  "fecha": "2026-12-07",
+  "quimica": {
+    "mu0": 0.08673236560538373,
+    "betaG0": 0.42921358006597365,
+    "betaF0": 0.5957139708337732,
+    "Kn0": 0.008257860224319971,
+    "Kg0": 4.400775419123265,
+    "Kf0": 19.296083508118652,
+    "Kig0": 80.16634363379377,
+    "Kie0": 165.69336992494445,
+    "Kd0": 0.00044,
+    "Yxn": 5.274624347617664,
+    "Yxg": 0.9660935553477866,
+    "Yxf": 1.1098958529485594,
+    "Yeg": 0.45945273360050676,
+    "Yef": 0.5105353525221614,
+    "m0": 0.0183385793928771,
+    "_libres_en_el_ajuste": [
+      "mu0",
+      "betaG0",
+      "betaF0",
+      "Kig0",
+      "Kie0",
+      "Yxn",
+      "Yeg",
+      "Yef"
+    ],
+    "_fijos_desde": "configs/parametros_16_3.json",
+    "_unidades_referencia": "K a 20 °C; mu0 a 26,85 °C (300 K); beta a 23 °C; K_N0 en kg/m3 a 20 °C",
+    "_ajuste": {
+      "lotes": [
+        "LAB004",
+        "LAB005",
+        "LAB006",
+        "LAB007",
+        "LAB008",
+        "LAB009"
+      ],
+      "yan": "tratado",
+      "objetivo": 1334.4928224459402,
+      "n_residuos": 283,
+      "mse_ponderado": 4.715522340798375,
+      "corridas": [
+        {
+          "inicio": "inicio_theta_full",
+          "objetivo": 1334.4928224459402,
+          "mse": 4.715522340798375,
+          "estado": 2,
+          "exito": true,
+          "evaluaciones": 18,
+          "mensaje": "`ftol` termination condition is satisfied."
+        },
+        {
+          "inicio": "inicio_theta_full_perturbado",
+          "objetivo": 1334.5478782324963,
+          "mse": 4.715716884213769,
+          "estado": 2,
+          "exito": true,
+          "evaluaciones": 13,
+          "mensaje": "`ftol` termination condition is satisfied."
+        }
+      ]
+    }
+  },
+  "constantes_fijas": {
+    "Cde": 0.0415,
+    "Etd": 130000.0,
+    "R": 8.314,
+    "Eac": 59453.0,
+    "Eafe": 11000.0,
+    "EaKn": 46055.0,
+    "EaKg": 46055.0,
+    "EaKf": 46055.0,
+    "EaKig": 46055.0,
+    "EaKie": 46055.0,
+    "Eam": 37681.0,
+    "corte_azucar_mantencion_kg_m3": 1.0,
+    "_origen": "Repositorio anterior: src/wine_fermentation/model.py (FIXED_CONSTANTS); leyes térmicas de Zenteno 2010 / Boulton 1979"
+  },
+  "regla_crecimiento": {
+    "valor": "alguno",
+    "_descripcion": "Si se agota un azúcar, el restante paga todo el crecimiento."
+  },
+  "gas_modelo": {
+    "kLa": 0.14944928393471943,
+    "ganancia": 0.6446478448000338,
+    "entrenamiento": [
+      "LAB019",
+      "LAB020",
+      "LAB021"
+    ],
+    "observacion": "medianas horarias frente al flujo instantáneo interpolado a sus horas",
+    "objetivo": "media por lote del MSE, con igual peso por lote",
+    "mse_entrenamiento": 0.01865263848656021,
+    "n_observaciones": {
+      "LAB019": 166,
+      "LAB020": 172,
+      "LAB021": 166
+    }
+  },
+  "pendientes": [
+    "Calcular D_theta antes de usar esta calibración en el EKF.",
+    "El ajuste conserva el subconjunto histórico; la identificabilidad estructural no está demostrada."
+  ],
+  "evaluacion": {
+    "rmse": [
+      {
+        "lote": "LAB004",
+        "variable": "X",
+        "uso": "calibración química",
+        "n": 10,
+        "unidad": "g/L",
+        "RMSE": 0.2314957588191887
+      },
+      {
+        "lote": "LAB004",
+        "variable": "N",
+        "uso": "calibración química",
+        "n": 8,
+        "unidad": "mg N/L",
+        "RMSE": 28.287301295477103
+      },
+      {
+        "lote": "LAB004",
+        "variable": "G",
+        "uso": "calibración química",
+        "n": 12,
+        "unidad": "g/L",
+        "RMSE": 3.551376206973762
+      },
+      {
+        "lote": "LAB004",
+        "variable": "F",
+        "uso": "calibración química",
+        "n": 12,
+        "unidad": "g/L",
+        "RMSE": 7.071312438846982
+      },
+      {
+        "lote": "LAB004",
+        "variable": "GF",
+        "uso": "calibración química",
+        "n": 12,
+        "unidad": "g/L",
+        "RMSE": 10.51645418539567
+      },
+      {
+        "lote": "LAB004",
+        "variable": "E",
+        "uso": "calibración química",
+        "n": 4,
+        "unidad": "g/L",
+        "RMSE": 5.014643020970132
+      },
+      {
+        "lote": "LAB005",
+        "variable": "X",
+        "uso": "calibración química",
+        "n": 10,
+        "unidad": "g/L",
+        "RMSE": 0.157917238033984
+      },
+      {
+        "lote": "LAB005",
+        "variable": "N",
+        "uso": "calibración química",
+        "n": 8,
+        "unidad": "mg N/L",
+        "RMSE": 31.4676049325572
+      },
+      {
+        "lote": "LAB005",
+        "variable": "G",
+        "uso": "calibración química",
+        "n": 12,
+        "unidad": "g/L",
+        "RMSE": 2.4125550969934877
+      },
+      {
+        "lote": "LAB005",
+        "variable": "F",
+        "uso": "calibración química",
+        "n": 12,
+        "unidad": "g/L",
+        "RMSE": 5.962663777129977
+      },
+      {
+        "lote": "LAB005",
+        "variable": "GF",
+        "uso": "calibración química",
+        "n": 12,
+        "unidad": "g/L",
+        "RMSE": 5.203394161478424
+      },
+      {
+        "lote": "LAB005",
+        "variable": "E",
+        "uso": "calibración química",
+        "n": 4,
+        "unidad": "g/L",
+        "RMSE": 5.6129626914105915
+      },
+      {
+        "lote": "LAB006",
+        "variable": "X",
+        "uso": "calibración química",
+        "n": 12,
+        "unidad": "g/L",
+        "RMSE": 0.5544584722370537
+      },
+      {
+        "lote": "LAB006",
+        "variable": "N",
+        "uso": "calibración química",
+        "n": 9,
+        "unidad": "mg N/L",
+        "RMSE": 26.86113004240751
+      },
+      {
+        "lote": "LAB006",
+        "variable": "G",
+        "uso": "calibración química",
+        "n": 14,
+        "unidad": "g/L",
+        "RMSE": 9.758927032460983
+      },
+      {
+        "lote": "LAB006",
+        "variable": "F",
+        "uso": "calibración química",
+        "n": 14,
+        "unidad": "g/L",
+        "RMSE": 4.442667609483327
+      },
+      {
+        "lote": "LAB006",
+        "variable": "GF",
+        "uso": "calibración química",
+        "n": 14,
+        "unidad": "g/L",
+        "RMSE": 13.732914182401137
+      },
+      {
+        "lote": "LAB006",
+        "variable": "E",
+        "uso": "calibración química",
+        "n": 4,
+        "unidad": "g/L",
+        "RMSE": 4.394158930794401
+      },
+      {
+        "lote": "LAB007",
+        "variable": "X",
+        "uso": "calibración química",
+        "n": 11,
+        "unidad": "g/L",
+        "RMSE": 0.15455408641585694
+      },
+      {
+        "lote": "LAB007",
+        "variable": "N",
+        "uso": "calibración química",
+        "n": 8,
+        "unidad": "mg N/L",
+        "RMSE": 28.633097576773395
+      },
+      {
+        "lote": "LAB007",
+        "variable": "G",
+        "uso": "calibración química",
+        "n": 12,
+        "unidad": "g/L",
+        "RMSE": 2.3790947699330567
+      },
+      {
+        "lote": "LAB007",
+        "variable": "F",
+        "uso": "calibración química",
+        "n": 12,
+        "unidad": "g/L",
+        "RMSE": 3.702555909193303
+      },
+      {
+        "lote": "LAB007",
+        "variable": "GF",
+        "uso": "calibración química",
+        "n": 12,
+        "unidad": "g/L",
+        "RMSE": 5.065983498177877
+      },
+      {
+        "lote": "LAB007",
+        "variable": "E",
+        "uso": "calibración química",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 2.411200589233153
+      },
+      {
+        "lote": "LAB008",
+        "variable": "X",
+        "uso": "calibración química",
+        "n": 11,
+        "unidad": "g/L",
+        "RMSE": 0.17950163933258526
+      },
+      {
+        "lote": "LAB008",
+        "variable": "N",
+        "uso": "calibración química",
+        "n": 8,
+        "unidad": "mg N/L",
+        "RMSE": 21.62109676283218
+      },
+      {
+        "lote": "LAB008",
+        "variable": "G",
+        "uso": "calibración química",
+        "n": 12,
+        "unidad": "g/L",
+        "RMSE": 1.9967270865901445
+      },
+      {
+        "lote": "LAB008",
+        "variable": "F",
+        "uso": "calibración química",
+        "n": 12,
+        "unidad": "g/L",
+        "RMSE": 2.8863142494889553
+      },
+      {
+        "lote": "LAB008",
+        "variable": "GF",
+        "uso": "calibración química",
+        "n": 12,
+        "unidad": "g/L",
+        "RMSE": 3.441236782719562
+      },
+      {
+        "lote": "LAB008",
+        "variable": "E",
+        "uso": "calibración química",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 3.439539310140549
+      },
+      {
+        "lote": "LAB009",
+        "variable": "X",
+        "uso": "calibración química",
+        "n": 10,
+        "unidad": "g/L",
+        "RMSE": 0.21102752511103032
+      },
+      {
+        "lote": "LAB009",
+        "variable": "N",
+        "uso": "calibración química",
+        "n": 6,
+        "unidad": "mg N/L",
+        "RMSE": 38.75510641546448
+      },
+      {
+        "lote": "LAB009",
+        "variable": "G",
+        "uso": "calibración química",
+        "n": 11,
+        "unidad": "g/L",
+        "RMSE": 2.281230928893684
+      },
+      {
+        "lote": "LAB009",
+        "variable": "F",
+        "uso": "calibración química",
+        "n": 11,
+        "unidad": "g/L",
+        "RMSE": 4.021130265506293
+      },
+      {
+        "lote": "LAB009",
+        "variable": "GF",
+        "uso": "calibración química",
+        "n": 11,
+        "unidad": "g/L",
+        "RMSE": 5.948160860737619
+      },
+      {
+        "lote": "LAB009",
+        "variable": "E",
+        "uso": "calibración química",
+        "n": 4,
+        "unidad": "g/L",
+        "RMSE": 1.2632539445387332
+      },
+      {
+        "lote": "LAB016",
+        "variable": "X",
+        "uso": "holdout",
+        "n": 3,
+        "unidad": "g/L",
+        "RMSE": 0.2874608093887696
+      },
+      {
+        "lote": "LAB016",
+        "variable": "N",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "mg N/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB016",
+        "variable": "G",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB016",
+        "variable": "F",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB016",
+        "variable": "GF",
+        "uso": "holdout",
+        "n": 8,
+        "unidad": "g/L",
+        "RMSE": 8.906935141269432
+      },
+      {
+        "lote": "LAB016",
+        "variable": "E",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB016",
+        "variable": "CO2",
+        "uso": "holdout",
+        "n": 152,
+        "unidad": "g/(L·h)",
+        "RMSE": 0.1345560877717087
+      },
+      {
+        "lote": "LAB017",
+        "variable": "X",
+        "uso": "holdout",
+        "n": 3,
+        "unidad": "g/L",
+        "RMSE": 0.4530457492762289
+      },
+      {
+        "lote": "LAB017",
+        "variable": "N",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "mg N/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB017",
+        "variable": "G",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB017",
+        "variable": "F",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB017",
+        "variable": "GF",
+        "uso": "holdout",
+        "n": 8,
+        "unidad": "g/L",
+        "RMSE": 9.977880312832582
+      },
+      {
+        "lote": "LAB017",
+        "variable": "E",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB017",
+        "variable": "CO2",
+        "uso": "holdout",
+        "n": 141,
+        "unidad": "g/(L·h)",
+        "RMSE": 0.14436700639682143
+      },
+      {
+        "lote": "LAB018",
+        "variable": "X",
+        "uso": "holdout",
+        "n": 3,
+        "unidad": "g/L",
+        "RMSE": 0.34798149761111563
+      },
+      {
+        "lote": "LAB018",
+        "variable": "N",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "mg N/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB018",
+        "variable": "G",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB018",
+        "variable": "F",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB018",
+        "variable": "GF",
+        "uso": "holdout",
+        "n": 8,
+        "unidad": "g/L",
+        "RMSE": 9.996348514637443
+      },
+      {
+        "lote": "LAB018",
+        "variable": "E",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB018",
+        "variable": "CO2",
+        "uso": "holdout",
+        "n": 141,
+        "unidad": "g/(L·h)",
+        "RMSE": 0.12722696747906695
+      },
+      {
+        "lote": "LAB019",
+        "variable": "X",
+        "uso": "holdout",
+        "n": 10,
+        "unidad": "g/L",
+        "RMSE": 0.35299353539843414
+      },
+      {
+        "lote": "LAB019",
+        "variable": "N",
+        "uso": "holdout",
+        "n": 12,
+        "unidad": "mg N/L",
+        "RMSE": 49.04755518842838
+      },
+      {
+        "lote": "LAB019",
+        "variable": "G",
+        "uso": "holdout",
+        "n": 7,
+        "unidad": "g/L",
+        "RMSE": 1.8303938800757984
+      },
+      {
+        "lote": "LAB019",
+        "variable": "F",
+        "uso": "holdout",
+        "n": 7,
+        "unidad": "g/L",
+        "RMSE": 3.6294035437927805
+      },
+      {
+        "lote": "LAB019",
+        "variable": "GF",
+        "uso": "holdout",
+        "n": 11,
+        "unidad": "g/L",
+        "RMSE": 6.837595467517091
+      },
+      {
+        "lote": "LAB019",
+        "variable": "E",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 12.705874846579187
+      },
+      {
+        "lote": "LAB019",
+        "variable": "CO2",
+        "uso": "calibración CO₂",
+        "n": 166,
+        "unidad": "g/(L·h)",
+        "RMSE": 0.11658250359364386
+      },
+      {
+        "lote": "LAB020",
+        "variable": "X",
+        "uso": "holdout",
+        "n": 10,
+        "unidad": "g/L",
+        "RMSE": 0.5330766305370983
+      },
+      {
+        "lote": "LAB020",
+        "variable": "N",
+        "uso": "holdout",
+        "n": 12,
+        "unidad": "mg N/L",
+        "RMSE": 12.507850391701698
+      },
+      {
+        "lote": "LAB020",
+        "variable": "G",
+        "uso": "holdout",
+        "n": 6,
+        "unidad": "g/L",
+        "RMSE": 6.929146620842596
+      },
+      {
+        "lote": "LAB020",
+        "variable": "F",
+        "uso": "holdout",
+        "n": 6,
+        "unidad": "g/L",
+        "RMSE": 5.4392487410729595
+      },
+      {
+        "lote": "LAB020",
+        "variable": "GF",
+        "uso": "holdout",
+        "n": 11,
+        "unidad": "g/L",
+        "RMSE": 7.952707465090474
+      },
+      {
+        "lote": "LAB020",
+        "variable": "E",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 4.827237881500043
+      },
+      {
+        "lote": "LAB020",
+        "variable": "CO2",
+        "uso": "calibración CO₂",
+        "n": 172,
+        "unidad": "g/(L·h)",
+        "RMSE": 0.07560254970591669
+      },
+      {
+        "lote": "LAB021",
+        "variable": "X",
+        "uso": "holdout",
+        "n": 10,
+        "unidad": "g/L",
+        "RMSE": 0.525111744682897
+      },
+      {
+        "lote": "LAB021",
+        "variable": "N",
+        "uso": "holdout",
+        "n": 12,
+        "unidad": "mg N/L",
+        "RMSE": 17.701883197807955
+      },
+      {
+        "lote": "LAB021",
+        "variable": "G",
+        "uso": "holdout",
+        "n": 7,
+        "unidad": "g/L",
+        "RMSE": 7.850156758227574
+      },
+      {
+        "lote": "LAB021",
+        "variable": "F",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 8.236493014492819
+      },
+      {
+        "lote": "LAB021",
+        "variable": "GF",
+        "uso": "holdout",
+        "n": 9,
+        "unidad": "g/L",
+        "RMSE": 14.179289132918166
+      },
+      {
+        "lote": "LAB021",
+        "variable": "E",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 4.1450738031032675
+      },
+      {
+        "lote": "LAB021",
+        "variable": "CO2",
+        "uso": "calibración CO₂",
+        "n": 166,
+        "unidad": "g/(L·h)",
+        "RMSE": 0.19144369875627418
+      },
+      {
+        "lote": "LAB022",
+        "variable": "X",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 0.3118810543050614
+      },
+      {
+        "lote": "LAB022",
+        "variable": "N",
+        "uso": "holdout",
+        "n": 6,
+        "unidad": "mg N/L",
+        "RMSE": 47.557570444266226
+      },
+      {
+        "lote": "LAB022",
+        "variable": "G",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 8.692579855339709
+      },
+      {
+        "lote": "LAB022",
+        "variable": "F",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 10.70075534683862
+      },
+      {
+        "lote": "LAB022",
+        "variable": "GF",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 19.324057728833274
+      },
+      {
+        "lote": "LAB022",
+        "variable": "E",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB022",
+        "variable": "CO2",
+        "uso": "holdout",
+        "n": 377,
+        "unidad": "g/(L·h)",
+        "RMSE": 0.21363991927203346
+      },
+      {
+        "lote": "LAB023",
+        "variable": "X",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 0.3377379746667711
+      },
+      {
+        "lote": "LAB023",
+        "variable": "N",
+        "uso": "holdout",
+        "n": 6,
+        "unidad": "mg N/L",
+        "RMSE": 71.82491414292905
+      },
+      {
+        "lote": "LAB023",
+        "variable": "G",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 4.447080209279485
+      },
+      {
+        "lote": "LAB023",
+        "variable": "F",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 7.955784318148101
+      },
+      {
+        "lote": "LAB023",
+        "variable": "GF",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 11.851076183755392
+      },
+      {
+        "lote": "LAB023",
+        "variable": "E",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB023",
+        "variable": "CO2",
+        "uso": "holdout",
+        "n": 377,
+        "unidad": "g/(L·h)",
+        "RMSE": 0.1522842383086147
+      },
+      {
+        "lote": "LAB024",
+        "variable": "X",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 0.5776984729102287
+      },
+      {
+        "lote": "LAB024",
+        "variable": "N",
+        "uso": "holdout",
+        "n": 6,
+        "unidad": "mg N/L",
+        "RMSE": 80.30636613396207
+      },
+      {
+        "lote": "LAB024",
+        "variable": "G",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 8.561796637746342
+      },
+      {
+        "lote": "LAB024",
+        "variable": "F",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 11.901004177328064
+      },
+      {
+        "lote": "LAB024",
+        "variable": "GF",
+        "uso": "holdout",
+        "n": 5,
+        "unidad": "g/L",
+        "RMSE": 18.728951495974737
+      },
+      {
+        "lote": "LAB024",
+        "variable": "E",
+        "uso": "holdout",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB024",
+        "variable": "CO2",
+        "uso": "holdout",
+        "n": 377,
+        "unidad": "g/(L·h)",
+        "RMSE": 0.1758937118610586
+      },
+      {
+        "lote": "LAB025",
+        "variable": "X",
+        "uso": "transferencia",
+        "n": 9,
+        "unidad": "g/L",
+        "RMSE": 0.5420636784252792
+      },
+      {
+        "lote": "LAB025",
+        "variable": "N",
+        "uso": "transferencia",
+        "n": 10,
+        "unidad": "mg N/L",
+        "RMSE": 88.87977041895059
+      },
+      {
+        "lote": "LAB025",
+        "variable": "G",
+        "uso": "transferencia",
+        "n": 8,
+        "unidad": "g/L",
+        "RMSE": 9.397192162047462
+      },
+      {
+        "lote": "LAB025",
+        "variable": "F",
+        "uso": "transferencia",
+        "n": 8,
+        "unidad": "g/L",
+        "RMSE": 7.378428102980835
+      },
+      {
+        "lote": "LAB025",
+        "variable": "GF",
+        "uso": "transferencia",
+        "n": 8,
+        "unidad": "g/L",
+        "RMSE": 15.56813868317187
+      },
+      {
+        "lote": "LAB025",
+        "variable": "E",
+        "uso": "transferencia",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB025",
+        "variable": "CO2",
+        "uso": "transferencia",
+        "n": 413,
+        "unidad": "g/(L·h)",
+        "RMSE": 0.11962095977468158
+      },
+      {
+        "lote": "LAB026",
+        "variable": "X",
+        "uso": "transferencia",
+        "n": 9,
+        "unidad": "g/L",
+        "RMSE": 0.32015988098347564
+      },
+      {
+        "lote": "LAB026",
+        "variable": "N",
+        "uso": "transferencia",
+        "n": 10,
+        "unidad": "mg N/L",
+        "RMSE": 59.764567671486645
+      },
+      {
+        "lote": "LAB026",
+        "variable": "G",
+        "uso": "transferencia",
+        "n": 8,
+        "unidad": "g/L",
+        "RMSE": 3.678489730543178
+      },
+      {
+        "lote": "LAB026",
+        "variable": "F",
+        "uso": "transferencia",
+        "n": 8,
+        "unidad": "g/L",
+        "RMSE": 4.367459712689222
+      },
+      {
+        "lote": "LAB026",
+        "variable": "GF",
+        "uso": "transferencia",
+        "n": 8,
+        "unidad": "g/L",
+        "RMSE": 7.448558824006584
+      },
+      {
+        "lote": "LAB026",
+        "variable": "E",
+        "uso": "transferencia",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB026",
+        "variable": "CO2",
+        "uso": "transferencia",
+        "n": 413,
+        "unidad": "g/(L·h)",
+        "RMSE": 0.138269173605786
+      },
+      {
+        "lote": "LAB027",
+        "variable": "X",
+        "uso": "transferencia",
+        "n": 9,
+        "unidad": "g/L",
+        "RMSE": 0.5691094530912318
+      },
+      {
+        "lote": "LAB027",
+        "variable": "N",
+        "uso": "transferencia",
+        "n": 10,
+        "unidad": "mg N/L",
+        "RMSE": 71.99663155609576
+      },
+      {
+        "lote": "LAB027",
+        "variable": "G",
+        "uso": "transferencia",
+        "n": 8,
+        "unidad": "g/L",
+        "RMSE": 5.0431141715446355
+      },
+      {
+        "lote": "LAB027",
+        "variable": "F",
+        "uso": "transferencia",
+        "n": 8,
+        "unidad": "g/L",
+        "RMSE": 5.221321039778838
+      },
+      {
+        "lote": "LAB027",
+        "variable": "GF",
+        "uso": "transferencia",
+        "n": 8,
+        "unidad": "g/L",
+        "RMSE": 9.572062605713418
+      },
+      {
+        "lote": "LAB027",
+        "variable": "E",
+        "uso": "transferencia",
+        "n": 0,
+        "unidad": "g/L",
+        "RMSE": null
+      },
+      {
+        "lote": "LAB027",
+        "variable": "CO2",
+        "uso": "transferencia",
+        "n": 413,
+        "unidad": "g/(L·h)",
+        "RMSE": 0.149581107408596
+      }
+    ],
+    "auditoria_yan": [
+      {
+        "lote": "LAB004",
+        "lecturas_originales": 13,
+        "corregidas_a_cero": 4,
+        "excluidas": 4,
+        "muestras_del_objetivo": 8
+      },
+      {
+        "lote": "LAB005",
+        "lecturas_originales": 13,
+        "corregidas_a_cero": 4,
+        "excluidas": 4,
+        "muestras_del_objetivo": 8
+      },
+      {
+        "lote": "LAB006",
+        "lecturas_originales": 15,
+        "corregidas_a_cero": 1,
+        "excluidas": 5,
+        "muestras_del_objetivo": 9
+      },
+      {
+        "lote": "LAB007",
+        "lecturas_originales": 13,
+        "corregidas_a_cero": 2,
+        "excluidas": 4,
+        "muestras_del_objetivo": 8
+      },
+      {
+        "lote": "LAB008",
+        "lecturas_originales": 13,
+        "corregidas_a_cero": 3,
+        "excluidas": 4,
+        "muestras_del_objetivo": 8
+      },
+      {
+        "lote": "LAB009",
+        "lecturas_originales": 12,
+        "corregidas_a_cero": 2,
+        "excluidas": 5,
+        "muestras_del_objetivo": 6
+      }
+    ]
+  }
+}

@@ -55,11 +55,31 @@ filtro = ekf.filtrar(lab019.lote, lab019.ventanas_co2, lab019.horizonte, theta, 
 
 ## Notebooks
 
+La calibración de trabajo es `calibracion_secuencial`: YAN tratado, esquema
+secuencial, ocho parámetros químicos libres de 16_3, crecimiento corregido y
+CO₂ ajustado con medianas horarias. Sus parámetros están en
+`configs/parametros_calibracion_secuencial.json`.
+
+El notebook agrupa cada variable en una figura: los seis lotes de calibración
+química se presentan juntos. Calibración, holdout y transferencia están separados.
+En CO₂ se dibujan líneas medidas y predichas, sin marcadores, en paneles altos.
+Las figuras y tablas se muestran únicamente en el notebook; no se exportan archivos.
+El YAN de LAB004–009 se dibuja y evalúa con las mismas correcciones y exclusiones
+utilizadas en el ajuste. Por defecto se conservan los parámetros ya estimados;
+`ejecucion.recalibrar` en `configs/ajustes_calibracion_secuencial.json` permite
+repetir la estimación.
+
 | Tema | Código | Resultados |
 |---|---|---|
 | Preparación de datos LAB004–009, MS007–016 y LAB013–015; LAB016–024 tal como entran al modelo | [Código](notebooks/preparing_data/preparing_data.source.ipynb) | [Resultados](notebooks/preparing_data/preparing_data.executed.ipynb) |
 | Perfiles LAB022–024 (Y15, Oculyze, temperatura y CO₂) | [Código](notebooks/preparing_data/lab022_024_data.source.ipynb) | [Resultados](notebooks/preparing_data/lab022_024_data.executed.ipynb) |
-| Calibración 16_3 con las reglas vigentes | [Código](notebooks/calibraciones/16_3_reglas_vigentes.source.ipynb) | [Resultados](notebooks/calibraciones/16_3_reglas_vigentes.executed.ipynb) |
+| Calibración secuencial vigente | [Código](notebooks/calibraciones/calibracion_secuencial.source.ipynb) | [Resultados](notebooks/calibraciones/calibracion_secuencial.executed.ipynb) |
+| Referencia 16_3 con reglas vigentes, sin recalibrar | [Código](notebooks/calibraciones/16_3_reglas_vigentes.source.ipynb) | [Resultados](notebooks/calibraciones/16_3_reglas_vigentes.executed.ipynb) |
+
+Se retiraron los notebooks de las variantes descartadas y su comparación general.
+Sus JSON de parámetros se conservan porque el notebook de sensibilidad e
+identificabilidad todavía analiza las variantes secuenciales anteriores de nueve
+libres; ese diagnóstico aún no corresponde a la calibración actual de ocho libres.
 
 Para regenerar un `.executed`, desde la carpeta del notebook:
 
@@ -71,5 +91,5 @@ jupyter nbconvert --to notebook --execute nombre.source.ipynb --output nombre.ex
 
 ## Pendiente
 
-- Recalibrar la química; luego kLa y ganancia (`gas.ajustar_gas`) y D_θ.
+- Calcular D_θ para la calibración actual antes de usarla en el EKF.
 - Decidir X₀ de LAB023–024 (ver `pendientes` en los configs).

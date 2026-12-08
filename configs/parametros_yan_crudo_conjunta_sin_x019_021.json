@@ -1,0 +1,185 @@
+{
+  "calibracion": "yan_crudo_conjunta_sin_x019_021",
+  "descripcion": "Recalibración yan_crudo_conjunta_sin_x019_021: YAN crudo, esquema conjunta; sin X de LAB019, LAB020, LAB021 en el objetivo. Generado por el notebook indicado; no editar a mano.",
+  "notebook": "notebooks/calibraciones/cal_yan_crudo_conjunta_sin_x019_021.source.ipynb",
+  "ajustes": "configs/ajustes_recalibracion.json (variantes.yan_crudo_conjunta_sin_x019_021)",
+  "fecha": "2026-12-05",
+  "quimica": {
+    "mu0": 0.07961381002752262,
+    "betaG0": 0.5802480465859745,
+    "betaF0": 0.5193223535484404,
+    "Kn0": 0.008257860224319971,
+    "Kg0": 26.866146402288564,
+    "Kf0": 19.296083508118652,
+    "Kig0": 106.36770217368655,
+    "Kie0": 242.4618854671291,
+    "Kd0": 0.00044,
+    "Yxn": 5.441807257366071,
+    "Yxg": 0.9660935553477866,
+    "Yxf": 1.1098958529485594,
+    "Yeg": 0.4194070177407772,
+    "Yef": 0.5113220934463469,
+    "m0": 0.0183385793928771,
+    "_libres_en_el_ajuste": [
+      "mu0",
+      "betaG0",
+      "betaF0",
+      "Kig0",
+      "Kie0",
+      "Yxn",
+      "Yeg",
+      "Yef",
+      "Kg0"
+    ],
+    "_fijos_desde": "configs/parametros_16_3.json",
+    "_unidades_referencia": "K a 20 °C; mu0 a 26,85 °C (300 K); beta a 23 °C; K_N0 en kg/m3 a 20 °C",
+    "_ajuste": {
+      "lotes": [
+        "LAB004",
+        "LAB005",
+        "LAB006",
+        "LAB007",
+        "LAB008",
+        "LAB009",
+        "LAB019",
+        "LAB020",
+        "LAB021"
+      ],
+      "yan": "crudo",
+      "objetivo": 2244.489520709002,
+      "objetivo_por_componente": {
+        "química LAB004–009": 1499.9536505728136,
+        "química LAB019–021": 676.36937737726,
+        "CO₂ LAB019–021": 68.166492758929,
+        "total": 2244.4895207090026
+      },
+      "n_residuos": 1416,
+      "s2": 1.5975014382270478,
+      "mejor_inicio": "perturbado_16_3",
+      "corridas": [
+        {
+          "inicio": "secuencial",
+          "objetivo": 2249.9409666148235,
+          "evaluaciones": 21,
+          "jacobianos": 13,
+          "estado": 3,
+          "en_cota": ""
+        },
+        {
+          "inicio": "16_3",
+          "objetivo": 2245.405045225192,
+          "evaluaciones": 20,
+          "jacobianos": 10,
+          "estado": 3,
+          "en_cota": ""
+        },
+        {
+          "inicio": "inicio_theta_full",
+          "objetivo": 2247.648845199189,
+          "evaluaciones": 29,
+          "jacobianos": 17,
+          "estado": 3,
+          "en_cota": ""
+        },
+        {
+          "inicio": "perturbado_16_3",
+          "objetivo": 2244.489520709002,
+          "evaluaciones": 25,
+          "jacobianos": 14,
+          "estado": 3,
+          "en_cota": ""
+        }
+      ],
+      "se_ln": {
+        "mu0": 0.01141027381037512,
+        "betaG0": 0.10321017557124017,
+        "betaF0": 0.12148823391507277,
+        "Kig0": 0.25185852333658804,
+        "Kie0": 0.43794464745349126,
+        "Yxn": 0.016048409788617983,
+        "Yeg": 0.0796350218165964,
+        "Yef": 0.07501753293063738,
+        "Kg0": 0.2257123886511626
+      },
+      "esquema": "conjunto: química y gas en un mismo objetivo",
+      "excluidas_del_ajuste": {
+        "LAB019": [
+          "X"
+        ],
+        "LAB020": [
+          "X"
+        ],
+        "LAB021": [
+          "X"
+        ]
+      }
+    }
+  },
+  "constantes_fijas": {
+    "Cde": 0.0415,
+    "Etd": 130000.0,
+    "R": 8.314,
+    "Eac": 59453.0,
+    "Eafe": 11000.0,
+    "EaKn": 46055.0,
+    "EaKg": 46055.0,
+    "EaKf": 46055.0,
+    "EaKig": 46055.0,
+    "EaKie": 46055.0,
+    "Eam": 37681.0,
+    "corte_azucar_mantencion_kg_m3": 1.0,
+    "_origen": "Repositorio anterior: src/wine_fermentation/model.py (FIXED_CONSTANTS); leyes térmicas de Zenteno 2010 / Boulton 1979"
+  },
+  "regla_crecimiento": {
+    "valor": "alguno",
+    "_descripcion": "Regla vigente de modelo.py: al agotarse un azúcar, el otro paga todo el crecimiento."
+  },
+  "gas_modelo": {
+    "kLa": 0.11115732146230038,
+    "ganancia": 0.6292986336223576,
+    "entrenamiento": [
+      "LAB019",
+      "LAB020",
+      "LAB021"
+    ],
+    "observacion": "medias de ventanas de 30 min asimilables por el EKF, comparadas con la media predicha (gas.medias_ventana)",
+    "n_ventanas": {
+      "LAB019": 331,
+      "LAB020": 343,
+      "LAB021": 331
+    },
+    "pesos_co2": {
+      "LAB019": {
+        "n": 331.0,
+        "sigma": 0.12802301450540404,
+        "rho": 0.9542954057946385,
+        "n_eff": 7.741010206091831,
+        "peso": 1.1945292097797455
+      },
+      "LAB020": {
+        "n": 343.0,
+        "sigma": 0.06264613268841064,
+        "rho": 0.6800615167413945,
+        "n_eff": 65.31838189505616,
+        "peso": 6.965886321161427
+      },
+      "LAB021": {
+        "n": 331.0,
+        "sigma": 0.19478410924277267,
+        "rho": 0.9821332609111336,
+        "n_eff": 2.98359891085038,
+        "peso": 0.4874192750817198
+      }
+    },
+    "_pesos_co2": "σ y ρ de los residuos de configs/parametros_yan_crudo_secuencial.json; peso = √(n_eff/n)/σ (calibracion.pesos_co2)",
+    "mse_entrenamiento": 0.017964725742508125,
+    "_mse_entrenamiento": "media por lote del error cuadrático medio, sin pesos (mismo criterio que gas.ajustar_gas)",
+    "se_ln": {
+      "kLa": 0.8031275413810041,
+      "ganancia": 0.03657884856831321
+    }
+  },
+  "pendientes": [
+    "Sin sección ekf: D_theta debe calcularse para esta calibración antes de usarla en el EKF."
+  ]
+}

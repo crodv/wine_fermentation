@@ -88,12 +88,15 @@ def _perfil_temperatura(raiz, nombre, t0):
     return perfil
 
 
-def lotes_calibracion(raiz=None, config=None):
+def lotes_calibracion(raiz=None, config=None, yan_tratado=True):
     """Lotes LAB004–009 listos para el ajuste químico.
 
     Devuelve (lotes, perfiles): `lotes` es una lista de `Lote` con malla de
-    tiempo refinada para la temperatura, pulso real, biomasa inicial corregida
-    y YAN tratado; `perfiles` son los perfiles térmicos por lote.
+    tiempo refinada para la temperatura, pulso real y biomasa inicial
+    corregida; `perfiles` son los perfiles térmicos por lote. Con
+    `yan_tratado=True` (calibración 16_2/16_3) el YAN pasa por `tratar_yan`
+    (`tratamiento_yan` de la configuración); con `False` se conservan todas
+    las lecturas de YAN tal como están en la tabla depurada.
     """
     raiz = Path(raiz or raiz_repositorio())
     config = config or cargar_config(raiz)
@@ -126,7 +129,8 @@ def lotes_calibracion(raiz=None, config=None):
                        temperatura_c=np.interp(malla, perfil.t_h, perfil.filtrada),
                        pulsos=((hora_pulso, pulso["dosis_g_N_L"]),), observaciones=obs)
         lote = corregir_biomasa_inicial(lote, config["biomasa_inicial"])
-        lote = tratar_yan(lote, config["tratamiento_yan"])
+        if yan_tratado:
+            lote = tratar_yan(lote, config["tratamiento_yan"])
         lotes.append(lote)
     return lotes, perfiles
 
@@ -159,6 +163,31 @@ def tratar_yan(lote, regla):
         agotamiento = float(lote.tiempo[idx[0]])
     obs["N"][lote.tiempo > agotamiento + regla["horas_tras_agotamiento"]] = np.nan
     return replace(lote, observaciones=obs)
+
+
+def lote_de_calibracion(lv, regla_yan=None):
+    """Convierte un `LoteValidacion` en un `Lote` con muestras en la malla.
+
+    Para usar LAB019–021 en un ajuste: la malla del lote se corta en el
+    horizonte y se le agregan las horas de muestreo; `observaciones` lleva X,
+    N, G, F, E y GF (NaN donde no hay muestra). Con `regla_yan` el YAN pasa
+    por `tratar_yan`, igual que en LAB004–009.
+    """
+    lote = lv.lote
+    obs = lv.observaciones.loc[lv.observaciones.t_h.le(lv.horizonte + 1e-9)]
+    base = lote.tiempo[lote.tiempo <= lv.horizonte + 1e-9]
+    malla = np.unique(np.r_[base, lv.horizonte, obs.t_h.to_numpy(float)])
+    malla = malla[malla >= lote.tiempo[0] - 1e-12]
+    valores = {}
+    for estado in (*ESTADOS, "GF"):
+        serie = obs.loc[obs.estado.eq(estado)]
+        assert serie.t_h.is_unique, (lote.nombre, estado)
+        v = np.full(len(malla), np.nan)
+        v[np.searchsorted(malla, serie.t_h.to_numpy(float))] = serie.valor.to_numpy(float)
+        valores[estado] = v
+    nuevo = replace(lote, tiempo=malla, temperatura_c=np.interp(malla, lote.tiempo, lote.temperatura_c),
+                    observaciones=valores)
+    return tratar_yan(nuevo, regla_yan) if regla_yan is not None else nuevo
 
 
 # ---------------------------------------------------------------------------
@@ -313,9 +342,9 @@ def _registros_lab016_021(raiz, c, zona):
                          sheet_name="CondicionesIniciales").set_index("CodigoLab")
     carpeta_019 = raiz / "data/original/natural/lab019_021"
     t0_019 = pd.Timestamp(c["inicio_lab019_021_local"])
-    co2_019 = _leer_desde(carpeta_019 / "backup_global_co2_completo.csv",
+    co2_019 = _leer_desde(carpeta_019 / "backup_global_co2_lab019_021.csv",
                           ["timestamp", "fermentador", "flow_sccm"], t0_019 - previa)
-    temp_019 = _leer_desde(carpeta_019 / "backup_global_temperatura_completo.csv",
+    temp_019 = _leer_desde(carpeta_019 / "backup_global_temperatura_lab019_021.csv",
                            ["timestamp", "fermentador", "T", "SP"], t0_019 - previa)
     temp_016 = {"LAB016": "Temp_F1_LAB016.csv", "LAB017": "Temp_F2_LAB017.csv",
                 "LAB018": "Temp_F3._LAB018.csv"}

@@ -965,6 +965,9 @@ class LightFermenterPanel(ttk.Frame):
         self.min_on_seconds = 30.0           # s, tiempo mínimo abierto antes de cerrar
         self.min_off_seconds = 30.0          # s, tiempo mínimo cerrado antes de volver a abrir
         self.last_mode_change = now()
+        # Al entrar o salir del modo manual se descarta la inversión pendiente
+        # del automático, para que no se reanude con datos de antes.
+        self.manual_mode.trace_add("write", lambda *_a: self._reset_inversion_pendiente())
 
         self.csv_dir = tk.StringVar(value=os.path.abspath("./Proceso"))
         self.csv_name = tk.StringVar(value=f"Temp_{self.name}.csv")
@@ -1261,30 +1264,38 @@ class LightFermenterPanel(ttk.Frame):
         self.freq_nut.set(value)
         self.freq_entry.set(f"{value:.1f}")
 
+    def _reset_inversion_pendiente(self):
+        self.switch_lock_until = None
+        self.pending_mode = None
+
+    def _set_valvulas_manual(self, cold, hot):
+        """Mueve las válvulas a mano y, si cambian, reinicia el cronómetro del
+        automático, para que al volver a automático los tiempos mínimos se
+        cuenten desde este cambio y no desde el último del automático."""
+        if (self.cold_in, self.hot_in) != (cold, hot):
+            self.last_mode_change = now()
+        self.cold_in = cold
+        self.hot_in = hot
+        self._apply_relays()
+        self._sync_leds()
+
     def forzar_frio(self):
         if not self._can_force():
             return
-        self.cold_in = True
-        self.hot_in = False
-        self._apply_relays()
-        self._sync_leds()
+        self._set_valvulas_manual(cold=True, hot=False)
 
     def forzar_caliente(self):
         if not self._can_force():
             return
-        self.hot_in = True
-        self.cold_in = False
-        self._apply_relays()
-        self._sync_leds()
+        self._set_valvulas_manual(cold=False, hot=True)
 
     def cerrar_todo(self):
-        self.cold_in = False
-        self.hot_in = False
-        self._apply_relays()
-        self._sync_leds()
+        self._set_valvulas_manual(cold=False, hot=False)
 
     def stop_all(self):
         self.manual_mode.set(True)
+        if self.cold_in or self.hot_in:
+            self.last_mode_change = now()
         self.cold_in = False
         self.hot_in = False
         self.nut_running_until = None

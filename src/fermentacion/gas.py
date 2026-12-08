@@ -97,14 +97,15 @@ def derivadas_gas(theta, lote, gas, s0):
     return extra
 
 
-def simular(lote, theta, gas, regla="alguno"):
+def simular(lote, theta, gas, regla="alguno", tolerancias=None):
     """Simula química y CO₂ en la malla del lote.
 
     Devuelve las columnas de `modelo.simular` más Cd, I (emisión acumulada sin
     ganancia), Csat, q_ef, q_gas y q_pred = ganancia · q_gas [g/(L·h)].
+    `tolerancias`: como en `modelo.simular`.
     """
     s0 = azucar_inicial(lote)
-    tabla = modelo.simular(lote, theta, regla, derivadas_gas(theta, lote, gas, s0), (0., 0.))
+    tabla = modelo.simular(lote, theta, regla, derivadas_gas(theta, lote, gas, s0), (0., 0.), tolerancias)
     tabla = tabla.rename(columns={"extra_0": "Cd", "extra_1": "I"})
     filas = []
     for t, y in zip(tabla.index, tabla[list(modelo.ESTADOS) + ["Cd"]].to_numpy()):
@@ -132,13 +133,50 @@ def medias_ventana(tabla, gas, fines, ancho=.5):
     return pd.Series(media, index=fines, name="q_pred_media")
 
 
-def ajustar_gas(lotes, observaciones, theta, regla, cotas, puntos=65, verbose=True):
+def _predicciones_sin_ganancia(lotes, observaciones, theta, regla, kla, ancho):
+    """Flujo predicho con ganancia 1 en las horas (o ventanas) observadas, por lote."""
+    gas = ParametrosGas(float(kla), 1.)
+    pares = []
+    for lote, obs in zip(lotes, observaciones):
+        tabla = simular(lote, theta, gas, regla)
+        horas = obs.index.to_numpy(float)
+        if ancho is None:
+            x = np.interp(horas, tabla.index, tabla.q_gas)
+        else:
+            x = medias_ventana(tabla, gas, horas, ancho).to_numpy()
+        pares.append((x, obs.to_numpy(float)))
+    return pares
+
+
+def _ganancia_optima(pares, cotas_ganancia):
+    """Ganancia que minimiza la media por lote del error cuadrático, recortada a sus cotas."""
+    xx = sum(np.mean(x * x) for x, _ in pares)
+    xy = sum(np.mean(x * y) for x, y in pares)
+    ganancia = float(np.clip(xy / xx, *cotas_ganancia))
+    mse = float(np.mean([np.mean((ganancia * x - y) ** 2) for x, y in pares]))
+    return ganancia, mse
+
+
+def perfil_kla(lotes, observaciones, theta, regla, cotas_ganancia, klas, ancho=None):
+    """Perfil del objetivo de gas: para cada kLa, la ganancia óptima y su MSE."""
+    filas = []
+    for kla in klas:
+        ganancia, mse = _ganancia_optima(
+            _predicciones_sin_ganancia(lotes, observaciones, theta, regla, kla, ancho), cotas_ganancia)
+        filas.append(dict(kLa=float(kla), ganancia=ganancia, mse=mse))
+    return pd.DataFrame(filas)
+
+
+def ajustar_gas(lotes, observaciones, theta, regla, cotas, puntos=65, verbose=True, ancho=None):
     """Ajusta kLa y ganancia con la química fija.
 
-    Objetivo: media por lote del error cuadrático entre q_pred (interpolado a
-    las horas observadas) y el flujo medido. Para cada kLa la ganancia óptima
-    es analítica, recortada a sus cotas. Se perfila kLa en `puntos` valores
-    equiespaciados en logaritmo y se refinan los mínimos locales.
+    Objetivo: media por lote del error cuadrático entre el flujo predicho y el
+    medido. Con `ancho=None` (calibración 16_3) se compara q_pred interpolado a
+    las horas observadas; con `ancho` (h), las observaciones son medias de
+    ventanas (fin − ancho, fin] indexadas por su fin y se comparan con la media
+    predicha en la misma ventana (`medias_ventana`). Para cada kLa la ganancia
+    óptima es analítica, recortada a sus cotas. Se perfila kLa en `puntos`
+    valores equiespaciados en logaritmo y se refinan los mínimos locales.
 
     `lotes` es una lista de `Lote`; `observaciones` una lista de Series
     (hora → flujo medido) en el mismo orden. Devuelve (ParametrosGas, mse).
@@ -146,21 +184,13 @@ def ajustar_gas(lotes, observaciones, theta, regla, cotas, puntos=65, verbose=Tr
     cotas_kla, cotas_ganancia = cotas["kLa"], cotas["ganancia"]
 
     def perfil(log_kla, detalle=False):
-        gas = ParametrosGas(float(np.exp(log_kla)), 1.)
-        pares = []
-        for lote, obs in zip(lotes, observaciones):
-            tabla = simular(lote, theta, gas, regla)
-            x = np.interp(obs.index.to_numpy(float), tabla.index, tabla.q_gas)
-            pares.append((x, obs.to_numpy(float)))
-        xx = sum(np.mean(x * x) for x, _ in pares)
-        xy = sum(np.mean(x * y) for x, y in pares)
-        ganancia = float(np.clip(xy / xx, *cotas_ganancia))
-        mse = float(np.mean([np.mean((ganancia * x - y) ** 2) for x, y in pares]))
-        return (mse, gas.kla, ganancia) if detalle else mse
+        pares = _predicciones_sin_ganancia(lotes, observaciones, theta, regla, np.exp(log_kla), ancho)
+        ganancia, mse = _ganancia_optima(pares, cotas_ganancia)
+        return (mse, float(np.exp(log_kla)), ganancia) if detalle else mse
 
     malla = np.linspace(*np.log(cotas_kla), puntos)
-    valores = np.array([perfil(k) for k in malla])
     candidatos = [perfil(k, True) for k in malla]
+    valores = np.array([c[0] for c in candidatos])
     for i in range(1, len(malla) - 1):
         if valores[i] <= valores[i - 1] and valores[i] <= valores[i + 1]:
             sol = minimize_scalar(perfil, bounds=(malla[i - 1], malla[i + 1]),

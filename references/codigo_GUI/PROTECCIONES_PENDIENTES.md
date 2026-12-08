@@ -16,6 +16,11 @@ Versión de trabajo: `NEW_GUI_filtrado_vFINAL_CTRL_TEMP.py` (parte de
 - [x] Tiempo mínimo abierto, 30 s (`min_on_seconds`), y tiempo mínimo cerrado,
   30 s (`min_off_seconds`), contra aperturas y cierres en segundos
   consecutivos.
+- [x] Paso de manual a automático (antes pendiente 7): los botones manuales
+  que cambian las válvulas reinician el cronómetro del automático
+  (`last_mode_change`), y entrar o salir del modo manual descarta la inversión
+  pendiente (`switch_lock_until`, `pending_mode`). Al volver a automático, los
+  tiempos mínimos se cuentan desde el último cambio real de las válvulas.
 
 Valores iniciales, a revisar con los registros: si al cerrar en el SP la
 deriva lleva la temperatura hasta el borde opuesto de la banda, conviene
@@ -60,13 +65,3 @@ ajustar el punto de cierre o los tiempos.
 - [ ] Verificar en el banco que, al cerrar la GUI y al matar el proceso, los
   SSR quedan apagados (se cree que sí).
 - [ ] Opcional: reinicio automático de la GUI (systemd) o watchdog.
-
-### 7. Paso de manual a automático
-- [ ] En modo manual el control automático no corre, así que sus variables
-  (`last_mode_change`, `pending_mode`, `switch_lock_until`) quedan con valores
-  de antes. Al volver a automático, el tiempo "en el estado actual" se calcula
-  desde el último cambio hecho por el automático, no desde que se forzó a mano.
-  Ejemplo: si se forzó el frío hace 10 s, el automático cree que lleva mucho
-  más tiempo abierto y puede cerrarlo o invertirlo de inmediato. Corrección:
-  al volver a automático (o al forzar a mano), poner `last_mode_change = now()`
-  y limpiar el bloqueo y el modo pendiente.

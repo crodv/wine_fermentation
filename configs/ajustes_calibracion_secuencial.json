@@ -1,0 +1,41 @@
+{
+  "calibracion": "calibracion_secuencial",
+  "fecha": "2026-12-07",
+  "descripcion": "Recalibración secuencial solicitada por el usuario: ocho libres y valores fijos del esquema 16_2/16_3, con la regla de crecimiento corregida actual y el criterio histórico de CO2.",
+  "notebook": "notebooks/calibraciones/calibracion_secuencial.source.ipynb",
+  "parametros": "configs/parametros_calibracion_secuencial.json",
+  "referencia": "configs/parametros_16_3.json",
+  "inicio": "configs/inicio_theta_full.json",
+  "regla_crecimiento": "alguno",
+  "quimica": {
+    "config": "configs/calibracion_quimica.json",
+    "yan_tratado": true,
+    "libres_cotas_y_optimizador": "ajuste de configs/calibracion_quimica.json; ocho libres históricos, incluido Kie0 con cota [5, 1000] g/L",
+    "fijos": "Los siete parámetros químicos no libres se conservan en configs/parametros_16_3.json, incluido Kg0=4.400775419123265 g/L.",
+    "inicios": "Valores libres de inicio_theta_full y una perturbación lognormal según la semilla y el optimizador históricos. Los fijos provienen siempre de la referencia."
+  },
+  "gas": {
+    "config": "configs/calibracion_gas.json",
+    "observacion": "medianas_horarias",
+    "prediccion": "flujo instantáneo interpolado a las horas de las medianas; ancho=None en gas.ajustar_gas",
+    "objetivo": "media entre lotes del MSE, con igual peso por lote",
+    "quimica_fija": true
+  },
+  "validacion": [
+    "LAB016",
+    "LAB017",
+    "LAB018",
+    "LAB022",
+    "LAB023",
+    "LAB024",
+    "LAB025",
+    "LAB026",
+    "LAB027"
+  ],
+  "alcance": "No es una reproducción literal: usa el balance de crecimiento corregido y las condiciones iniciales y conversiones confirmadas del repositorio actual. No modifica las calibraciones anteriores ni el EKF.",
+  "origen_cota_Kie0": "Cota numérica heredada de configs/models/without_transporters/calibration.json del repositorio anterior y conservada en configs/calibracion_quimica.json. No es una cota física ni una propuesta de fijar Kie0=1000. El notebook no lee el repositorio anterior.",
+  "ejecucion": {
+    "recalibrar": false,
+    "descripcion": "Por defecto se presentan y verifican los parámetros válidos guardados. Activar solo para repetir la estimación con los mismos datos y opciones."
+  }
+}

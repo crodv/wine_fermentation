@@ -216,14 +216,16 @@ def integrar(theta, lote, regla, inicio, fin, estado, t_eval, extra=None, tolera
     return v
 
 
-def simular(lote, theta, regla="alguno", extra=None, iniciales_extra=()):
+def simular(lote, theta, regla="alguno", extra=None, iniciales_extra=(), tolerancias=None):
     """Simula un lote en su malla `tiempo`, con los pulsos de YAN como saltos.
 
     Una muestra que coincide con un pulso se evalúa antes de añadir la dosis.
     Devuelve un DataFrame con X, N, G, F, E y GF. `attrs["saltos"]` guarda el
     estado antes y después de cada pulso. Con `extra` (ver `integrar`), los
     estados adicionales parten de `iniciales_extra` y se devuelven como
-    columnas `extra_0`, `extra_1`, ...
+    columnas `extra_0`, `extra_1`, ... `tolerancias` reemplaza entradas de
+    `TOLERANCIAS` (por ejemplo rtol y atol más estrictos para derivadas
+    numéricas); por defecto se usan las de la calibración.
     """
     tiempos = np.asarray(lote.tiempo, float)
     eventos = {}
@@ -239,7 +241,7 @@ def simular(lote, theta, regla="alguno", extra=None, iniciales_extra=()):
     saltos = []
     for fin in sorted({float(tiempos[-1]), *eventos}):
         pedidos = np.unique(np.r_[tiempos[(tiempos > ahora) & (tiempos <= fin)], fin])
-        v = integrar(theta, lote, regla, ahora, fin, estado, pedidos, extra)
+        v = integrar(theta, lote, regla, ahora, fin, estado, pedidos, extra, tolerancias)
         if not np.isfinite(v).all() or np.any(v[:5].min(axis=1) < -_MINIMOS_ADMITIDOS):
             raise RuntimeError(f"Integración química inválida en {lote.nombre}")
         registros.update({float(t): y.copy() for t, y in zip(pedidos, v.T)})

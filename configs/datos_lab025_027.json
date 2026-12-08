@@ -1,0 +1,64 @@
+{
+  "descripcion": "Mediciones LAB025–027 para preparing_data y, con la sección modelo, lotes del modelo usados solo como holdout (no entran a ningún ajuste).",
+  "carpeta": "data/original/natural/lab025_027",
+  "libro_offline": "lab025-027_MedicionesOffline_estandar.xlsx",
+  "carpeta_y15": "LAB025-027",
+  "carpeta_respaldos": "backups_mas_tiempo",
+  "zona_horaria": "America/Santiago",
+  "lotes": ["LAB025", "LAB026", "LAB027"],
+  "etiquetas_y15_t0": {
+    "LAB025": "PREINO-LAB025",
+    "LAB026": "PREINO-LAB026",
+    "LAB027": "PREINO-LAB027"
+  },
+  "fuente_quimica_inicial": "El usuario confirmó el 2026-12-03 que PREINO son las muestras Y15 de t = 0 de cada lote, con sus valores originales y el mismo t0 de inoculación de MedicionesOffline.",
+  "biomasa_inicial_g_L": {"LAB025": 0.1394, "LAB026": 0.1394, "LAB027": 0.1394},
+  "fuente_biomasa_inicial": "Estimación del inóculo aceptada explícitamente por el usuario el 2026-12-03; se usa en la inoculación (muestra 0 del Excel offline).",
+  "factor_biomasa_g_L_por_millon_mL": 0.03,
+  "oculyze_muestras_preferidas": [
+    {"lab": "LAB026", "sample": 5, "Name": "LAB026-5-DILUIDO"},
+    {"lab": "LAB027", "sample": 5, "Name": "LAB027-5-DV2"}
+  ],
+  "fuente_seleccion_oculyze": "El usuario indicó el 2026-12-03 usar el último recuento de esas muestras, etiquetado DILUIDO o V2; reemplaza al anterior en la vista.",
+  "revision_oculyze": "LAB027-6: Description indica 25/11/2026 14:45; MedicionesOffline indica 26/11/2026 14:45. Se usa el horario offline solicitado. El usuario revisará posteriormente la posible equivocación de horario o tag; la identidad del recuento no se da por resuelta.",
+  "fuente_horas_postnut_y_nutricion": "Horas de extracción POSTNUT y de nutrición confirmadas por el usuario el 2026-12-03. La nutrición del 27/11 a las 10:23 corresponde a LAB025, aunque la nota offline figura en LAB027.",
+  "muestras_adicionales": [
+    {"lab": "LAB027", "sample": "POSTNUT", "sampled_at": "2026-11-26 16:05:00"},
+    {"lab": "LAB025", "sample": "POSTNUT", "sampled_at": "2026-11-27 10:55:00"},
+    {"lab": "LAB026", "sample": "POSTNUT", "sampled_at": "2026-11-27 10:55:00"}
+  ],
+  "nutriciones": [
+    {"lab": "LAB027", "timestamp": "2026-11-26 15:25:00"},
+    {"lab": "LAB026", "timestamp": "2026-11-27 10:17:00"},
+    {"lab": "LAB025", "timestamp": "2026-11-27 10:23:00"}
+  ],
+  "correcciones_etiquetas_y15": [
+    {
+      "fecha_analisis": "2026-11-26",
+      "etiqueta_original": "LAB026-7",
+      "etiqueta_corregida": "LAB027-6",
+      "fuente": "MedicionesOffline!J22: corrección explícita de la etiqueta de LAB027, muestra 6."
+    }
+  ],
+  "resumen_registros": "1min",
+  "modelo": {
+    "_descripcion": "Lotes del modelo para holdout (src/fermentacion/datos_lab025_027.py: lotes_lab025_027). Decisiones del usuario del 2026-12-04.",
+    "volumen_L": 2.0,
+    "_volumen": "Volumen fijo de 2 L con inóculo, sin descontar retiros de muestra (Vol_Residual_mL vacío). Se usa para la dosis del pulso y para convertir el CO₂ a g/(L·h).",
+    "_pulso": "Misma receta que LAB022–024 (configs/datos_validacion.json, lab022_024.pulso: 1,0 g SFX al 10 % de YAN + 0,4 g FDA ≈ 0,1848 g N), dividida por el volumen. El salto de YAN medido (POSTNUT menos la muestra previa: +53, +57 y +68 mg N/L) es menor que los ≈ 92 mg N/L de la receta.",
+    "iniciales_heredadas": {
+      "_descripcion": "Sin etanol medido: E0 es la media de LAB019–021 en t = 0, como en LAB022–024. Decisión del usuario del 2026-12-04, aunque G+F0 (≈150 g/L) y YAN0 (≈249 mg N/L) difieren de LAB019–021. Es una entrada del modelo, no una observación.",
+      "lotes": ["LAB025", "LAB026", "LAB027"],
+      "desde": ["LAB019", "LAB020", "LAB021"],
+      "estados": ["E"]
+    },
+    "_iniciales_medidas": "X0 = biomasa_inicial_g_L; G0, F0 y N0 de la muestra PREINO (t = 0).",
+    "hueco_inicial_temperatura_max_h": 0.5,
+    "_hueco_inicial_temperatura": "Los registros de la GUI empiezan 0,29 h después de la inoculación; hasta ahí se mantiene el primer valor filtrado.",
+    "_horizonte": "Mínimo entre la última muestra offline y el fin de los registros de CO₂ y temperatura.",
+    "yan_remedido": {
+      "_descripcion": "En el Y15 de la muestra 9 alcanzó a medirse el YAN de LAB025 junto con los azúcares (registro LAB025-9). Después se midió el YAN de los tres lotes con la misma muestra (registros LAB0xx-9-YAN). Indicado por el usuario el 2026-12-04: cuando una muestra tiene las dos lecturas de YAN, se usa solo la posterior (sufijo -YAN). Los azúcares de LAB025-9 se mantienen. La tabla de preparación (preparar_lab025_027) conserva las dos filas, como en el archivo original.",
+      "sufijo": "-YAN"
+    }
+  }
+}
