@@ -17,7 +17,20 @@
   "ventanas_validas_consecutivas": 2,
   "_regla_ventanas": "Se asimila la media de una ventana de 30 min si esa ventana y la anterior son válidas (variante sin umbral de flujo).",
   "paso_prediccion_h": 0.08333333333333333,
-  "_paso_prediccion": "Intervalo de predicción. Cada intervalo recibe una perturbación independiente de (mu0, betaG0, betaF0) con covarianza D_theta; Q depende de este paso.",
+  "_paso_prediccion": "Intervalo de predicción. Cada intervalo recibe una perturbación independiente de ln θ de los parámetros de D_theta, con covarianza k_Q·D_theta; Q depende de este paso.",
+  "k_Q": 43.61163189861181,
+  "_origen_k_Q": "NIS medio = 1 en las 1005 ventanas asimiladas de LAB019–LAB021, interpolado en la rejilla de sintonia_k_Q (notebooks/EKF/ekf_k_q.source.ipynb). R fija.",
+  "sintonia_k_Q": {
+    "lotes": ["LAB019", "LAB020", "LAB021"],
+    "_lotes": "Solo los lotes con cuyo CO2 se calibraron kLa y la ganancia (decisión del usuario del 2026-12-09), para no gastar lotes de holdout en la sintonía.",
+    "holdout": ["LAB016", "LAB017", "LAB018", "LAB022", "LAB023", "LAB024",
+                "LAB025", "LAB026", "LAB027"],
+    "_holdout": "Lotes que no participan en ninguna calibración (química, gas ni k_Q). Se filtran con el k_Q elegido solo para evaluarlo.",
+    "rejilla": [0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0],
+    "nis_objetivo": 1.0,
+    "nivel": 0.95,
+    "_descripcion": "k_Q se elige para que el NIS medio de todas las ventanas asimiladas de los lotes de sintonía sea nis_objetivo (media de χ²₁), interpolando ln(NIS medio) frente a ln k_Q en la rejilla. R queda fija. Notebook: notebooks/EKF/ekf_k_q.source.ipynb."
+  },
   "diferencias_finitas": {
     "paso_relativo": 1e-4,
     "escalas": [0.3, 0.25, 80.0, 80.0, 15.0, 0.2],

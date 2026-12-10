@@ -30,11 +30,26 @@ Supuestos de Ω que implementa este módulo (`carne`):
 
 Todo es local y condicionado al modelo: la discrepancia sistemática del modelo
 aparece como residuo correlacionado, no como incertidumbre de parámetros.
+
+D_θ y Monte Carlo (última sección): D_θ es la covarianza de ln θ de los
+parámetros químicos, aproximación de Laplace de la posterior con prior
+lognormal (Bishop, 2006, ec. 3.51):
+
+    D_θ = (Jᵀ W⁻¹ J + Σ_prior⁻¹)⁻¹,
+
+con J el Jacobiano de los residuos químicos ponderados respecto de ln θ,
+W = diag(s_e²) la escala de esos residuos por estado (`escalas_quimicas`) y
+Σ_prior diagonal. Un parámetro que los datos no informan conserva la varianza
+del prior. `montecarlo` propaga muestras de N(ln θ̂, D_θ) por el modelo y la
+capa de CO₂ (Valappil y Georgakis, 2000; JCGM 101:2008).
 """
 from __future__ import annotations
 
+import json
 import os
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -309,3 +324,194 @@ def reajustes_gas(lotes, observaciones, thetas, regla, cotas, puntos=65, ancho=.
     with ProcessPoolExecutor(procesos or os.cpu_count() or 1) as pool:
         filas = list(pool.map(_reajuste_gas, args))
     return pd.DataFrame(filas, columns=["kLa", "ganancia", "mse"])
+
+
+# ---------------------------------------------------------------------------
+# D_θ y Monte Carlo
+# ---------------------------------------------------------------------------
+
+def sigma_prior(factor, nivel=.95):
+    """σ de ln θ para que θ quede en [θ̂/factor, θ̂·factor] con probabilidad `nivel`."""
+    return float(np.log(factor) / stats.norm.ppf(.5 + nivel / 2))
+
+
+def d_theta(J, r, estados, p, sigma_prior):
+    """D_θ = (Jᵀ W⁻¹ J + Σ_prior⁻¹)⁻¹ en ln θ.
+
+    `J`, `r`: Jacobiano respecto de ln θ y residuos químicos ponderados.
+    `estados`: estado de cada fila. `p`: parámetros ajustados en la
+    calibración (grados de libertad de `escalas_quimicas`). `sigma_prior`:
+    σ de ln θ del prior, escalar o uno por columna.
+
+    Devuelve (D_θ, FIM = Jᵀ W⁻¹ J, escalas s_e² por estado).
+    """
+    J, r, estados = np.asarray(J, float), np.asarray(r, float), np.asarray(estados)
+    escalas = escalas_quimicas(r, estados, p)
+    w = np.array([escalas[e] for e in estados])
+    fim = J.T @ (J / w[:, None])
+    sp = np.broadcast_to(np.asarray(sigma_prior, float), (J.shape[1],))
+    D = np.linalg.inv(fim + np.diag(1 / sp ** 2))
+    return (D + D.T) / 2, fim, escalas
+
+
+def muestras_log(x, D, n, semilla, maximos=None):
+    """n vectores ln θ de N(x, D), truncada a θ_j ≤ maximos_j por rechazo.
+
+    `maximos`: máximos físicos (np.inf donde no hay). Devuelve (muestras n×p,
+    fracción aceptada).
+    """
+    x = np.asarray(x, float)
+    L = np.linalg.cholesky(D)
+    limite = np.full(len(x), np.inf) if maximos is None else np.log(np.asarray(maximos, float))
+    rng = np.random.default_rng(semilla)
+    aceptadas, generadas, total = [], 0, 0
+    while total < n:
+        z = x + rng.standard_normal((n, len(x))) @ L.T
+        ok = (z <= limite).all(axis=1)
+        aceptadas.append(z[ok])
+        generadas += n
+        total += int(ok.sum())
+        if generadas > 1000 * n:
+            raise RuntimeError("La truncación rechaza casi todas las muestras")
+    return np.concatenate(aceptadas)[:n], total / generadas
+
+
+@dataclass(frozen=True)
+class PuntosMC:
+    """Dónde se guarda cada simulación de un lote: `malla` (bandas), `muestras`
+    ({estado: horas de muestra}) y `ventanas` (fines de las ventanas de CO₂)."""
+    malla: np.ndarray
+    muestras: dict
+    ventanas: np.ndarray
+
+
+COLUMNAS_MC = ("X", "N", "G", "F", "E", "GF", "q_pred")
+
+_MC = {}
+
+
+def _iniciar_mc(lotes, puntos, gas, regla, ancho, tolerancias):
+    _MC.update(lotes=lotes, puntos=puntos, gas=gas, regla=regla, ancho=ancho, tolerancias=tolerancias)
+
+
+def _tarea_mc(args):
+    from . import gas as capa_gas
+    lab, theta = args
+    lote, pts, g = _MC["lotes"][lab], _MC["puntos"][lab], _MC["gas"]
+    try:
+        tabla = capa_gas.simular(lote, theta, g, _MC["regla"], _MC["tolerancias"])
+    except (RuntimeError, ValueError, FloatingPointError):
+        return None
+    t = tabla.index.to_numpy(float)
+    malla = np.column_stack([np.interp(pts.malla, t, tabla[c].to_numpy(float)) for c in COLUMNAS_MC])
+    muestras = {e: np.interp(h, t, tabla[e].to_numpy(float)) for e, h in pts.muestras.items()}
+    co2 = capa_gas.medias_ventana(tabla, g, pts.ventanas, _MC["ancho"]).to_numpy(float)
+    return malla, muestras, co2
+
+
+def montecarlo(lotes, puntos, thetas, gas, regla, reducir=None, ancho=.5, procesos=None,
+               tolerancias=None):
+    """Simula cada lote con cada vector químico de `thetas`, en paralelo.
+
+    `lotes`: {lote: Lote}; `puntos`: {lote: PuntosMC}; `thetas`: lista de
+    dicts. Por lote arma `malla` (M × len(malla) × COLUMNAS_MC), `muestras`
+    ({estado: M × n}), `co2` (M × n_ventanas) y `fallas` (M, bool); una
+    simulación fallida queda en NaN. `reducir(lote, salida)`, si se da, se
+    aplica a cada lote apenas termina, para no guardar todas las trayectorias.
+    Devuelve {lote: salida o reducir(lote, salida)}.
+    """
+    procesos = procesos or os.cpu_count() or 1
+    tareas = [(lab, th) for lab in lotes for th in thetas]
+    M = len(thetas)
+    resultado, actual = {}, None
+    if procesos > 1:
+        pool = ProcessPoolExecutor(procesos, initializer=_iniciar_mc,
+                                   initargs=(lotes, puntos, gas, regla, ancho, tolerancias))
+        iterador = pool.map(_tarea_mc, tareas, chunksize=4)
+    else:
+        pool = None
+        _iniciar_mc(lotes, puntos, gas, regla, ancho, tolerancias)
+        iterador = map(_tarea_mc, tareas)
+    try:
+        for k, salida in enumerate(iterador):
+            lab, i = tareas[k][0], k % M
+            if i == 0:
+                pts = puntos[lab]
+                actual = dict(malla=np.full((M, len(pts.malla), len(COLUMNAS_MC)), np.nan),
+                              muestras={e: np.full((M, len(h)), np.nan) for e, h in pts.muestras.items()},
+                              co2=np.full((M, len(pts.ventanas)), np.nan), fallas=np.zeros(M, bool))
+            if salida is None:
+                actual["fallas"][i] = True
+            else:
+                actual["malla"][i], muestras, actual["co2"][i] = salida
+                for e, v in muestras.items():
+                    actual["muestras"][e][i] = v
+            if i == M - 1:
+                resultado[lab] = actual if reducir is None else reducir(lab, actual)
+    finally:
+        if pool is not None:
+            pool.shutdown()
+    return resultado
+
+
+def thetas_centrados(theta, nombres, paso):
+    """[θ̂·e^{+h}, θ̂·e^{−h}] de cada parámetro de `nombres`, en ese orden, para
+    sensibilidades centrales respecto de ln θ."""
+    salida = []
+    for k in nombres:
+        for signo in (1., -1.):
+            salida.append({**theta, k: theta[k] * float(np.exp(signo * paso))})
+    return salida
+
+
+def varianza_lineal(mas, menos, paso, D):
+    """diag(S D_θ Sᵀ) con S = (y⁺ − y⁻)/(2h): aproximación lineal de la varianza.
+
+    `mas`, `menos`: arrays (p × ...) con las salidas a θ̂·e^{±h} de cada
+    parámetro. Devuelve un array con la forma de una salida.
+    """
+    mas, menos = np.asarray(mas, float), np.asarray(menos, float)
+    S = ((mas - menos) / (2 * paso)).reshape(len(mas), -1)
+    return np.einsum("ik,ij,jk->k", S, np.asarray(D, float), S).reshape(mas.shape[1:])
+
+
+def varianza_explicada(y, x):
+    """Parte de Var(y) asociada a cada parámetro: Cov(y, x_j)²/Var(x_j).
+
+    Es Var(E[y | x_j]) si y es lineal en x y x es normal: la varianza que
+    desaparecería si se conociera θ_j, incluida la que comparte con los
+    parámetros correlacionados con él (índice de primer orden de Sobol). Con
+    parámetros correlacionados las partes no suman Var(y).
+
+    `y`: M × ... (salidas de Monte Carlo); `x`: M × p (ln θ sorteados). Las
+    filas con NaN se descartan. Devuelve (explicada ... × p, Var(y) ...).
+    """
+    y, x = np.asarray(y, float), np.asarray(x, float)
+    ok = np.isfinite(y.reshape(len(y), -1)).all(axis=1)
+    y, x = y[ok], x[ok]
+    yc, xc = y - y.mean(axis=0), x - x.mean(axis=0)
+    n = len(y) - 1
+    cov = np.tensordot(yc, xc, axes=(0, 0)) / n
+    return cov ** 2 / (xc.var(axis=0, ddof=1)), yc.var(axis=0, ddof=1)
+
+
+PENDIENTE_D_THETA = "Calcular D_theta antes de usar esta calibración en el EKF."
+
+
+def guardar_d_theta(ruta, nombres, D, origen):
+    """Escribe D_θ (ln θ) en la sección `ekf` del archivo de parámetros.
+
+    Reemplaza la sección `ekf` y quita de `pendientes` el aviso de D_θ sin
+    calcular. El resto del archivo no cambia.
+    """
+    ruta = Path(ruta)
+    datos = json.loads(ruta.read_text(encoding="utf-8"))
+    D = np.asarray(D, float)
+    if D.shape != (len(nombres), len(nombres)):
+        raise ValueError("D no coincide con la lista de parámetros")
+    datos["ekf"] = {"D_theta_orden": list(nombres),
+                    "D_theta": [[float(v) for v in fila] for fila in (D + D.T) / 2],
+                    "_D_theta": "Covarianza de ln θ (matriz completa). " + origen}
+    datos["pendientes"] = [t for t in datos.get("pendientes", []) if t != PENDIENTE_D_THETA]
+    ruta.write_text(json.dumps(datos, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return ruta

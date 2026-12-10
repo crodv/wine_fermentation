@@ -4,6 +4,7 @@ No comparan con resultados del repositorio anterior: comprueban que el código
 cumple sus propias ecuaciones (balances, casos límite, coherencia con el modelo
 en lazo abierto y recuperación de un estado conocido en un caso sintético).
 """
+import json
 from dataclasses import replace
 from pathlib import Path
 
@@ -131,7 +132,7 @@ def test_jacobiano_contra_diferencias_centrales(simulacion):
 
 def test_sin_correcciones_ni_ruido_sigue_al_modelo(simulacion):
     lote, tabla = simulacion
-    config = replace(CONFIG, d_theta=np.zeros(3))
+    config = replace(CONFIG, d_theta=np.zeros((3, 3)))
     resultado = ekf.filtrar(lote, ventanas_desde(tabla, 60., validas=False), 60., THETA, GAS, config)
     comun = resultado.estados.reindex(tabla.index, method="nearest", tolerance=1e-8)
     for estado, tolerancia in zip(ekf.ESTADOS_EKF, (1e-4, 1e-5, 5e-3, 5e-3, 5e-3, 1e-4)):
@@ -151,3 +152,67 @@ def test_recupera_biomasa_en_caso_sintetico():
     asimiladas = resultado.ventanas[resultado.ventanas.asimilada]
     assert len(asimiladas) == 79 and np.isfinite(asimiladas.NIS).all()
     assert (resultado.estados.filter(like="sd_") >= 0).all().all()
+
+
+# --- D_θ en ln θ, k_Q y utilidades --------------------------------------------
+
+def test_d_theta_diagonal_antigua_pasa_a_ln_theta():
+    datos = json.loads(PARAMETROS.read_text(encoding="utf-8"))["ekf"]
+    esperado = np.diag([v / THETA[k] ** 2 for k, v in zip(datos["D_theta_orden"], datos["D_theta_diagonal"])])
+    np.testing.assert_allclose(CONFIG.d_theta, esperado)
+    assert CONFIG.k_q == json.loads((RAIZ / "configs/ekf.json").read_text(encoding="utf-8"))["k_Q"]
+
+
+def test_d_theta_completa_de_la_calibracion():
+    ruta = RAIZ / "configs/parametros_calibracion_secuencial.json"
+    config = ekf.cargar_configuracion(RAIZ / "configs/ekf.json", ruta)
+    assert config.parametros_ruido == tuple(modelo.PARAMETROS)
+    assert config.d_theta.shape == (15, 15)
+    np.testing.assert_allclose(config.d_theta, config.d_theta.T)
+    assert np.all(np.linalg.eigvalsh(config.d_theta) > 0)
+
+
+def test_q_en_ln_theta_igual_a_q_absoluta(simulacion):
+    """G·D_ln·Gᵀ con G respecto de ln θ = G_abs·D_abs·G_absᵀ (a primer orden)."""
+    lote, tabla = simulacion
+    p = ekf._Prediccion(lote, THETA, GAS, "alguno", CONFIG)
+    z = np.r_[tabla.loc[20., list(modelo.ESTADOS) + ["Cd"]].to_numpy(), 0.]
+    base, _, G = p.con_jacobianos(z, 20., 20. + 1 / 12)
+    for k, nombre in enumerate(CONFIG.parametros_ruido):
+        h = 1e-4 * THETA[nombre]
+        g_abs = (p.propagar(z, 20., 20. + 1 / 12, {**THETA, nombre: THETA[nombre] + h}) - base) / h
+        np.testing.assert_allclose(G[:, k], THETA[nombre] * g_abs, rtol=2e-3, atol=1e-6)
+
+
+def test_k_q_escala_q(simulacion):
+    lote, tabla = simulacion
+    v = ventanas_desde(tabla, 10., validas=False)
+    sd = {k: ekf.filtrar(lote, v, 10., THETA, GAS, replace(CONFIG, k_q=k)).estados.sd_X.iloc[-1]
+          for k in (0., 1., 4.)}
+    sin_ruido = ekf.filtrar(lote, v, 10., THETA, GAS, replace(CONFIG, d_theta=np.zeros((3, 3)))).estados.sd_X.iloc[-1]
+    assert sd[0.] == pytest.approx(sin_ruido)
+    assert sd[0.] < sd[1.] < sd[4.]
+
+
+def test_filtrar_lotes_y_nis_medio(simulacion):
+    lote, tabla = simulacion
+    v = ventanas_desde(tabla, 8.)
+    directo = ekf.filtrar(lote, v, 8., THETA, GAS, replace(CONFIG, k_q=2.))
+    varios = ekf.filtrar_lotes({"a": (lote, v, 8., 2.), "b": (lote, v, 8.)}, THETA, GAS, CONFIG, procesos=1)
+    pd.testing.assert_frame_equal(varios["a"].estados, directo.estados)
+    media, n = ekf.nis_medio(directo)
+    nis = directo.ventanas.loc[directo.ventanas.asimilada, "NIS"]
+    assert n == len(nis) and media == pytest.approx(nis.mean())
+    assert ekf.nis_medio([directo, directo]) == (pytest.approx(media), 2 * n)
+
+
+def test_guardar_k_q_solo_cambia_sus_lineas(tmp_path):
+    ruta = tmp_path / "ekf.json"
+    original = (RAIZ / "configs/ekf.json").read_text(encoding="utf-8")
+    ruta.write_text(original, encoding="utf-8")
+    ekf.guardar_k_q(ruta, 2.5, "prueba «k_Q»")
+    nuevo = ruta.read_text(encoding="utf-8")
+    datos = json.loads(nuevo)
+    assert datos["k_Q"] == 2.5 and datos["_origen_k_Q"] == "prueba «k_Q»"
+    cambiadas = [(a, b) for a, b in zip(original.splitlines(), nuevo.splitlines()) if a != b]
+    assert len(cambiadas) <= 2 and len(original.splitlines()) == len(nuevo.splitlines())

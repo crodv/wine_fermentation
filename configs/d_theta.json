@@ -1,0 +1,36 @@
+{
+  "descripcion": "Cálculo de D_theta (covarianza de los 15 parámetros químicos, en ln θ) y Monte Carlo de su efecto en las predicciones. Notebook: notebooks/EKF/d_theta_montecarlo.source.ipynb.",
+  "parametros": "configs/parametros_calibracion_secuencial.json",
+  "calibracion_quimica": "configs/calibracion_quimica.json",
+  "incluidos": ["mu0", "betaG0", "betaF0", "Kn0", "Kg0", "Kf0", "Kig0", "Kie0", "Kd0",
+                "Yxn", "Yxg", "Yxf", "Yeg", "Yef", "m0"],
+  "_incluidos": "Los 15 parámetros químicos de modelo.PARAMETROS. Quedan fuera las constantes térmicas (los lotes del EKF están dentro del rango de temperatura de la calibración) y kLa y la ganancia (capa de CO2, fijos).",
+  "jacobiano": {
+    "paso_log": 0.001,
+    "paso_log_control": 0.0005,
+    "_descripcion": "Diferencias centrales en ln θ sobre los residuos ponderados de LAB004–009. El paso de control se usa solo para comprobar que D_theta no depende del paso."
+  },
+  "prior": {
+    "factor_95": 3.0,
+    "nivel": 0.95,
+    "factores_sensibilidad": [2.0, 10.0],
+    "_descripcion": "Prior lognormal centrado en el valor calibrado, igual para los 15: θ dentro de [θ̂/factor, θ̂·factor] con probabilidad nivel; σ_ln = ln(factor)/z. Se repite con los factores de sensibilidad."
+  },
+  "maximos_fisicos": {
+    "Yeg": 0.5114,
+    "Yef": 0.5114,
+    "_origen": "Rendimiento estequiométrico máximo de etanol, 2·46,07/180,16 = 0,5114 g/g (Gay-Lussac); es también la cota superior de Yeg e Yef en calibracion_quimica.json. Las muestras de Monte Carlo que lo superan se rechazan (normal truncada)."
+  },
+  "montecarlo": {
+    "muestras": 2000,
+    "muestras_control": 1000,
+    "semilla": 20261208,
+    "lotes": ["LAB016", "LAB017", "LAB018", "LAB019", "LAB020", "LAB021",
+              "LAB022", "LAB023", "LAB024", "LAB025", "LAB026", "LAB027"],
+    "malla_h": 0.5,
+    "nivel_banda": 0.95,
+    "subconjunto_anterior": ["mu0", "betaG0", "betaF0"],
+    "muestras_subconjunto": 500,
+    "_descripcion": "Se sortean los 15 parámetros a la vez desde N(ln θ̂, D_theta). Las bandas se guardan en una malla de malla_h horas; las predicciones en las horas de las muestras y en las ventanas de CO2 de 30 min que asimila el EKF. muestras_control comprueba la convergencia con las primeras muestras. El subconjunto anterior se sortea con su covarianza condicional ((D_theta⁻¹)_33)⁻¹ y los otros 12 fijos en θ̂, para comparar con el uso de solo 3 parámetros."
+  }
+}

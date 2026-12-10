@@ -10,6 +10,7 @@
   White; los huecos de la malla se respetan.
 - Selección que descarta y sigue.
 """
+import json
 from pathlib import Path
 
 import numpy as np
@@ -166,3 +167,102 @@ def test_seleccion_con_descarte():
     t = idf.seleccion_con_descarte(J, ["a", "a2", "b", "c"], se, 20., 1.)
     assert t.set_index("candidato").aceptado.to_dict() == {"a": True, "b": True, "c": True, "a2": False}
     assert t.candidato.iloc[-1] == "a2"
+
+
+# --- D_θ y Monte Carlo --------------------------------------------------------
+
+def test_sigma_prior():
+    assert np.isclose(inc.sigma_prior(3.), np.log(3.) / 1.959963984540054)
+    s = inc.sigma_prior(2., .9)
+    assert np.isclose(np.exp(1.6448536269514722 * s), 2.)
+
+
+def test_d_theta_con_prior():
+    rng = np.random.default_rng(0)
+    J = rng.normal(size=(40, 3))
+    J[:, 2] = 0.                         # un parámetro que los datos no informan
+    r = rng.normal(size=40)
+    estados = np.array(["X", "N"] * 20)
+    D, fim, esc = inc.d_theta(J, r, estados, 2, .5)
+    w = np.array([esc[e] for e in estados])
+    np.testing.assert_allclose(fim, J.T @ np.diag(1 / w) @ J)
+    np.testing.assert_allclose(D, np.linalg.inv(fim + np.eye(3) / .25))
+    assert np.isclose(D[2, 2], .25) and np.allclose(D[2, :2], 0.)
+    # Con un prior muy ancho se recupera la inversa de la FIM en lo informado.
+    D_ancho, _, _ = inc.d_theta(J[:, :2], r, estados, 2, 1e6)
+    np.testing.assert_allclose(D_ancho, np.linalg.inv(fim[:2, :2]), rtol=1e-6)
+
+
+def test_muestras_log():
+    D = np.array([[.04, .01], [.01, .09]])
+    x = np.log([1., .5])
+    m, acept = inc.muestras_log(x, D, 20000, 1)
+    assert acept == 1. and m.shape == (20000, 2)
+    np.testing.assert_allclose(np.cov(m.T), D, atol=.004)
+    np.testing.assert_array_equal(m, inc.muestras_log(x, D, 20000, 1)[0])
+    t, acept = inc.muestras_log(x, D, 5000, 2, maximos=[np.inf, .5])
+    assert (np.exp(t[:, 1]) <= .5).all() and .4 < acept < .6
+
+
+def test_montecarlo_coincide_con_la_simulacion():
+    b = _lote(40.)
+    lote = b.lote
+    h_muestras = np.array([6., 12.5, 30.])
+    pts = inc.PuntosMC(np.arange(0., 40.01, .5), dict(X=h_muestras, N=h_muestras), np.array([10., 20.]))
+    otro = {**THETA, "mu0": THETA["mu0"] * 1.1}
+    salida = inc.montecarlo({"SYN": lote}, {"SYN": pts}, [THETA, otro], GAS, "alguno", procesos=1)["SYN"]
+    tabla = gas.simular(lote, THETA, GAS)
+    assert salida["malla"].shape == (2, len(pts.malla), len(inc.COLUMNAS_MC)) and not salida["fallas"].any()
+    t = tabla.index.to_numpy(float)
+    np.testing.assert_allclose(salida["malla"][0, :, 0], np.interp(pts.malla, t, tabla.X))
+    np.testing.assert_allclose(salida["muestras"]["N"][0], np.interp(h_muestras, t, tabla.N))
+    np.testing.assert_allclose(salida["co2"][0], gas.medias_ventana(tabla, GAS, pts.ventanas))
+    assert not np.allclose(salida["malla"][1], salida["malla"][0])
+    reducido = inc.montecarlo({"SYN": lote}, {"SYN": pts}, [THETA], GAS, "alguno", procesos=1,
+                              reducir=lambda lab, s: s["co2"].shape)
+    assert reducido == {"SYN": (1, 2)}
+
+
+def test_varianza_lineal_y_explicada():
+    rng = np.random.default_rng(3)
+    D = np.array([[.04, .02], [.02, .09]])
+    a = np.array([[1., 2.], [3., -1.]])          # y = a · x, dos salidas
+    x0 = np.zeros(2)
+    h = 1e-3
+    mas = np.array([a @ (x0 + h * np.eye(2)[j]) for j in range(2)])
+    menos = np.array([a @ (x0 - h * np.eye(2)[j]) for j in range(2)])
+    np.testing.assert_allclose(inc.varianza_lineal(mas, menos, h, D), np.diag(a @ D @ a.T))
+    x = rng.multivariate_normal(x0, D, 200000)
+    y = x @ a.T
+    expl, total = inc.varianza_explicada(y, x)
+    np.testing.assert_allclose(total, np.diag(a @ D @ a.T), rtol=.02)
+    # Var(E[y | x_0]) = (a D[:, 0])² / D_00
+    np.testing.assert_allclose(expl[:, 0], (a @ D[:, 0]) ** 2 / D[0, 0], rtol=.03)
+
+
+def test_thetas_centrados():
+    th = inc.thetas_centrados(THETA, ["mu0", "Yxn"], .01)
+    assert len(th) == 4
+    assert np.isclose(th[0]["mu0"], THETA["mu0"] * np.exp(.01)) and th[0]["Yxn"] == THETA["Yxn"]
+    assert np.isclose(th[3]["Yxn"], THETA["Yxn"] * np.exp(-.01))
+
+
+def test_configuracion_d_theta():
+    import json
+    c = json.loads((RAIZ / "configs/d_theta.json").read_text(encoding="utf-8"))
+    assert c["incluidos"] == list(modelo.PARAMETROS)
+    assert np.isclose(c["maximos_fisicos"]["Yef"], 2 * 46.07 / 180.16, atol=1e-4)
+
+
+def test_guardar_d_theta(tmp_path):
+    ruta = tmp_path / "parametros.json"
+    ruta.write_text(json.dumps({"quimica": {"mu0": 1.}, "pendientes": [inc.PENDIENTE_D_THETA, "otro"]},
+                               indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    D = np.array([[.04, .01], [.01, .09]])
+    inc.guardar_d_theta(ruta, ["mu0", "Yxn"], D, "prueba.")
+    datos = json.loads(ruta.read_text(encoding="utf-8"))
+    assert datos["pendientes"] == ["otro"] and datos["quimica"] == {"mu0": 1.}
+    assert datos["ekf"]["D_theta_orden"] == ["mu0", "Yxn"]
+    np.testing.assert_array_equal(datos["ekf"]["D_theta"], D)
+    with pytest.raises(ValueError):
+        inc.guardar_d_theta(ruta, ["mu0"], D, "x")
