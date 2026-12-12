@@ -1,0 +1,20 @@
+{
+  "descripcion": "Prueba sin reajuste: CO2 solo frente a CO2 y tres primeras muestras completas de G/F, posteriores a la inicial, recibidas con retraso.",
+  "parametros_desde": "d_theta.json",
+  "muestras": 3,
+  "retraso_h": 0.5,
+  "tratamiento_retraso": "Al llegar, se aproxima la muestra como medicion del estado actual. No hay correccion retrospectiva ni aumento de estado para el retraso.",
+  "seleccion": "Primeros tres tiempos con G y F finitos conjuntamente, estrictamente posteriores al inicio del lote. No interpolar ni deducir mediciones ausentes.",
+  "R_azucares_orden": ["G", "F"],
+  "R_azucares": [[4.091497826086954, 1.5969510869565156], [1.5969510869565156, 13.17553025362319]],
+  "R_azucares_unidad": "(g/L)^2",
+  "origen_R": {
+    "metodo": "Covarianza muestral conjunta (denominador n-1), 24 pares iniciales propios del mismo mosto segun indicacion del usuario; matriz aceptada el 2026-12-12.",
+    "lotes": ["LAB001", "LAB002", "LAB003", "LAB004", "LAB005", "LAB006", "LAB007", "LAB008", "LAB009", "LAB010", "LAB011", "LAB012", "LAB013", "LAB014", "LAB015", "LAB019", "LAB020", "LAB021", "LAB022", "LAB023", "LAB024", "LAB025", "LAB026", "LAB027"],
+    "medias_G_F_g_L": [77.4425, 77.00208333333335],
+    "limitacion": "Dispersion entre muestras iniciales: incluye muestreo, preparacion y analisis. No identifica sesgo comun ni precision pura. Parte de F se calcula como total menos G. Usa iniciales de lotes llamados holdout de quimica/gas/k_Q; no son holdout de esta estimacion de R."
+  },
+  "procesos": 4,
+  "cache": "tmp/ekf_azucares",
+  "cache_referencia": "tmp/ekf_comparacion_pasos"
+}

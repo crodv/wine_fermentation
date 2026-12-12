@@ -1,0 +1,63 @@
+         28841370 function calls (28840850 primitive calls) in 48.317 seconds
+
+   Ordered by: cumulative time
+   List reduced from 794 to 55 due to restriction <55>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.056    0.056   48.317   48.317 ekf.py:146(filtrar)
+      432    0.108    0.000   48.219    0.112 ekf.py:120(con_jacobianos)
+     9504    0.152    0.000   48.104    0.005 ekf.py:112(propagar)
+     9504    0.334    0.000   47.931    0.005 modelo.py:162(integrar)
+     9504    1.264    0.000   46.221    0.005 ivp.py:159(solve_ivp)
+    87290    0.238    0.000   38.680    0.000 base.py:175(step)
+    87290    0.487    0.000   38.442    0.000 lsoda.py:153(_step_impl)
+    87290    1.689    0.000   37.892    0.000 _ode.py:1339(run)
+   196851    0.307    0.000   36.129    0.000 base.py:152(fun)
+   196851    0.308    0.000   35.822    0.000 base.py:22(fun_wrapped)
+   196851    5.650    0.000   35.425    0.000 modelo.py:183(rhs)
+   196851    1.053    0.000   14.044    0.000 gas.py:91(extra)
+   196851    1.217    0.000    8.848    0.000 gas.py:68(fuente)
+   196851    1.892    0.000    8.414    0.000 modelo.py:127(derivadas)
+   393702    3.598    0.000    5.546    0.000 modelo.py:98(tasas)
+   196854    4.185    0.000    5.508    0.000 index_tricks.py:326(__getitem__)
+   196851    1.594    0.000    3.742    0.000 gas.py:61(activacion)
+   393702    0.813    0.000    3.292    0.000 modelo.py:84(temperatura)
+    87290    2.154    0.000    2.664    0.000 ivp.py:133(find_active_events)
+   393702    0.935    0.000    2.369    0.000 function_base.py:1461(interp)
+   380937    0.499    0.000    2.226    0.000 fromnumeric.py:53(_wrapfunc)
+   196851    0.355    0.000    1.898    0.000 fromnumeric.py:2100(clip)
+   196851    1.656    0.000    1.766    0.000 gas.py:54(saturacion)
+  2362212    1.074    0.000    1.600    0.000 modelo.py:100(<genexpr>)
+     9504    0.136    0.000    1.517    0.000 lsoda.py:118(__init__)
+  1181106    1.056    0.000    1.402    0.000 modelo.py:134(<genexpr>)
+  4369205    1.353    0.000    1.353    0.000 {built-in method builtins.max}
+     9504    0.035    0.000    1.251    0.000 utils.py:808(assert_array_equal)
+     9504    0.085    0.000    1.216    0.000 contextlib.py:78(inner)
+   196851    0.545    0.000    1.185    0.000 {method 'clip' of 'numpy.generic' objects}
+  1181106    0.885    0.000    1.161    0.000 gas.py:70(<genexpr>)
+   196851    0.162    0.000    1.055    0.000 getlimits.py:612(tiny)
+     9504    0.297    0.000    0.974    0.000 utils.py:641(assert_array_compare)
+  1209657    0.919    0.000    0.919    0.000 {built-in method numpy.array}
+   196851    0.892    0.000    0.892    0.000 getlimits.py:589(smallest_normal)
+   393702    0.726    0.000    0.726    0.000 {built-in method numpy.core._multiarray_umath.interp}
+  1273302    0.696    0.000    0.696    0.000 {built-in method numpy.asarray}
+   196851    0.398    0.000    0.657    0.000 gas.py:77(intercambio)
+   196851    0.640    0.000    0.640    0.000 _methods.py:90(_clip)
+   196851    0.449    0.000    0.563    0.000 getlimits.py:484(__new__)
+   393702    0.437    0.000    0.527    0.000 type_check.py:302(iscomplexobj)
+     9504    0.074    0.000    0.514    0.000 _ode.py:372(set_integrator)
+    47520    0.083    0.000    0.503    0.000 fromnumeric.py:2322(any)
+    87290    0.118    0.000    0.497    0.000 fromnumeric.py:1332(searchsorted)
+    28512    0.221    0.000    0.490    0.000 utils.py:661(func_assert_same_pos)
+    47520    0.141    0.000    0.421    0.000 fromnumeric.py:71(_wrapreduction)
+   196854    0.248    0.000    0.409    0.000 index_tricks.py:415(<listcomp>)
+     9504    0.116    0.000    0.366    0.000 common.py:44(validate_tol)
+  1574808    0.348    0.000    0.348    0.000 {built-in method math.exp}
+    87290    0.073    0.000    0.332    0.000 fromnumeric.py:1881(nonzero)
+    95049    0.322    0.000    0.322    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+1415176/1415171    0.292    0.000    0.316    0.000 {built-in method builtins.isinstance}
+     9504    0.017    0.000    0.298    0.000 base.py:208(dense_output)
+     9504    0.059    0.000    0.291    0.000 _ode.py:753(find_integrator)
+     9504    0.078    0.000    0.284    0.000 base.py:131(__init__)
+
+

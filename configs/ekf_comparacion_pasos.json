@@ -1,0 +1,13 @@
+{
+  "descripcion": "Comparacion del paso nominal del EKF, con k_Q fijo y sintonizado por paso. No cambia ekf.json.",
+  "parametros_desde": "d_theta.json",
+  "pasos_min": [10.0, 5.0, 2.5],
+  "procesos": 4,
+  "cache": "tmp/ekf_comparacion_pasos",
+  "sintonia": {
+    "tolerancia_nis_relativa": 0.03,
+    "max_iteraciones": 10,
+    "max_expansiones": 8,
+    "factor_bracket": 2.0
+  }
+}

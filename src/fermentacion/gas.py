@@ -61,7 +61,14 @@ def saturacion(temperatura_c, etanol, azucar):
 def activacion(consumido):
     """Rampa suave de la fuente según el azúcar consumido [g/L]."""
     inicio, fin = ACTIVACION_G_L
-    z = np.clip((np.asarray(consumido, float) - inicio) / (fin - inicio), 0., 1.)
+    if np.isscalar(consumido):
+        z = (float(consumido) - inicio) / (fin - inicio)
+        if z < 0.:
+            z = 0.
+        elif z > 1.:
+            z = 1.
+    else:
+        z = np.clip((np.asarray(consumido, float) - inicio) / (fin - inicio), 0., 1.)
     return z * z * (3. - 2. * z)
 
 

@@ -1,0 +1,639 @@
+{
+  "etiqueta": "perfil_final",
+  "python": "D:\\anaconda3\\envs\\fermentation\\python.exe",
+  "version_python": "3.11.16 | packaged by conda-forge | (main, Aug 21 2026, 22:37:11) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "plataforma": "Windows-10-10.0.26300-SP0",
+  "cpu_logicos": 8,
+  "paso_h": 0.08333333333333333,
+  "ventana_h": 0.5,
+  "k_q": 43.61163189861181,
+  "R": 0.00218,
+  "tolerancias": {
+    "rtol": 1e-09,
+    "atol": 1e-11
+  },
+  "parametros_ruido": [
+    "mu0",
+    "betaG0",
+    "betaF0",
+    "Kn0",
+    "Kg0",
+    "Kf0",
+    "Kig0",
+    "Kie0",
+    "Kd0",
+    "Yxn",
+    "Yxg",
+    "Yxf",
+    "Yeg",
+    "Yef",
+    "m0"
+  ],
+  "huellas": {
+    "configs\\ajustes_calibracion_secuencial.json": "2f6db9a7a16c2717f76a7551465d76aae1520e4b331cdb0aa8755b33174523c6",
+    "configs\\ajustes_recalibracion.json": "2c515d8d996a0337ab920cd732413ced81dfb606d789ae2fc066e65ccd83cbfb",
+    "configs\\biomass_initial_conditions.json": "a56df7c98b0be757e5193473a09bfa513079c487305915e99858fc1f01e2c7be",
+    "configs\\calibracion_gas.json": "a32c1fb3ecf2878b04cc1884c5198e799bb8720cf216ad2e30e476cb8626f9eb",
+    "configs\\calibracion_quimica.json": "4014c3b93a720915015195a5e60a361ef463105c79b1d5ea7a93051e3f989624",
+    "configs\\co2_instrument.json": "df7b7e6e543f7e771e18694b03513d261e41c6c3c7cc5b8f3f9e89d8a2127272",
+    "configs\\d_theta.json": "d8ae0ed1cd3c29b8a0b30df18f07fc3fb15fc1d54ce60f4e42cb817c8aa56913",
+    "configs\\datos_lab025_027.json": "ba6940d625fda7f1e404350363f9d0058a5531fa927e3d956694fc13e6208971",
+    "configs\\datos_validacion.json": "15b48bc59bfc2d727b4a187ab75b015de1404cdea84537900aac983f37b64b3e",
+    "configs\\ekf.json": "3f9b5f779263844c66cdd7751a2c74979ee8bda305512ef672965b622ad49419",
+    "configs\\inicio_theta_full.json": "bc10b492c8dc4d4c0551ad3c7e740f9da76844fd642b7be86a3c1a09eb977075",
+    "configs\\parametros_16_3.json": "0dc31cfa28b630a1d1bf8f024a7aed77d567007b9b137993c3f03332f60f9473",
+    "configs\\parametros_calibracion_secuencial.json": "758cee8faca5fd4e5eefacfd65a2c1f223d3ceb31af5f3972c01e54f4dd2991c",
+    "configs\\parametros_yan_crudo_conjunta.json": "24b6ba21f43617b75b662f32c2512320780744b4fb41ec426ea1a26da4846fdf",
+    "configs\\parametros_yan_crudo_conjunta_sin_x019_021.json": "f135d170ce7ad1309aa1be58f26d3b0cb90b79951bf0c543d7e337cf1cca94cb",
+    "configs\\parametros_yan_crudo_secuencial.json": "c889ab22eb6add1b5a80aa39a844c28ea8798ab142bf203777e7125ed9f0da8a",
+    "configs\\parametros_yan_tratado_conjunta.json": "1b29606a05a0a41bfaceab01f853ced4da02979aee4a3528d8a7ca4b92921707",
+    "configs\\parametros_yan_tratado_conjunta_sin_x019_021.json": "5b79179b22ff83e15bb188362a29ebd8f7e7b6f82770e85299fb4aa2e7c5af77",
+    "configs\\parametros_yan_tratado_secuencial.json": "917170acabda6a9a01443685efcfd7189e6cfa945357edaca7299fa2799799c5",
+    "src\\fermentacion\\ekf.py": "bf03518f74a4a251388bc5aeed7e74b7fbec93ac6f6cd5a02fe9b4e39e3160a4",
+    "src\\fermentacion\\modelo.py": "bb2bab7b42b58649f5fe9f3fa7e1a256c45778b1a500beaeba3f5edddb28d842",
+    "src\\fermentacion\\gas.py": "15db11a03b84818aa0ec7162028f18c6caec3ffd50ec7c936a24c0f6f3c62bdf"
+  },
+  "mediciones": [
+    {
+      "lote": "LAB019",
+      "repeticion": 1,
+      "segundos": 35.67817639999703,
+      "instrumentado": true,
+      "filas": 433,
+      "ventanas_asimiladas": 71,
+      "nis_medio": 0.3745768689501285,
+      "comparacion": {
+        "iguales_exactamente": true,
+        "diferencias_maximas": {
+          "estados": 0.0,
+          "ventanas": 0.0
+        }
+      },
+      "funciones": [
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\ekf.py",
+          "linea": 146,
+          "funcion": "filtrar",
+          "llamadas": 1,
+          "tiempo_propio_s": 0.050805,
+          "acumulado_s": 35.6777631
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\ekf.py",
+          "linea": 120,
+          "funcion": "con_jacobianos",
+          "llamadas": 432,
+          "tiempo_propio_s": 0.1138736,
+          "acumulado_s": 35.5886805
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\ekf.py",
+          "linea": 112,
+          "funcion": "propagar",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.16370780000000001,
+          "acumulado_s": 35.4673979
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\modelo.py",
+          "linea": 163,
+          "funcion": "integrar",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.35541530000000005,
+          "acumulado_s": 35.2835689
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\ivp.py",
+          "linea": 159,
+          "funcion": "solve_ivp",
+          "llamadas": 9504,
+          "tiempo_propio_s": 1.3108137000000002,
+          "acumulado_s": 34.69428
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\base.py",
+          "linea": 175,
+          "funcion": "step",
+          "llamadas": 87290,
+          "tiempo_propio_s": 0.2324253,
+          "acumulado_s": 26.843046500000003
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\lsoda.py",
+          "linea": 153,
+          "funcion": "_step_impl",
+          "llamadas": 87290,
+          "tiempo_propio_s": 0.44732150000000004,
+          "acumulado_s": 26.6106212
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ode.py",
+          "linea": 1339,
+          "funcion": "run",
+          "llamadas": 87290,
+          "tiempo_propio_s": 1.6781567000000002,
+          "acumulado_s": 26.103728500000003
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\base.py",
+          "linea": 152,
+          "funcion": "fun",
+          "llamadas": 196851,
+          "tiempo_propio_s": 0.28607180000000004,
+          "acumulado_s": 24.3526449
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\base.py",
+          "linea": 22,
+          "funcion": "fun_wrapped",
+          "llamadas": 196851,
+          "tiempo_propio_s": 0.3051593,
+          "acumulado_s": 24.066573100000003
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\modelo.py",
+          "linea": 184,
+          "funcion": "rhs",
+          "llamadas": 196851,
+          "tiempo_propio_s": 3.3661794,
+          "acumulado_s": 23.6673124
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\gas.py",
+          "linea": 98,
+          "funcion": "extra",
+          "llamadas": 196851,
+          "tiempo_propio_s": 0.9707052,
+          "acumulado_s": 11.131653400000001
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\modelo.py",
+          "linea": 128,
+          "funcion": "derivadas",
+          "llamadas": 196851,
+          "tiempo_propio_s": 1.8323854000000002,
+          "acumulado_s": 8.0911959
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\gas.py",
+          "linea": 75,
+          "funcion": "fuente",
+          "llamadas": 196851,
+          "tiempo_propio_s": 1.1359414,
+          "acumulado_s": 5.7316205
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\modelo.py",
+          "linea": 99,
+          "funcion": "tasas",
+          "llamadas": 393702,
+          "tiempo_propio_s": 3.4856102000000004,
+          "acumulado_s": 5.4365959
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\modelo.py",
+          "linea": 85,
+          "funcion": "temperatura",
+          "llamadas": 393702,
+          "tiempo_propio_s": 0.7972926,
+          "acumulado_s": 3.2527341
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\ivp.py",
+          "linea": 133,
+          "funcion": "find_active_events",
+          "llamadas": 87290,
+          "tiempo_propio_s": 2.2472904000000002,
+          "acumulado_s": 2.7843449000000002
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\lib\\function_base.py",
+          "linea": 1461,
+          "funcion": "interp",
+          "llamadas": 393702,
+          "tiempo_propio_s": 0.9687313000000001,
+          "acumulado_s": 2.3486911000000004
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\gas.py",
+          "linea": 54,
+          "funcion": "saturacion",
+          "llamadas": 196851,
+          "tiempo_propio_s": 1.9405168000000002,
+          "acumulado_s": 2.0661278000000003
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\lsoda.py",
+          "linea": 118,
+          "funcion": "__init__",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.1658129,
+          "acumulado_s": 1.6297734000000001
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\modelo.py",
+          "linea": 101,
+          "funcion": "<genexpr>",
+          "llamadas": 2362212,
+          "tiempo_propio_s": 1.0652372,
+          "acumulado_s": 1.6009921
+        },
+        {
+          "archivo": "~",
+          "linea": 0,
+          "funcion": "<built-in method builtins.max>",
+          "llamadas": 4762877,
+          "tiempo_propio_s": 1.5367685000000002,
+          "acumulado_s": 1.5367685000000002
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\modelo.py",
+          "linea": 135,
+          "funcion": "<genexpr>",
+          "llamadas": 1181106,
+          "tiempo_propio_s": 1.0054047000000002,
+          "acumulado_s": 1.3077305000000001
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\gas.py",
+          "linea": 77,
+          "funcion": "<genexpr>",
+          "llamadas": 1181106,
+          "tiempo_propio_s": 0.8958900000000001,
+          "acumulado_s": 1.2081948
+        },
+        {
+          "archivo": "~",
+          "linea": 0,
+          "funcion": "<built-in method numpy.core._multiarray_umath.interp>",
+          "llamadas": 393702,
+          "tiempo_propio_s": 0.6995058000000001,
+          "acumulado_s": 0.6995058000000001
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\gas.py",
+          "linea": 61,
+          "funcion": "activacion",
+          "llamadas": 196851,
+          "tiempo_propio_s": 0.3605277,
+          "acumulado_s": 0.6695985000000001
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\core\\shape_base.py",
+          "linea": 23,
+          "funcion": "atleast_1d",
+          "llamadas": 215859,
+          "tiempo_propio_s": 0.5055288,
+          "acumulado_s": 0.6619267000000001
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\core\\fromnumeric.py",
+          "linea": 53,
+          "funcion": "_wrapfunc",
+          "llamadas": 184086,
+          "tiempo_propio_s": 0.23559960000000002,
+          "acumulado_s": 0.6550691000000001
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\gas.py",
+          "linea": 84,
+          "funcion": "intercambio",
+          "llamadas": 196851,
+          "tiempo_propio_s": 0.3835547,
+          "acumulado_s": 0.6140185
+        },
+        {
+          "archivo": "~",
+          "linea": 0,
+          "funcion": "<built-in method numpy.array>",
+          "llamadas": 422253,
+          "tiempo_propio_s": 0.5598749000000001,
+          "acumulado_s": 0.5598749000000001
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ode.py",
+          "linea": 372,
+          "funcion": "set_integrator",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.0773103,
+          "acumulado_s": 0.5490049
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\core\\fromnumeric.py",
+          "linea": 2322,
+          "funcion": "any",
+          "llamadas": 47520,
+          "tiempo_propio_s": 0.0856273,
+          "acumulado_s": 0.5348908
+        },
+        {
+          "archivo": "~",
+          "linea": 0,
+          "funcion": "<built-in method numpy.asarray>",
+          "llamadas": 1104963,
+          "tiempo_propio_s": 0.5123417,
+          "acumulado_s": 0.5123417
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\lib\\type_check.py",
+          "linea": 302,
+          "funcion": "iscomplexobj",
+          "llamadas": 393702,
+          "tiempo_propio_s": 0.41596740000000004,
+          "acumulado_s": 0.5029252000000001
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\core\\fromnumeric.py",
+          "linea": 1332,
+          "funcion": "searchsorted",
+          "llamadas": 87290,
+          "tiempo_propio_s": 0.1224959,
+          "acumulado_s": 0.47111600000000003
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\core\\fromnumeric.py",
+          "linea": 71,
+          "funcion": "_wrapreduction",
+          "llamadas": 47520,
+          "tiempo_propio_s": 0.1540997,
+          "acumulado_s": 0.44926350000000004
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\core\\numeric.py",
+          "linea": 1855,
+          "funcion": "isscalar",
+          "llamadas": 206355,
+          "tiempo_propio_s": 0.2687734,
+          "acumulado_s": 0.39855500000000005
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\common.py",
+          "linea": 44,
+          "funcion": "validate_tol",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.12663760000000002,
+          "acumulado_s": 0.39012640000000004
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\core\\fromnumeric.py",
+          "linea": 1881,
+          "funcion": "nonzero",
+          "llamadas": 87290,
+          "tiempo_propio_s": 0.08776500000000001,
+          "acumulado_s": 0.3576095
+        },
+        {
+          "archivo": "~",
+          "linea": 0,
+          "funcion": "<built-in method math.exp>",
+          "llamadas": 1574808,
+          "tiempo_propio_s": 0.3499936,
+          "acumulado_s": 0.3499936
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ode.py",
+          "linea": 753,
+          "funcion": "find_integrator",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.0619233,
+          "acumulado_s": 0.3119371
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\base.py",
+          "linea": 208,
+          "funcion": "dense_output",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.016947300000000002,
+          "acumulado_s": 0.306064
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\base.py",
+          "linea": 131,
+          "funcion": "__init__",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.0731832,
+          "acumulado_s": 0.2900623
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\lsoda.py",
+          "linea": 176,
+          "funcion": "_dense_output_impl",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.10020330000000001,
+          "acumulado_s": 0.2891167
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\base.py",
+          "linea": 251,
+          "funcion": "__call__",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.025397100000000002,
+          "acumulado_s": 0.263336
+        },
+        {
+          "archivo": "~",
+          "linea": 0,
+          "funcion": "<method 'reduce' of 'numpy.ufunc' objects>",
+          "llamadas": 66537,
+          "tiempo_propio_s": 0.2522447,
+          "acumulado_s": 0.2522447
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\re\\__init__.py",
+          "linea": 163,
+          "funcion": "match",
+          "llamadas": 47520,
+          "tiempo_propio_s": 0.0508921,
+          "acumulado_s": 0.2500138
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\lsoda.py",
+          "linea": 218,
+          "funcion": "_call_impl",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.23234030000000003,
+          "acumulado_s": 0.2356599
+        },
+        {
+          "archivo": "~",
+          "linea": 0,
+          "funcion": "<method 'searchsorted' of 'numpy.ndarray' objects>",
+          "llamadas": 87290,
+          "tiempo_propio_s": 0.2203902,
+          "acumulado_s": 0.2203902
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ode.py",
+          "linea": 360,
+          "funcion": "set_initial_value",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.0373587,
+          "acumulado_s": 0.2202841
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\base.py",
+          "linea": 4,
+          "funcion": "check_arguments",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.07781020000000001,
+          "acumulado_s": 0.21687910000000002
+        },
+        {
+          "archivo": "D:\\claud\\Desktop\\wine_fermentation_v2\\src\\fermentacion\\modelo.py",
+          "linea": 123,
+          "funcion": "hay_azucar",
+          "llamadas": 393702,
+          "tiempo_propio_s": 0.21570650000000002,
+          "acumulado_s": 0.21570650000000002
+        },
+        {
+          "archivo": "~",
+          "linea": 0,
+          "funcion": "<method 'copy' of 'numpy.ndarray' objects>",
+          "llamadas": 209400,
+          "tiempo_propio_s": 0.20346820000000002,
+          "acumulado_s": 0.20346820000000002
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\ivp.py",
+          "linea": 674,
+          "funcion": "<listcomp>",
+          "llamadas": 87290,
+          "tiempo_propio_s": 0.1416443,
+          "acumulado_s": 0.1996367
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ode.py",
+          "linea": 1289,
+          "funcion": "reset",
+          "llamadas": 19008,
+          "tiempo_propio_s": 0.1221725,
+          "acumulado_s": 0.17935700000000002
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\core\\shape_base.py",
+          "linea": 292,
+          "funcion": "hstack",
+          "llamadas": 19008,
+          "tiempo_propio_s": 0.1170433,
+          "acumulado_s": 0.1779067
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\re\\__init__.py",
+          "linea": 272,
+          "funcion": "_compile",
+          "llamadas": 47529,
+          "tiempo_propio_s": 0.08862260000000001,
+          "acumulado_s": 0.15452210000000002
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\core\\numeric.py",
+          "linea": 2378,
+          "funcion": "array_equal",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.0593863,
+          "acumulado_s": 0.151542
+        },
+        {
+          "archivo": "~",
+          "linea": 0,
+          "funcion": "<built-in method builtins.isinstance>",
+          "llamadas": 288199,
+          "tiempo_propio_s": 0.12077320000000001,
+          "acumulado_s": 0.14813810000000002
+        },
+        {
+          "archivo": "~",
+          "linea": 0,
+          "funcion": "<method 'all' of 'numpy.ndarray' objects>",
+          "llamadas": 19008,
+          "tiempo_propio_s": 0.0279274,
+          "acumulado_s": 0.1385772
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\lib\\function_base.py",
+          "linea": 1324,
+          "funcion": "diff",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.11951220000000001,
+          "acumulado_s": 0.1318742
+        },
+        {
+          "archivo": "~",
+          "linea": 0,
+          "funcion": "<method 'any' of 'numpy.generic' objects>",
+          "llamadas": 19008,
+          "tiempo_propio_s": 0.0571687,
+          "acumulado_s": 0.1318328
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\lsoda.py",
+          "linea": 212,
+          "funcion": "__init__",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.0457657,
+          "acumulado_s": 0.11200030000000001
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\core\\_methods.py",
+          "linea": 61,
+          "funcion": "_all",
+          "llamadas": 19008,
+          "tiempo_propio_s": 0.0176101,
+          "acumulado_s": 0.1106498
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\lib\\function_base.py",
+          "linea": 1457,
+          "funcion": "_interp_dispatcher",
+          "llamadas": 393702,
+          "tiempo_propio_s": 0.10675040000000001,
+          "acumulado_s": 0.10675040000000001
+        },
+        {
+          "archivo": "~",
+          "linea": 0,
+          "funcion": "<method 'nonzero' of 'numpy.ndarray' objects>",
+          "llamadas": 87301,
+          "tiempo_propio_s": 0.1044988,
+          "acumulado_s": 0.1044988
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\scipy\\integrate\\_ivp\\ivp.py",
+          "linea": 28,
+          "funcion": "prepare_events",
+          "llamadas": 9504,
+          "tiempo_propio_s": 0.0780946,
+          "acumulado_s": 0.10287
+        },
+        {
+          "archivo": "~",
+          "linea": 0,
+          "funcion": "<built-in method builtins.issubclass>",
+          "llamadas": 422806,
+          "tiempo_propio_s": 0.1019303,
+          "acumulado_s": 0.1019303
+        },
+        {
+          "archivo": "D:\\anaconda3\\envs\\fermentation\\Lib\\site-packages\\numpy\\lib\\type_check.py",
+          "linea": 205,
+          "funcion": "_is_type_dispatcher",
+          "llamadas": 393702,
+          "tiempo_propio_s": 0.0912715,
+          "acumulado_s": 0.0912715
+        },
+        {
+          "archivo": "~",
+          "linea": 0,
+          "funcion": "<built-in method builtins.getattr>",
+          "llamadas": 242129,
+          "tiempo_propio_s": 0.0884689,
+          "acumulado_s": 0.0884722
+        }
+      ]
+    }
+  ],
+  "preparacion_s": 7.852642300000298
+}

@@ -1,0 +1,102 @@
+{
+  "objetivo": "Perfilar el EKF actual y acelerar operaciones auxiliares conservando sus salidas.",
+  "python": "D:\\anaconda3\\envs\\fermentation\\python.exe",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "paso_h": 0.08333333333333333,
+  "ventana_h": 0.5,
+  "k_q": 43.61163189861181,
+  "R": 0.00218,
+  "tolerancias": {
+    "rtol": 1e-09,
+    "atol": 1e-11
+  },
+  "configuraciones_sin_cambios": 19,
+  "ekf_py_sin_cambios": true,
+  "mediciones": [
+    {
+      "lote": "LAB019",
+      "original_s": 132.43757650000043,
+      "optimizado_s": 89.1730058999965,
+      "reduccion_observada_pct": 32.66789663732921,
+      "igualdad": {
+        "iguales_exactamente": true,
+        "diferencias_maximas": {
+          "estados": 0.0,
+          "ventanas": 0.0
+        }
+      },
+      "filas": 1993,
+      "ventanas_asimiladas": 331
+    },
+    {
+      "lote": "LAB024",
+      "original_s": 177.46083599999838,
+      "optimizado_s": 114.96355549999862,
+      "reduccion_observada_pct": 35.21750596283697,
+      "igualdad": {
+        "iguales_exactamente": true,
+        "diferencias_maximas": {
+          "estados": 0.0,
+          "ventanas": 0.0
+        }
+      },
+      "filas": 2279,
+      "ventanas_asimiladas": 377
+    },
+    {
+      "lote": "LAB027",
+      "original_s": 200.17662530000234,
+      "optimizado_s": 117.20172460000322,
+      "reduccion_observada_pct": 41.45084401120541,
+      "igualdad": {
+        "iguales_exactamente": true,
+        "diferencias_maximas": {
+          "estados": 0.0,
+          "ventanas": 0.0
+        }
+      },
+      "filas": 2493,
+      "ventanas_asimiladas": 413
+    }
+  ],
+  "alcance_tiempos": "Mediciones puntuales, no un benchmark estadistico. LAB019 es la comparacion principal sin pruebas o perfiles simultaneos. Las referencias originales de LAB024 y LAB027 coincidieron parcialmente con otros diagnosticos: sus tiempos no aislan completamente la aceleracion. Se usan principalmente para verificar igualdad de salidas.",
+  "perfil": {
+    "lote": "LAB019",
+    "horizonte_h": 36,
+    "instrumentado": true,
+    "original_s": 48.31778179999674,
+    "optimizado_s": 35.67817639999703,
+    "fraccion_original_en_sensibilidades": 0.9979534594446813,
+    "integraciones_original": 9504,
+    "integraciones_optimizado": 9504,
+    "evaluaciones_rhs_original": 196851,
+    "evaluaciones_rhs_optimizado": 196851,
+    "igualdad": {
+      "iguales_exactamente": true,
+      "diferencias_maximas": {
+        "estados": 0.0,
+        "ventanas": 0.0
+      }
+    }
+  },
+  "cambios": [
+    "Concatenacion directa en lugar de np.r_ en cada evaluacion.",
+    "Limites escalares de azucares con la misma cota positiva, calculada una vez.",
+    "Comprobacion rapida de tiempos; conserva la comprobacion detallada ante discrepancia.",
+    "Ruta escalar de la activacion del gas con la misma formula y limites."
+  ],
+  "pruebas": {
+    "comando": "python -m pytest -q",
+    "aprobadas": 100,
+    "segundos": 95.03
+  },
+  "archivos": {
+    "referencia": "original.json",
+    "optimizado": "optimizado.json",
+    "perfil_referencia": "perfil_original_LAB019_1.txt",
+    "perfil_final": "perfil_final_LAB019_1.txt",
+    "herramienta": "../../scripts/perfilar_ekf.py",
+    "salidas_numericas": "../../tmp/perfil_ekf/"
+  }
+}

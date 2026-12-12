@@ -1,0 +1,88 @@
+{
+  "etiqueta": "original",
+  "python": "D:\\anaconda3\\envs\\fermentation\\python.exe",
+  "version_python": "3.11.16 | packaged by conda-forge | (main, Aug 21 2026, 22:37:11) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "plataforma": "Windows-10-10.0.26300-SP0",
+  "cpu_logicos": 8,
+  "paso_h": 0.08333333333333333,
+  "ventana_h": 0.5,
+  "k_q": 43.61163189861181,
+  "R": 0.00218,
+  "tolerancias": {
+    "rtol": 1e-09,
+    "atol": 1e-11
+  },
+  "parametros_ruido": [
+    "mu0",
+    "betaG0",
+    "betaF0",
+    "Kn0",
+    "Kg0",
+    "Kf0",
+    "Kig0",
+    "Kie0",
+    "Kd0",
+    "Yxn",
+    "Yxg",
+    "Yxf",
+    "Yeg",
+    "Yef",
+    "m0"
+  ],
+  "huellas": {
+    "configs\\ajustes_calibracion_secuencial.json": "2f6db9a7a16c2717f76a7551465d76aae1520e4b331cdb0aa8755b33174523c6",
+    "configs\\ajustes_recalibracion.json": "2c515d8d996a0337ab920cd732413ced81dfb606d789ae2fc066e65ccd83cbfb",
+    "configs\\biomass_initial_conditions.json": "a56df7c98b0be757e5193473a09bfa513079c487305915e99858fc1f01e2c7be",
+    "configs\\calibracion_gas.json": "a32c1fb3ecf2878b04cc1884c5198e799bb8720cf216ad2e30e476cb8626f9eb",
+    "configs\\calibracion_quimica.json": "4014c3b93a720915015195a5e60a361ef463105c79b1d5ea7a93051e3f989624",
+    "configs\\co2_instrument.json": "df7b7e6e543f7e771e18694b03513d261e41c6c3c7cc5b8f3f9e89d8a2127272",
+    "configs\\d_theta.json": "d8ae0ed1cd3c29b8a0b30df18f07fc3fb15fc1d54ce60f4e42cb817c8aa56913",
+    "configs\\datos_lab025_027.json": "ba6940d625fda7f1e404350363f9d0058a5531fa927e3d956694fc13e6208971",
+    "configs\\datos_validacion.json": "15b48bc59bfc2d727b4a187ab75b015de1404cdea84537900aac983f37b64b3e",
+    "configs\\ekf.json": "3f9b5f779263844c66cdd7751a2c74979ee8bda305512ef672965b622ad49419",
+    "configs\\inicio_theta_full.json": "bc10b492c8dc4d4c0551ad3c7e740f9da76844fd642b7be86a3c1a09eb977075",
+    "configs\\parametros_16_3.json": "0dc31cfa28b630a1d1bf8f024a7aed77d567007b9b137993c3f03332f60f9473",
+    "configs\\parametros_calibracion_secuencial.json": "758cee8faca5fd4e5eefacfd65a2c1f223d3ceb31af5f3972c01e54f4dd2991c",
+    "configs\\parametros_yan_crudo_conjunta.json": "24b6ba21f43617b75b662f32c2512320780744b4fb41ec426ea1a26da4846fdf",
+    "configs\\parametros_yan_crudo_conjunta_sin_x019_021.json": "f135d170ce7ad1309aa1be58f26d3b0cb90b79951bf0c543d7e337cf1cca94cb",
+    "configs\\parametros_yan_crudo_secuencial.json": "c889ab22eb6add1b5a80aa39a844c28ea8798ab142bf203777e7125ed9f0da8a",
+    "configs\\parametros_yan_tratado_conjunta.json": "1b29606a05a0a41bfaceab01f853ced4da02979aee4a3528d8a7ca4b92921707",
+    "configs\\parametros_yan_tratado_conjunta_sin_x019_021.json": "5b79179b22ff83e15bb188362a29ebd8f7e7b6f82770e85299fb4aa2e7c5af77",
+    "configs\\parametros_yan_tratado_secuencial.json": "917170acabda6a9a01443685efcfd7189e6cfa945357edaca7299fa2799799c5",
+    "src\\fermentacion\\ekf.py": "bf03518f74a4a251388bc5aeed7e74b7fbec93ac6f6cd5a02fe9b4e39e3160a4",
+    "src\\fermentacion\\modelo.py": "852c8318fd9f6211b92dd13fb869c5a8a3dffeda51411fc0297891cb6545f02d",
+    "src\\fermentacion\\gas.py": "b8b2421503e8986df779bab367f42e2f1207ed0024cd3a31f8b9f4f6cebc67a1"
+  },
+  "mediciones": [
+    {
+      "lote": "LAB019",
+      "repeticion": 1,
+      "segundos": 132.43757650000043,
+      "instrumentado": false,
+      "filas": 1993,
+      "ventanas_asimiladas": 331,
+      "nis_medio": 0.8324090249336642
+    },
+    {
+      "lote": "LAB024",
+      "repeticion": 1,
+      "segundos": 177.46083599999838,
+      "instrumentado": false,
+      "filas": 2279,
+      "ventanas_asimiladas": 377,
+      "nis_medio": 3.053783925156842
+    },
+    {
+      "lote": "LAB027",
+      "repeticion": 1,
+      "segundos": 200.17662530000234,
+      "instrumentado": false,
+      "filas": 2493,
+      "ventanas_asimiladas": 413,
+      "nis_medio": 3.245414877722908
+    }
+  ],
+  "preparacion_s": 11.556123099995602
+}

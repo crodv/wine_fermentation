@@ -40,6 +40,14 @@ def test_activacion():
     np.testing.assert_allclose(gas.activacion([0., 5., 7.5, 10., 20.]), [0., 0., .5, 1., 1.])
 
 
+def test_activacion_escalar_coincide_exactamente_con_vector():
+    """La ruta rapida del integrador conserva la activacion vectorial del gas."""
+    rng = np.random.default_rng(20261211)
+    consumido = np.r_[rng.uniform(-5., 200., 100), 5., 10., np.nan, -np.inf, np.inf]
+    np.testing.assert_array_equal([gas.activacion(float(s)) for s in consumido],
+                                  gas.activacion(consumido))
+
+
 def test_intercambio():
     # Bajo saturación, una fuente pequeña se disuelve completa.
     acumulacion, q_gas = gas.intercambio(.1, cd=1., csat=1.5, kla=.5)
@@ -117,8 +125,9 @@ def test_regla_de_ventanas():
 def test_jacobiano_contra_diferencias_centrales(simulacion):
     lote, tabla = simulacion
     p = ekf._Prediccion(lote, THETA, GAS, "alguno", CONFIG)
-    z = np.r_[tabla.loc[20., list(modelo.ESTADOS) + ["Cd"]].to_numpy(), 0.]
+    z = tabla.loc[20., list(ekf.ESTADOS_EKF)].to_numpy(float)
     _, F, G = p.con_jacobianos(z, 20., 20. + 1 / 12)
+    assert F.shape == (7, 6)            # estado al final del paso y emisión del paso
     for j in range(6):
         h = CONFIG.paso_relativo * CONFIG.escalas[j]
         arriba, abajo = z.copy(), z.copy()
@@ -138,6 +147,50 @@ def test_sin_correcciones_ni_ruido_sigue_al_modelo(simulacion):
     for estado, tolerancia in zip(ekf.ESTADOS_EKF, (1e-4, 1e-5, 5e-3, 5e-3, 5e-3, 1e-4)):
         np.testing.assert_allclose(comun[estado], tabla[estado], atol=tolerancia)
     assert not resultado.ventanas.asimilada.any()
+
+
+def test_media_de_ventana_igual_a_estado_aumentado(simulacion):
+    """Llevar la emisión de la ventana fuera del estado da el mismo filtro que
+    agregarla como séptimo estado que vuelve a cero al cerrar cada ventana."""
+    lote, tabla = simulacion
+    v = ventanas_desde(tabla, 6.)
+    v.iloc[1::3, 0] *= 1.3              # innovaciones distintas de cero
+    resultado = ekf.filtrar(lote, v, 6., THETA, GAS, CONFIG)
+
+    p = ekf._Prediccion(lote, THETA, GAS, "alguno", CONFIG)
+    n = len(ekf.ESTADOS_EKF) + 1
+    z = np.array([lote.iniciales[s] for s in modelo.ESTADOS] + [0., 0.])
+    P = np.zeros((n, n))
+    P[:-1, :-1] = ekf.covarianza_inicial(z[0], CONFIG.P0)
+    D = CONFIG.k_q * CONFIG.d_theta
+    H = np.zeros(n)
+    H[-1] = GAS.ganancia / CONFIG.ventana_h
+    asimilable = dict(zip(v.index, ekf.ventanas_asimilables(v, CONFIG.ventanas_validas_consecutivas)))
+    malla = resultado.estados.index.to_numpy()
+    estados, sd = [], []
+    for i, t in enumerate(malla):
+        if i:
+            base, F, G = p.con_jacobianos(z[:-1], malla[i - 1], t)
+            A = np.eye(n)
+            A[:, :-1] = F
+            z = np.r_[base[:-1], z[-1] + base[-1]]
+            P = A @ P @ A.T + G @ D @ G.T
+        if t in asimilable:
+            if asimilable[t]:
+                S = H @ P @ H + CONFIG.R
+                K = P @ H / S
+                B = np.eye(n) - np.outer(K, H)
+                z = z + K * (v.flujo[t] - H @ z)
+                P = B @ P @ B.T + CONFIG.R * np.outer(K, K)
+                z[:-1] = np.maximum(z[:-1], 0.)
+            z[-1] = 0.
+            P[-1, :] = P[:, -1] = 0.
+        estados.append(z[:-1].copy())
+        sd.append(np.sqrt(np.diag(P)[:-1]))
+    assert resultado.ventanas.asimilada.sum() >= 10
+    np.testing.assert_allclose(resultado.estados[list(ekf.ESTADOS_EKF)], estados, rtol=1e-9, atol=1e-12)
+    np.testing.assert_allclose(resultado.estados[[f"sd_{s}" for s in ekf.ESTADOS_EKF]], sd,
+                               rtol=1e-7, atol=1e-12)
 
 
 def test_recupera_biomasa_en_caso_sintetico():
@@ -176,7 +229,7 @@ def test_q_en_ln_theta_igual_a_q_absoluta(simulacion):
     """G·D_ln·Gᵀ con G respecto de ln θ = G_abs·D_abs·G_absᵀ (a primer orden)."""
     lote, tabla = simulacion
     p = ekf._Prediccion(lote, THETA, GAS, "alguno", CONFIG)
-    z = np.r_[tabla.loc[20., list(modelo.ESTADOS) + ["Cd"]].to_numpy(), 0.]
+    z = tabla.loc[20., list(ekf.ESTADOS_EKF)].to_numpy(float)
     base, _, G = p.con_jacobianos(z, 20., 20. + 1 / 12)
     for k, nombre in enumerate(CONFIG.parametros_ruido):
         h = 1e-4 * THETA[nombre]

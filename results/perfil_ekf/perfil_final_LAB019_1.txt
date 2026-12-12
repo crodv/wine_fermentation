@@ -1,0 +1,63 @@
+         23391777 function calls (23391380 primitive calls) in 35.678 seconds
+
+   Ordered by: cumulative time
+   List reduced from 544 to 55 due to restriction <55>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.051    0.051   35.678   35.678 ekf.py:146(filtrar)
+      432    0.114    0.000   35.589    0.082 ekf.py:120(con_jacobianos)
+     9504    0.164    0.000   35.467    0.004 ekf.py:112(propagar)
+     9504    0.355    0.000   35.284    0.004 modelo.py:163(integrar)
+     9504    1.311    0.000   34.694    0.004 ivp.py:159(solve_ivp)
+    87290    0.232    0.000   26.843    0.000 base.py:175(step)
+    87290    0.447    0.000   26.611    0.000 lsoda.py:153(_step_impl)
+    87290    1.678    0.000   26.104    0.000 _ode.py:1339(run)
+   196851    0.286    0.000   24.353    0.000 base.py:152(fun)
+   196851    0.305    0.000   24.067    0.000 base.py:22(fun_wrapped)
+   196851    3.366    0.000   23.667    0.000 modelo.py:184(rhs)
+   196851    0.971    0.000   11.132    0.000 gas.py:98(extra)
+   196851    1.832    0.000    8.091    0.000 modelo.py:128(derivadas)
+   196851    1.136    0.000    5.732    0.000 gas.py:75(fuente)
+   393702    3.486    0.000    5.437    0.000 modelo.py:99(tasas)
+   393702    0.797    0.000    3.253    0.000 modelo.py:85(temperatura)
+    87290    2.247    0.000    2.784    0.000 ivp.py:133(find_active_events)
+   393702    0.969    0.000    2.349    0.000 function_base.py:1461(interp)
+   196851    1.941    0.000    2.066    0.000 gas.py:54(saturacion)
+     9504    0.166    0.000    1.630    0.000 lsoda.py:118(__init__)
+  2362212    1.065    0.000    1.601    0.000 modelo.py:101(<genexpr>)
+  4762877    1.537    0.000    1.537    0.000 {built-in method builtins.max}
+  1181106    1.005    0.000    1.308    0.000 modelo.py:135(<genexpr>)
+  1181106    0.896    0.000    1.208    0.000 gas.py:77(<genexpr>)
+   393702    0.700    0.000    0.700    0.000 {built-in method numpy.core._multiarray_umath.interp}
+   196851    0.361    0.000    0.670    0.000 gas.py:61(activacion)
+   215859    0.506    0.000    0.662    0.000 shape_base.py:23(atleast_1d)
+   184086    0.236    0.000    0.655    0.000 fromnumeric.py:53(_wrapfunc)
+   196851    0.384    0.000    0.614    0.000 gas.py:84(intercambio)
+   422253    0.560    0.000    0.560    0.000 {built-in method numpy.array}
+     9504    0.077    0.000    0.549    0.000 _ode.py:372(set_integrator)
+    47520    0.086    0.000    0.535    0.000 fromnumeric.py:2322(any)
+  1104963    0.512    0.000    0.512    0.000 {built-in method numpy.asarray}
+   393702    0.416    0.000    0.503    0.000 type_check.py:302(iscomplexobj)
+    87290    0.122    0.000    0.471    0.000 fromnumeric.py:1332(searchsorted)
+    47520    0.154    0.000    0.449    0.000 fromnumeric.py:71(_wrapreduction)
+   206355    0.269    0.000    0.399    0.000 numeric.py:1855(isscalar)
+     9504    0.127    0.000    0.390    0.000 common.py:44(validate_tol)
+    87290    0.088    0.000    0.358    0.000 fromnumeric.py:1881(nonzero)
+  1574808    0.350    0.000    0.350    0.000 {built-in method math.exp}
+     9504    0.062    0.000    0.312    0.000 _ode.py:753(find_integrator)
+     9504    0.017    0.000    0.306    0.000 base.py:208(dense_output)
+     9504    0.073    0.000    0.290    0.000 base.py:131(__init__)
+     9504    0.100    0.000    0.289    0.000 lsoda.py:176(_dense_output_impl)
+     9504    0.025    0.000    0.263    0.000 base.py:251(__call__)
+    66537    0.252    0.000    0.252    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+    47520    0.051    0.000    0.250    0.000 __init__.py:163(match)
+     9504    0.232    0.000    0.236    0.000 lsoda.py:218(_call_impl)
+    87290    0.220    0.000    0.220    0.000 {method 'searchsorted' of 'numpy.ndarray' objects}
+     9504    0.037    0.000    0.220    0.000 _ode.py:360(set_initial_value)
+     9504    0.078    0.000    0.217    0.000 base.py:4(check_arguments)
+   393702    0.216    0.000    0.216    0.000 modelo.py:123(hay_azucar)
+   209400    0.203    0.000    0.203    0.000 {method 'copy' of 'numpy.ndarray' objects}
+    87290    0.142    0.000    0.200    0.000 ivp.py:674(<listcomp>)
+    19008    0.122    0.000    0.179    0.000 _ode.py:1289(reset)
+
+

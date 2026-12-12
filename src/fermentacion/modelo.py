@@ -64,6 +64,7 @@ _MINIMOS_ADMITIDOS = np.array([1e-6, 1e-6, 1e-4, 1e-4, 1e-6])
 # Sin crecimiento, G y F decaen exponencialmente y nunca cruzan cero; valores
 # como 1e-140 g/L harían fallar la detección del evento.
 AZUCAR_AGOTADO = 1e-12     # g/L
+_POSITIVO_MINIMO = np.finfo(float).tiny
 
 
 @dataclass(frozen=True)
@@ -182,12 +183,16 @@ def integrar(theta, lote, regla, inicio, fin, estado, t_eval, extra=None, tolera
 
         def rhs(t, y, congelados=congelados, activos=tuple(activos)):
             fisico = y.copy()
-            fisico[list(activos)] = np.maximum(fisico[list(activos)], np.finfo(float).tiny)
+            # Solo hay dos azucares: evitar indices avanzados y arrays temporales
+            # en cada evaluacion del integrador conserva los mismos valores.
+            for i in activos:
+                fisico[i] = max(fisico[i], _POSITIVO_MINIMO)
             fisico[congelados] = 0.
             if extra is None:
                 d = derivadas(t, fisico, theta, lote, regla)
             else:
-                d = np.r_[derivadas(t, fisico[:5], theta, lote, regla), extra(t, fisico)]
+                d = np.concatenate((derivadas(t, fisico[:5], theta, lote, regla),
+                                    np.atleast_1d(extra(t, fisico))))
             d[congelados] = 0.
             return d
 
@@ -212,7 +217,8 @@ def integrar(theta, lote, regla, inicio, fin, estado, t_eval, extra=None, tolera
         pendientes = pendientes[pendientes > inicio]
     t = np.concatenate(tiempos)
     v = np.concatenate(valores, axis=1)
-    np.testing.assert_array_equal(t, t_eval)
+    if not np.array_equal(t, t_eval):
+        np.testing.assert_array_equal(t, t_eval)
     return v
 
 
