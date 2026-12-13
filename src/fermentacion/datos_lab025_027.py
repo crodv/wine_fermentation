@@ -206,6 +206,8 @@ def lotes_lab025_027(raiz=None, validacion=None):
     - Temperatura de la GUI filtrada como en LAB016–024; CO₂ en ventanas de
       30 min con el factor de `configs/co2_instrument.json`.
     - YAN de la muestra 9: si hay dos lecturas, la re-medida (`yan_remedido`).
+    - YAN tratado con la misma regla que LAB016–024 (`yan_validacion` de
+      `configs/datos_validacion.json`); originales en `observaciones_crudas`.
     """
     import numpy as np
 
@@ -283,4 +285,5 @@ def lotes_lab025_027(raiz=None, validacion=None):
     datos._heredar_iniciales({**fuentes, **lotes}, m["iniciales_heredadas"])
     for lab, lv in lotes.items():
         assert all(np.isfinite(lv.lote.iniciales[e]) for e in ESTADOS), lab
+    datos.aplicar_yan_tratado(lotes, raiz, cfg_val)
     return lotes

@@ -14,6 +14,10 @@
     "hueco_max_h": 0.03333333333333333,
     "volumen_molar_L_mol": 24.16
   },
+  "yan_validacion": {
+    "_descripcion": "Decisión del usuario del 2026-12-12: en los lotes de validación (LAB016–027) el YAN de LoteValidacion.observaciones se trata con la misma regla que la calibración (tratamiento_yan del archivo indicado: lecturas ≤ 20 mg N/L a cero; exclusión desde agotamiento + 12 h, con agotamiento = primera lectura en cero desde el último pulso). Se usa en gráficos y RMSE. Si ninguna lectura llega a cero después del último pulso (LAB022–027) no se excluye nada. Las lecturas originales quedan en observaciones_crudas, que es lo que usa lote_de_calibracion.",
+    "regla_desde": "calibracion_quimica.json"
+  },
   "iniciales_heredadas": [
     {
       "_descripcion": "LAB016–018 no tienen química inicial medida. G0, F0, N0 y E0 son la media de la muestra en t = 0 de LAB019–021: mismo mosto y los lotes más cercanos en el tiempo (LAB016–018 parten el 2026-09-01; LAB019–021, el 2026-09-21). Decisión del usuario del 2026-12-02. Son entradas del modelo, no observaciones. X0 se mantiene en 0,39 g/L (13 millones de células viables/mL, recuento del usuario).",

@@ -17,6 +17,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from fermentacion import modelo
@@ -124,3 +125,23 @@ def test_trayectorias_16_3(lotes, lab):
     tabla = modelo.simular(lote, theta, regla)
     np.testing.assert_allclose(tabla[list(modelo.ESTADOS)].to_numpy(), REF[f"{lab}/sim_alguno_16_3"],
                                rtol=1e-7, atol=1e-10)
+
+
+def test_yan_tratado_en_validacion(lotes):
+    """Mismo tratamiento que la calibración: ≤ 20 mg N/L a cero y exclusión desde
+    agotamiento + 12 h (decisión del usuario del 2026-12-12). Las lecturas
+    originales quedan en `observaciones_crudas`."""
+    def yan(obs):
+        n = obs.loc[obs.estado.eq("N")]
+        return dict(zip(n.t_h.round(2), (1000 * n.valor).round(1)))
+    lab019 = yan(lotes["LAB019"].observaciones)
+    assert lab019[70.5] == 0. and 87.5 not in lab019 and 166. not in lab019   # agotamiento 70,5 h
+    assert yan(lotes["LAB019"].observaciones_crudas)[70.5] == 19.2
+    lab021 = yan(lotes["LAB021"].observaciones)
+    assert lab021[40.] == 0. and lab021[64.] == 0. and 87.5 not in lab021      # agotamiento 64 h
+    assert 166. not in yan(lotes["LAB020"].observaciones)                      # agotamiento 87,5 h
+    for lab in ("LAB022", "LAB023", "LAB024"):                                  # sin agotamiento tras el pulso
+        assert yan(lotes[lab].observaciones) == yan(lotes[lab].observaciones_crudas)
+    for lab, lv in lotes.items():
+        otras = lambda o: o.loc[o.estado.ne("N")].reset_index(drop=True)
+        pd.testing.assert_frame_equal(otras(lv.observaciones), otras(lv.observaciones_crudas))

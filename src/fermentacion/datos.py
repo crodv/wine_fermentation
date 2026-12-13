@@ -146,23 +146,59 @@ def corregir_biomasa_inicial(lote, regla):
     return replace(lote, iniciales={**lote.iniciales, "X": x0}, observaciones=obs)
 
 
-def tratar_yan(lote, regla):
-    obs = {k: v.copy() for k, v in lote.observaciones.items()}
-    original = obs["N"].copy()
-    obs["N"][np.isfinite(original) & (original <= regla["umbral_cero_g_N_L"])] = 0.
-    manual = regla["agotamiento_manual"].get(lote.nombre)
+def reglas_yan(nombre, tiempos, valores, pulsos, regla):
+    """Regla `tratamiento_yan` sobre lecturas de YAN [g N/L] (NaN = sin lectura).
+
+    Las lecturas ≤ `umbral_cero_g_N_L` pasan a cero. El agotamiento es la
+    primera lectura en cero desde el último pulso (o el de `agotamiento_manual`)
+    y se excluyen las lecturas posteriores a agotamiento + `horas_tras_agotamiento`.
+    Si ninguna lectura llega a cero después del último pulso no hay agotamiento
+    y no se excluye nada. Devuelve (valores tratados, incluida).
+    """
+    tiempos = np.asarray(tiempos, float)
+    original = np.asarray(valores, float)
+    tratado = original.copy()
+    tratado[np.isfinite(original) & (original <= regla["umbral_cero_g_N_L"])] = 0.
+    manual = regla["agotamiento_manual"].get(nombre)
     if manual:
-        idx = np.flatnonzero(np.isclose(lote.tiempo, manual["t_h"]) & np.isfinite(original))
+        idx = np.flatnonzero(np.isclose(tiempos, manual["t_h"]) & np.isfinite(original))
         assert len(idx) == 1 and np.isclose(original[idx[0]], manual["lectura_original_g_N_L"])
-        obs["N"][idx] = 0.
+        tratado[idx] = 0.
         agotamiento = manual["t_h"]
     else:
-        ultimo = max(t for t, _ in lote.pulsos)
-        idx = np.flatnonzero((lote.tiempo >= ultimo) & np.isfinite(obs["N"]) & (obs["N"] == 0))
-        assert len(idx)
-        agotamiento = float(lote.tiempo[idx[0]])
-    obs["N"][lote.tiempo > agotamiento + regla["horas_tras_agotamiento"]] = np.nan
+        ultimo = max((float(t) for t, _ in pulsos), default=-np.inf)
+        ceros = tiempos[(tiempos >= ultimo) & np.isfinite(tratado) & (tratado == 0)]
+        agotamiento = float(ceros.min()) if len(ceros) else np.inf
+    return tratado, tiempos <= agotamiento + regla["horas_tras_agotamiento"]
+
+
+def tratar_yan(lote, regla):
+    obs = {k: v.copy() for k, v in lote.observaciones.items()}
+    tratado, incluida = reglas_yan(lote.nombre, lote.tiempo, obs["N"], lote.pulsos, regla)
+    tratado[~incluida] = np.nan
+    obs["N"] = tratado
     return replace(lote, observaciones=obs)
+
+
+def tratar_yan_observaciones(lv, regla):
+    """`observaciones` de un `LoteValidacion` (formato largo) con el YAN tratado
+    según `reglas_yan`. Las demás variables no cambian."""
+    o = lv.observaciones_crudas
+    es_n = o.estado.eq("N")
+    n = o.loc[es_n].sort_values("t_h", kind="stable")
+    tratado, incluida = reglas_yan(lv.lote.nombre, n.t_h, n.valor, lv.lote.pulsos, regla)
+    n = n.assign(valor=tratado).loc[incluida]
+    return (pd.concat([o.loc[~es_n], n]).sort_values(["estado", "t_h"], kind="stable")
+            .reset_index(drop=True))
+
+
+def aplicar_yan_tratado(lotes, raiz, config):
+    """Guarda las lecturas originales en `observaciones_crudas` y deja en
+    `observaciones` el YAN tratado (`yan_validacion` de `datos_validacion.json`)."""
+    regla = cargar_config(raiz, config["yan_validacion"]["regla_desde"])["tratamiento_yan"]
+    for lv in lotes.values():
+        lv.observaciones_crudas = lv.observaciones
+        lv.observaciones = tratar_yan_observaciones(lv, regla)
 
 
 def lote_de_calibracion(lv, regla_yan=None):
@@ -171,10 +207,13 @@ def lote_de_calibracion(lv, regla_yan=None):
     Para usar LAB019–021 en un ajuste: la malla del lote se corta en el
     horizonte y se le agregan las horas de muestreo; `observaciones` lleva X,
     N, G, F, E y GF (NaN donde no hay muestra). Con `regla_yan` el YAN pasa
-    por `tratar_yan`, igual que en LAB004–009.
+    por `tratar_yan`, igual que en LAB004–009. Parte siempre de las lecturas
+    originales (`observaciones_crudas`), así que las calibraciones con YAN
+    crudo no cambian.
     """
     lote = lv.lote
-    obs = lv.observaciones.loc[lv.observaciones.t_h.le(lv.horizonte + 1e-9)]
+    crudas = lv.observaciones if lv.observaciones_crudas is None else lv.observaciones_crudas
+    obs = crudas.loc[crudas.t_h.le(lv.horizonte + 1e-9)]
     base = lote.tiempo[lote.tiempo <= lv.horizonte + 1e-9]
     malla = np.unique(np.r_[base, lv.horizonte, obs.t_h.to_numpy(float)])
     malla = malla[malla >= lote.tiempo[0] - 1e-12]
@@ -210,6 +249,10 @@ class LoteValidacion:
     la inoculación (t = 0) y el horizonte. En LAB022–024 la química de la
     muestra 01 es de t = 0 y la simulación parte en la biomasa, a 0,25 h. Solo incluye mediciones: los valores
     iniciales heredados (`iniciales_heredadas`) son entradas del modelo.
+    El YAN de `observaciones` está tratado con `reglas_yan` (lecturas ≤ 20 mg
+    N/L a cero, exclusión desde agotamiento + 12 h; decisión del usuario del
+    2026-12-12, para gráficos y RMSE); `observaciones_crudas` conserva las
+    lecturas originales.
     """
     lote: Lote
     co2: pd.Series
@@ -219,6 +262,7 @@ class LoteValidacion:
     ventanas_co2: pd.DataFrame = None
     observaciones: pd.DataFrame = None
     iniciales_heredadas: tuple = ()
+    observaciones_crudas: pd.DataFrame = None
 
 
 # Columnas medidas por grupo de lotes: estado -> (tabla de `muestras`, columna, factor a g/L).
@@ -614,7 +658,7 @@ def lotes_validacion(raiz=None, config=None):
     de la media de LAB019–021 en t = 0 (mismo mosto), según
     `iniciales_heredadas` de la configuración: G₀, F₀, N₀ y E₀ en LAB016–018 y
     E₀ en LAB022–024. En LAB016–018, G+F medido sale de la densidad,
-    2,5·(ρ − 1000).
+    2,5·(ρ − 1000). El YAN de `observaciones` queda tratado (`yan_validacion`).
     """
     raiz = Path(raiz or raiz_repositorio())
     config = config or cargar_config(raiz, "datos_validacion.json")
@@ -625,4 +669,5 @@ def lotes_validacion(raiz=None, config=None):
         _heredar_iniciales(lotes, regla)
     for lab, lv in lotes.items():
         assert all(np.isfinite(lv.lote.iniciales[e]) for e in ESTADOS), f"Condición inicial sin valor en {lab}"
+    aplicar_yan_tratado(lotes, raiz, config)
     return lotes

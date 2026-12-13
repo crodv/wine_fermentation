@@ -95,6 +95,24 @@ Confirmado por el usuario el 2026-11-25: la conversión de densidad a azúcar
 G+F para **LAB016–018** es `2.5*(rho - 1000)`, **sin restar 16 g/L**, y aplica
 solo a esos lotes. Está en `densidad_a_azucar` de `configs/datos_validacion.json`. No tratar el −16 como vigente ni pedir confirmación de nuevo.
 
+# Muestras en gráficos y RMSE
+
+Decidido por el usuario el 2026-12-12:
+
+- La medición inicial se grafica en **todos** los gráficos de muestras, con el
+  mismo marcador que las demás, aunque la simulación parta después (LAB022–024
+  parten a 0,25 h y su química inicial es de t = 0). No filtrar muestras por
+  `lote.tiempo[0]` al graficar; sí se excluye la inicial del RMSE. Las
+  condiciones iniciales heredadas siguen sin graficarse (no son mediciones).
+- El YAN de los lotes de validación (LAB016–027) usa la misma regla que la
+  calibración (`tratamiento_yan`: lecturas ≤ 20 mg N/L a cero; exclusión desde
+  agotamiento + 12 h), en gráficos y RMSE. Está aplicado en
+  `LoteValidacion.observaciones` (`yan_validacion` de
+  `configs/datos_validacion.json`); las lecturas originales quedan en
+  `observaciones_crudas`, que es lo que usa `lote_de_calibracion`. En
+  LAB022–027 ninguna lectura llega a cero después del pulso y no se excluye
+  nada.
+
 # Forma de trabajo
 
 - No escribir código ni archivos del proyecto hasta que el usuario lo pida de

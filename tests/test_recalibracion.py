@@ -74,7 +74,7 @@ def test_lote_de_calibracion_lab019_021(validacion):
         crudo, tratado = lote_de_calibracion(lv), lote_de_calibracion(lv, regla)
         assert crudo.tiempo[-1] == pytest.approx(lv.horizonte)
         assert crudo.pulsos == lv.lote.pulsos and crudo.iniciales == lv.lote.iniciales
-        for estado, grupo in lv.observaciones.groupby("estado"):
+        for estado, grupo in lv.observaciones_crudas.groupby("estado"):
             idx = np.searchsorted(crudo.tiempo, grupo.t_h.to_numpy(float))
             np.testing.assert_array_equal(crudo.tiempo[idx], grupo.t_h.to_numpy(float))
             np.testing.assert_array_equal(crudo.observaciones[estado][idx], grupo.valor.to_numpy(float))
