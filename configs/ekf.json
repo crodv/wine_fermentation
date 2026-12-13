@@ -13,12 +13,16 @@
     "Cd_var": 0.0,
     "_origen": "Covarianza inicial heredada del repositorio anterior (EKF 04–21): sd de X = max(0,03; 0,2·X0) g/L, sd de N = 0,015 g/L, var G = 12,5, var F = 37,5, cov G–F = −12,5, var E = 4 (g/L)². Cd(0) = 0 sin incertidumbre."
   },
+  "ganancia_incierta": {
+    "sd_ln": 0.3,
+    "_descripcion": "Variante del branch ekf-ganancia (decisión del usuario del 2026-12-12): ln g de la ganancia del CO₂ entra al estado del EKF, constante en cada lote (sin ruido de proceso), con media inicial ln(ganancia calibrada con LAB019–021) y desviación estándar sd_ln en ln g (factor ≈ 1,8 al 95 %). Cada ventana de CO₂ la corrige junto con el resto del estado."
+  },
   "ventana_h": 0.5,
   "ventanas_validas_consecutivas": 2,
   "_regla_ventanas": "Se asimila la media de una ventana de 30 min si esa ventana y la anterior son válidas (variante sin umbral de flujo).",
   "paso_prediccion_h": 0.08333333333333333,
   "_paso_prediccion": "Intervalo de predicción. Cada intervalo recibe una perturbación independiente de ln θ de los parámetros de D_theta, con covarianza k_Q·D_theta; Q depende de este paso.",
-  "k_Q": 43.61178520450951,
+  "k_Q": 11.535165091447197,
   "_origen_k_Q": "NIS medio = 1 en las 1005 ventanas asimiladas de LAB019–LAB021, interpolado en la rejilla de sintonia_k_Q (notebooks/EKF/ekf_k_q.source.ipynb). R fija.",
   "sintonia_k_Q": {
     "lotes": ["LAB019", "LAB020", "LAB021"],

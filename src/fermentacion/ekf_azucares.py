@@ -77,9 +77,8 @@ def filtrar(lote, ventanas, horizonte, theta, gas, config, regla, muestras, R, u
         por_llegada.setdefault(round(float(fila.llegada_h), 10), []).append(fila)
     tiempos = malla(lote, ventanas, horizonte, config, muestras)
     prediccion = ekf._Prediccion(lote, theta, gas, regla, config)
-    z = np.array([lote.iniciales[s] for s in modelo.ESTADOS] + [0.], float)
-    ventana = ekf._Ventana(z, ekf.covarianza_inicial(z[0], config.P0), ekf.raiz_ruido(config))
-    Hs = np.zeros((2, len(z) + 1))     # G y F; la emisión de la ventana no se mide aquí
+    ventana = ekf._Ventana(*ekf.estado_inicial(lote, gas, config), ekf.raiz_ruido(config))
+    Hs = np.zeros((2, ekf._N + 1))     # G y F; la emisión de la ventana no se mide aquí
     Hs[0, 2] = Hs[1, 3] = 1.
     estados, sd, sd_gf, filas, azucares = [], [], [], [], []
     for i, t in enumerate(tiempos):
@@ -107,8 +106,5 @@ def filtrar(lote, ventanas, horizonte, theta, gas, config, regla, muestras, R, u
         ekf.registrar(ventana, estados, sd, sd_gf)
         if t in pulsos:
             ventana.media[1] += pulsos[t]
-    tabla = pd.DataFrame(np.array(estados), index=tiempos, columns=ekf.ESTADOS_EKF)
-    tabla[[f'sd_{s}' for s in ekf.ESTADOS_EKF]] = np.array(sd)
-    tabla['GF'] = tabla.G + tabla.F
-    tabla['sd_GF'] = sd_gf
-    return ResultadoAzucares(tabla, pd.DataFrame(filas).set_index('fin_h'), pd.DataFrame(azucares))
+    return ResultadoAzucares(ekf.tabla_estados(tiempos, estados, sd, sd_gf),
+                             pd.DataFrame(filas).set_index('fin_h'), pd.DataFrame(azucares))
