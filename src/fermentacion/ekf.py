@@ -4,7 +4,16 @@ El filtro no tiene ecuaciones propias: predice con `modelo.integrar` y la capa
 de CO₂ de `gas.py`, con el mismo integrador y los mismos eventos de azúcar
 agotado que la simulación en lazo abierto.
 
-Estado: las seis variables físicas X, N, G, F, E y Cd.
+Estado: las seis variables físicas X, N, G, F, E y Cd, más S₀, el azúcar
+inicial G + F con que la capa de CO₂ calcula el azúcar consumido de la
+activación, S₀ − (G + F) (variante del branch `ekf-s0-incierto`). S₀ es
+constante en cada lote (sin ruido de proceso). Parte del G₀ + F₀ nominal con
+la varianza y covarianzas de G₀ + F₀ que da P0: al inicio el consumido es
+exactamente 0, y S₀ queda correlacionado con G y F, de modo que las
+correcciones del estado también lo mueven (estimación conjunta con estado
+aumentado; Ljung, 1979, IEEE Trans. Automatic Control 24(1):36–50; Dochain,
+2003, J. Process Control 13(8):801–818). Con `s0_incierto.activo = false`,
+S₀ queda fijo en el nominal y el filtro es el de main.
 
 Observación: el sensor entrega la media del flujo de CO₂ en ventanas de ancho
 Δ = 30 min, así que se compara con la media predicha en la misma ventana,
@@ -48,8 +57,12 @@ import pandas as pd
 from . import gas as capa_gas
 from . import modelo
 
-ESTADOS_EKF = modelo.ESTADOS + ("Cd",)
-_N = len(ESTADOS_EKF)
+ESTADOS_EKF = modelo.ESTADOS + ("Cd",)     # estados físicos
+AUMENTADOS = ("S0",)                       # parámetros en el estado
+COLUMNAS = ESTADOS_EKF + AUMENTADOS
+_NF = len(ESTADOS_EKF)
+_N = len(COLUMNAS)
+_S0 = _NF
 
 
 @dataclass(frozen=True)
@@ -65,6 +78,7 @@ class ConfigEKF:
     parametros_ruido: tuple
     d_theta: np.ndarray
     k_q: float = 1.
+    s0_incierto: bool = True
 
 
 def cargar_configuracion(ruta_ekf, ruta_parametros):
@@ -88,12 +102,29 @@ def cargar_configuracion(ruta_ekf, ruta_parametros):
         paso_h=float(ekf["paso_prediccion_h"]), paso_relativo=float(dif["paso_relativo"]),
         escalas=np.asarray(dif["escalas"], float),
         tolerancias={k: v for k, v in ekf["tolerancias"].items() if not k.startswith("_")},
-        parametros_ruido=orden, d_theta=d_theta, k_q=float(ekf["k_Q"]))
+        parametros_ruido=orden, d_theta=d_theta, k_q=float(ekf["k_Q"]),
+        s0_incierto=bool(ekf["s0_incierto"]["activo"]))
+
+
+def estado_inicial(lote, gas, config):
+    """(z0, P0) del estado completo: físicos y S₀ = G₀ + F₀.
+
+    Var(S₀) = Var(G₀ + F₀) y Cov(S₀, G₀), Cov(S₀, F₀) salen del bloque G–F de
+    P0, así que S₀ − G₀ − F₀ tiene varianza cero."""
+    z = np.r_[[lote.iniciales[s] for s in modelo.ESTADOS], 0., capa_gas.azucar_inicial(lote)]
+    P = np.zeros((_N, _N))
+    P[:_NF, :_NF] = covarianza_inicial(z[0], config.P0)
+    if config.s0_incierto:
+        a = np.zeros(_N)
+        a[[2, 3]] = 1.                         # S₀ = G₀ + F₀
+        P[_S0, :] = P[:, _S0] = a @ P
+        P[_S0, _S0] = a @ P @ a
+    return z.astype(float), P
 
 
 def covarianza_inicial(x0, p0):
     """P0 de los seis estados físicos."""
-    P = np.zeros((_N, _N))
+    P = np.zeros((_NF, _NF))
     P[0, 0] = max(p0["X_sd_min"], p0["X_sd_relativa"] * x0) ** 2
     P[1, 1] = p0["N_sd"] ** 2
     P[2, 2], P[3, 3], P[2, 3] = p0["G_var"], p0["F_var"], p0["GF_cov"]
@@ -116,17 +147,16 @@ class _Prediccion:
 
     def __init__(self, lote, theta, gas, regla, config):
         self.lote, self.theta, self.gas, self.regla, self.config = lote, theta, gas, regla, config
-        self.s0 = capa_gas.azucar_inicial(lote)
 
     def propagar(self, z, inicio, fin, theta=None):
         """Estado al final del intervalo y, al final, el CO₂ emitido en el
-        intervalo (sin ganancia): un vector de largo `_N + 1`."""
+        intervalo (sin ganancia): un vector de largo `_N + 1`. La activación
+        usa el S₀ del estado; S₀ no cambia."""
         theta = self.theta if theta is None else theta
-        extra = capa_gas.derivadas_gas(theta, self.lote, self.gas, self.s0)
-        y = modelo.integrar(theta, self.lote, self.regla, inicio, fin, np.r_[z, 0.],
+        extra = capa_gas.derivadas_gas(theta, self.lote, self.gas, float(z[_S0]))
+        y = modelo.integrar(theta, self.lote, self.regla, inicio, fin, np.r_[z[:_NF], 0.],
                             np.array([fin]), extra, self.config.tolerancias)[:, -1]
-        y[:_N] = np.maximum(y[:_N], 0.)
-        return y
+        return np.r_[np.maximum(y[:_NF], 0.), z[_NF:], y[_NF]]
 
     def con_jacobianos(self, z, inicio, fin):
         """(estado y emisión del intervalo, F, G); F y G tienen `_N + 1` filas:
@@ -220,7 +250,7 @@ class _Ventana:
         A = np.eye(_N + 1) - K @ H
         self.mapa = A @ self.mapa
         self.ruido = np.hstack([A @ self.ruido, -K @ np.linalg.cholesky(R)])
-        self.media[:_N] = np.maximum(self.media[:_N], 0.)
+        self.media[:_NF] = np.maximum(self.media[:_NF], 0.)
         return innovacion, S
 
 
@@ -259,6 +289,16 @@ def registrar(ventana, estados, sd, sd_gf):
     sd_gf.append(np.sqrt(max(P[2, 2] + P[3, 3] + 2 * P[2, 3], 0.)))
 
 
+def tabla_estados(malla, estados, sd, sd_gf):
+    """Estados, sus desviaciones, G + F y el azúcar consumido S₀ − G − F."""
+    tabla = pd.DataFrame(np.array(estados), index=malla, columns=COLUMNAS)
+    tabla[[f"sd_{s}" for s in COLUMNAS]] = np.array(sd)
+    tabla["GF"] = tabla.G + tabla.F
+    tabla["sd_GF"] = sd_gf
+    tabla["consumido"] = tabla.S0 - tabla.GF
+    return tabla
+
+
 def filtrar(lote, ventanas, horizonte, theta, gas, config, regla="alguno"):
     """Corre el EKF en un lote.
 
@@ -281,8 +321,7 @@ def filtrar(lote, ventanas, horizonte, theta, gas, config, regla="alguno"):
     por_fin = {round(float(f), 10): fila for f, fila in ventanas.iterrows()}
 
     prediccion = _Prediccion(lote, theta, gas, regla, config)
-    z = np.array([lote.iniciales[s] for s in modelo.ESTADOS] + [0.], float)
-    ventana = _Ventana(z, covarianza_inicial(z[0], config.P0), raiz_ruido(config))
+    ventana = _Ventana(*estado_inicial(lote, gas, config), raiz_ruido(config))
     estados, sd, sd_gf, filas = [], [], [], []
     for i, t in enumerate(malla):
         if i:
@@ -293,11 +332,8 @@ def filtrar(lote, ventanas, horizonte, theta, gas, config, regla="alguno"):
         registrar(ventana, estados, sd, sd_gf)
         if t in pulsos:
             ventana.media[1] += pulsos[t]
-    tabla = pd.DataFrame(np.array(estados), index=malla, columns=ESTADOS_EKF)
-    tabla[[f"sd_{s}" for s in ESTADOS_EKF]] = np.array(sd)
-    tabla["GF"] = tabla.G + tabla.F
-    tabla["sd_GF"] = sd_gf
-    return ResultadoEKF(tabla, pd.DataFrame(filas).set_index("fin_h"))
+    return ResultadoEKF(tabla_estados(malla, estados, sd, sd_gf),
+                        pd.DataFrame(filas).set_index("fin_h"))
 
 
 def _filtrar(args):

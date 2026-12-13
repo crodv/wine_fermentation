@@ -28,6 +28,12 @@ def lote_sintetico(x0=.3, horizonte=60.):
                        dict(X=x0, N=.2, G=100., F=100., E=0.))
 
 
+def con_s0(z, s0=200.):
+    """Estado del EKF (físicos y S₀) a partir de los seis físicos; S₀ nominal
+    del lote sintético (G₀ + F₀ = 200 g/L)."""
+    return np.r_[z, s0]
+
+
 @pytest.fixture(scope="module")
 def simulacion():
     lote = lote_sintetico()
@@ -125,10 +131,11 @@ def test_regla_de_ventanas():
 def test_jacobiano_contra_diferencias_centrales(simulacion):
     lote, tabla = simulacion
     p = ekf._Prediccion(lote, THETA, GAS, "alguno", CONFIG)
-    z = tabla.loc[20., list(ekf.ESTADOS_EKF)].to_numpy(float)
+    z = con_s0(tabla.loc[20., list(ekf.ESTADOS_EKF)].to_numpy(float))
     _, F, G = p.con_jacobianos(z, 20., 20. + 1 / 12)
-    assert F.shape == (7, 6)            # estado al final del paso y emisión del paso
-    for j in range(6):
+    assert F.shape == (8, 7)            # estado (con S₀) al final del paso y emisión del paso
+    assert F[ekf._S0, ekf._S0] == pytest.approx(1.) and not G[ekf._S0].any()
+    for j in range(7):
         h = CONFIG.paso_relativo * CONFIG.escalas[j]
         arriba, abajo = z.copy(), z.copy()
         arriba[j] += h
@@ -151,11 +158,13 @@ def test_sin_correcciones_ni_ruido_sigue_al_modelo(simulacion):
 
 def test_media_de_ventana_igual_a_estado_aumentado(simulacion):
     """Llevar la emisión de la ventana fuera del estado da el mismo filtro que
-    agregarla como séptimo estado que vuelve a cero al cerrar cada ventana."""
+    agregarla como séptimo estado que vuelve a cero al cerrar cada ventana.
+    Con S₀ fijo (s0_incierto = False) el filtro es el del EKF sin S₀."""
     lote, tabla = simulacion
     v = ventanas_desde(tabla, 6.)
     v.iloc[1::3, 0] *= 1.3              # innovaciones distintas de cero
-    resultado = ekf.filtrar(lote, v, 6., THETA, GAS, CONFIG)
+    resultado = ekf.filtrar(lote, v, 6., THETA, GAS, replace(CONFIG, s0_incierto=False))
+    assert (resultado.estados.S0 == 200.).all() and (resultado.estados.sd_S0 == 0.).all()
 
     p = ekf._Prediccion(lote, THETA, GAS, "alguno", CONFIG)
     n = len(ekf.ESTADOS_EKF) + 1
@@ -170,7 +179,9 @@ def test_media_de_ventana_igual_a_estado_aumentado(simulacion):
     estados, sd = [], []
     for i, t in enumerate(malla):
         if i:
-            base, F, G = p.con_jacobianos(z[:-1], malla[i - 1], t)
+            base, F, G = p.con_jacobianos(con_s0(z[:-1]), malla[i - 1], t)
+            fisicas = list(range(6)) + [7]  # sin la fila de S₀
+            base, F, G = base[fisicas], F[fisicas, :6], G[fisicas]
             A = np.eye(n)
             A[:, :-1] = F
             z = np.r_[base[:-1], z[-1] + base[-1]]
@@ -207,6 +218,37 @@ def test_recupera_biomasa_en_caso_sintetico():
     assert (resultado.estados.filter(like="sd_") >= 0).all().all()
 
 
+def test_s0_inicial_correlacionado_con_g_y_f():
+    """S₀ = G₀ + F₀: varianza y covarianzas del bloque G–F de P0; el azúcar
+    consumido S₀ − G − F parte con varianza cero."""
+    z, P = ekf.estado_inicial(lote_sintetico(), GAS, CONFIG)
+    p0 = CONFIG.P0
+    assert z[ekf._S0] == 200.
+    assert P[ekf._S0, ekf._S0] == pytest.approx(p0["G_var"] + p0["F_var"] + 2 * p0["GF_cov"])
+    assert P[ekf._S0, 2] == pytest.approx(p0["G_var"] + p0["GF_cov"])
+    assert P[ekf._S0, 3] == pytest.approx(p0["F_var"] + p0["GF_cov"])
+    a = np.zeros(7)
+    a[[ekf._S0, 2, 3]] = 1., -1., -1.
+    assert a @ P @ a == pytest.approx(0., abs=1e-12)
+    assert np.linalg.eigvalsh(P).min() > -1e-12
+
+
+def test_s0_corrige_la_activacion_con_el_co2():
+    """Un lote cuyo azúcar inicial real es 20 g/L menor que el nominal: con el
+    mismo consumo, el CO₂ se activa igual, pero el filtro parte del nominal.
+    Con S₀ en el estado, el consumido estimado no se desvía del real tanto
+    como para atrasar la activación: su error final es menor que con S₀ fijo."""
+    verdad = gas.simular(lote_sintetico(horizonte=30.), THETA, GAS)
+    lote = lote_sintetico(horizonte=30.)
+    lote.iniciales.update(G=110., F=110.)          # nominal 220, real 200
+    v = ventanas_desde(verdad, 30.)
+    fijo = ekf.filtrar(lote, v, 30., THETA, GAS, replace(CONFIG, s0_incierto=False)).estados
+    libre = ekf.filtrar(lote, v, 30., THETA, GAS, CONFIG).estados
+    real = 200. - verdad.G.iloc[-1] - verdad.F.iloc[-1]
+    assert abs(libre.consumido.iloc[-1] - real) < abs(fijo.consumido.iloc[-1] - real)
+    assert libre.sd_S0.iloc[-1] < libre.sd_S0.iloc[0]
+
+
 # --- D_θ en ln θ, k_Q y utilidades --------------------------------------------
 
 def test_d_theta_diagonal_antigua_pasa_a_ln_theta():
@@ -229,7 +271,7 @@ def test_q_en_ln_theta_igual_a_q_absoluta(simulacion):
     """G·D_ln·Gᵀ con G respecto de ln θ = G_abs·D_abs·G_absᵀ (a primer orden)."""
     lote, tabla = simulacion
     p = ekf._Prediccion(lote, THETA, GAS, "alguno", CONFIG)
-    z = tabla.loc[20., list(ekf.ESTADOS_EKF)].to_numpy(float)
+    z = con_s0(tabla.loc[20., list(ekf.ESTADOS_EKF)].to_numpy(float))
     base, _, G = p.con_jacobianos(z, 20., 20. + 1 / 12)
     for k, nombre in enumerate(CONFIG.parametros_ruido):
         h = 1e-4 * THETA[nombre]
