@@ -31,7 +31,11 @@ se descarta todo y se abre la siguiente.
   cumplen la regla de ventanas válidas consecutivas. Forma de Joseph.
 - Tras corregir, los estados físicos negativos se recortan a cero.
 - Los pulsos de YAN se suman a N después de corregir en ese instante (una
-  medición que coincide con un pulso se evalúa antes de la dosis).
+  medición que coincide con un pulso se evalúa antes de la dosis). Variante
+  del branch `ekf-dosis-incierta`: la dosis entregada es incierta; la media
+  sigue siendo la dosis de la receta y la varianza de N aumenta en
+  σ_dosis² (`dosis_incierta` de `ekf.json`), como una perturbación
+  independiente en el instante del pulso.
 """
 from __future__ import annotations
 
@@ -65,6 +69,7 @@ class ConfigEKF:
     parametros_ruido: tuple
     d_theta: np.ndarray
     k_q: float = 1.
+    sd_dosis: float = 0.
 
 
 def cargar_configuracion(ruta_ekf, ruta_parametros):
@@ -88,7 +93,8 @@ def cargar_configuracion(ruta_ekf, ruta_parametros):
         paso_h=float(ekf["paso_prediccion_h"]), paso_relativo=float(dif["paso_relativo"]),
         escalas=np.asarray(dif["escalas"], float),
         tolerancias={k: v for k, v in ekf["tolerancias"].items() if not k.startswith("_")},
-        parametros_ruido=orden, d_theta=d_theta, k_q=float(ekf["k_Q"]))
+        parametros_ruido=orden, d_theta=d_theta, k_q=float(ekf["k_Q"]),
+        sd_dosis=float(ekf["dosis_incierta"]["sd_g_N_L"]))
 
 
 def covarianza_inicial(x0, p0):
@@ -223,6 +229,15 @@ class _Ventana:
         self.media[:_N] = np.maximum(self.media[:_N], 0.)
         return innovacion, S
 
+    def pulso(self, dosis, sd):
+        """Suma la dosis a N; su error, de desviación estándar sd, entra como
+        una perturbación independiente más (aumenta P[N, N] en sd²)."""
+        self.media[1] += dosis
+        if sd > 0:
+            columna = np.zeros((_N + 1, 1))
+            columna[1, 0] = sd
+            self.ruido = np.hstack([self.ruido, columna])
+
 
 @dataclass
 class ResultadoEKF:
@@ -292,7 +307,7 @@ def filtrar(lote, ventanas, horizonte, theta, gas, config, regla="alguno"):
             ventana.abrir(ventana.z, ventana.P)
         registrar(ventana, estados, sd, sd_gf)
         if t in pulsos:
-            ventana.media[1] += pulsos[t]
+            ventana.pulso(pulsos[t], config.sd_dosis)
     tabla = pd.DataFrame(np.array(estados), index=malla, columns=ESTADOS_EKF)
     tabla[[f"sd_{s}" for s in ESTADOS_EKF]] = np.array(sd)
     tabla["GF"] = tabla.G + tabla.F

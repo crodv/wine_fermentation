@@ -106,7 +106,7 @@ def filtrar(lote, ventanas, horizonte, theta, gas, config, regla, muestras, R, u
                                  asimilada=bool(usar_azucar)))
         ekf.registrar(ventana, estados, sd, sd_gf)
         if t in pulsos:
-            ventana.media[1] += pulsos[t]
+            ventana.pulso(pulsos[t], config.sd_dosis)
     tabla = pd.DataFrame(np.array(estados), index=tiempos, columns=ekf.ESTADOS_EKF)
     tabla[[f'sd_{s}' for s in ekf.ESTADOS_EKF]] = np.array(sd)
     tabla['GF'] = tabla.G + tabla.F

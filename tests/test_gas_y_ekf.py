@@ -207,6 +207,25 @@ def test_recupera_biomasa_en_caso_sintetico():
     assert (resultado.estados.filter(like="sd_") >= 0).all().all()
 
 
+def test_pulso_incierto_suma_su_varianza_a_n(simulacion):
+    """Sin mediciones ni ruido de parámetros: la varianza de N sube en σ_dosis²
+    en el pulso (t = 30 h) y la media en la dosis; con σ_dosis = 0, nada cambia
+    respecto del EKF con dosis exacta."""
+    lote, tabla = simulacion
+    v = ventanas_desde(tabla, 31., validas=False)
+    base = replace(CONFIG, d_theta=np.zeros((3, 3)))
+    exacta = ekf.filtrar(lote, v, 31., THETA, GAS, replace(base, sd_dosis=0.)).estados
+    incierta = ekf.filtrar(lote, v, 31., THETA, GAS, base).estados
+    antes = incierta.index[incierta.index <= 30.][-1]
+    despues = incierta.index[incierta.index > 30.][0]
+    pd.testing.assert_frame_equal(incierta.loc[:antes], exacta.loc[:antes])
+    np.testing.assert_allclose(incierta.N, exacta.N, rtol=0, atol=1e-12)
+    salto = incierta.sd_N ** 2 - exacta.sd_N ** 2
+    assert salto.loc[despues] > 0
+    # Justo después del pulso, la varianza agregada es σ² propagada un paso.
+    assert salto.loc[despues] == pytest.approx(CONFIG.sd_dosis ** 2, rel=.05)
+
+
 # --- D_θ en ln θ, k_Q y utilidades --------------------------------------------
 
 def test_d_theta_diagonal_antigua_pasa_a_ln_theta():
