@@ -1,12 +1,16 @@
 """Diagrama de flujo del EKF de `src/fermentacion/ekf.py`, versión sin pie de
 definiciones.
 
-Igual a `scripts/diagrama_ekf.py`, pero el pie solo describe el filtro y la
+Describe el EKF con ganancia del CO₂ fija (g constante, sin ln g en el estado):
+el de `main` hasta la etiqueta `main-antes-ganancia`. Se conserva como registro
+junto a `scripts/diagrama_ekf_explicito.py`, que describe la variante con ln g.
+
+Igual a `scripts/diagrama_ekf_ganancia_fija.py`, pero el pie solo describe el filtro y la
 observación va escrita con C_v (CO₂ liberado en la ventana abierta, `emision`
 en el código) en las ecuaciones de corrección (1) y (2), en lugar de h.
 
-Uso: python scripts/diagrama_ekf_explicito.py
-     →  docs/figuras/diagrama_ekf_explicito.{pdf,svg,png}
+Uso: python scripts/diagrama_ekf_explicito_ganancia_fija.py
+     →  docs/figuras/diagrama_ekf_explicito_ganancia_fija.{pdf,svg,png}
 """
 from pathlib import Path
 
@@ -18,7 +22,7 @@ from matplotlib.patches import FancyArrowPatch, Polygon, Rectangle
 
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "docs/figuras"
-NOMBRE = "diagrama_ekf_explicito"
+NOMBRE = "diagrama_ekf_explicito_ganancia_fija"
 
 PIE = [
     r"EKF discreto de primer orden con ruido de proceso en $\ln\boldsymbol{\theta}$, independiente entre pasos.",
