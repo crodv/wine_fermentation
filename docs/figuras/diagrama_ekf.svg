@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="598.032pt" height="593.67168pt" viewBox="0 0 598.032 593.67168" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-14T16:10:15.230941</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 593.67168 
+L 598.032 593.67168 
+L 598.032 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 153.108 434.969856 
+L 153.108 482.49984 
+L 193.96224 482.49984 
+" clip-path="url(#pc5ceb5e1bd)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 450.76032 434.969856 
+L 450.76032 482.49984 
+L 418.66056 482.49984 
+" clip-path="url(#pc5ceb5e1bd)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 306.3114 503.294208 
+L 306.3114 518.147328 
+L 15.95448 518.147328 
+L 15.95448 87.406848 
+L 30.54528 87.406848 
+" clip-path="url(#pc5ceb5e1bd)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 30.54528 54.729984 
+L 275.67072 54.729984 
+L 275.67072 16.111872 
+L 30.54528 16.111872 
+z
+" clip-path="url(#pc5ceb5e1bd)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 30.54528 271.585536 
+L 275.67072 271.585536 
+L 275.67072 69.583104 
+L 30.54528 69.583104 
+z
+" clip-path="url(#pc5ceb5e1bd)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 83.07216 325.056768 
+L 153.108 295.350528 
+L 223.14384 325.056768 
+L 153.108 354.763008 
+z
+" clip-path="url(#pc5ceb5e1bd)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 328.1976 434.969856 
+L 573.32304 434.969856 
+L 573.32304 188.408064 
+L 328.1976 188.408064 
+z
+" clip-path="url(#pc5ceb5e1bd)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 30.54528 434.969856 
+L 275.67072 434.969856 
+L 275.67072 369.616128 
+L 30.54528 369.616128 
+z
+" clip-path="url(#pc5ceb5e1bd)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 193.96224 503.294208 
+L 418.66056 503.294208 
+L 418.66056 458.734848 
+L 193.96224 458.734848 
+z
+" clip-path="url(#pc5ceb5e1bd)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 153.108 54.729984 
+Q 153.108 62.156544 153.108 68.576873 
+" clip-path="url(#pc5ceb5e1bd)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 155.308 64.176873 
+L 153.108 68.576873 
+L 150.908 64.176873 
+z
+" clip-path="url(#pc5ceb5e1bd)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 30.54528 96.31872 
+L 275.67072 96.31872 
+" clip-path="url(#pc5ceb5e1bd)" style="fill: none; stroke: #000000; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 153.108 271.585536 
+Q 153.108 283.468032 153.108 294.344297 
+" clip-path="url(#pc5ceb5e1bd)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 155.308 289.944297 
+L 153.108 294.344297 
+L 150.908 289.944297 
+z
+" clip-path="url(#pc5ceb5e1bd)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 223.14384 325.056768 
+Q 275.67072 325.056768 327.191369 325.056768 
+" clip-path="url(#pc5ceb5e1bd)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 322.791369 322.856768 
+L 327.191369 325.056768 
+L 322.791369 327.256768 
+z
+" clip-path="url(#pc5ceb5e1bd)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 450.76032 173.554944 
+Q 450.76032 180.981504 450.76032 187.401833 
+" clip-path="url(#pc5ceb5e1bd)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 452.96032 183.001833 
+L 450.76032 187.401833 
+L 448.56032 183.001833 
+z
+" clip-path="url(#pc5ceb5e1bd)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 328.1976 213.658368 
+L 573.32304 213.658368 
+" clip-path="url(#pc5ceb5e1bd)" style="fill: none; stroke: #000000; stroke-width: 0.65; stroke-linecap: square"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 153.108 354.763008 
+Q 153.108 362.189568 153.108 368.609897 
+" clip-path="url(#pc5ceb5e1bd)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 155.308 364.209897 
+L 153.108 368.609897 
+L 150.908 364.209897 
+z
+" clip-path="url(#pc5ceb5e1bd)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 153.108 482.49984 
+Q 173.53512 482.49984 192.956009 482.49984 
+" clip-path="url(#pc5ceb5e1bd)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 188.556009 480.29984 
+L 192.956009 482.49984 
+L 188.556009 484.69984 
+z
+" clip-path="url(#pc5ceb5e1bd)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 450.76032 482.49984 
+Q 434.71044 482.49984 419.666791 482.49984 
+" clip-path="url(#pc5ceb5e1bd)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 424.066791 484.69984 
+L 419.666791 482.49984 
+L 424.066791 480.29984 
+z
+" clip-path="url(#pc5ceb5e1bd)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 15.95448 87.406848 
+Q 23.24988 87.406848 29.539049 87.406848 
+" clip-path="url(#pc5ceb5e1bd)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 25.139049 85.206848 
+L 29.539049 87.406848 
+L 25.139049 89.606848 
+z
+" clip-path="url(#pc5ceb5e1bd)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- Inicialización: $\hat{\mathbf{x}}_0^+,\ \mathbf{P}_0^+$ -->
+    <g transform="translate(97.908 38.300928)">
+     <text>
+      <tspan style="font: 12px 'STIXGeneral'" x="0 3.995987 9.995972 13.33197 18.659958 21.995956 27.323944 30.659943 33.995941 39.323929 44.651917 49.979904 53.315903 59.315887 65.315872 68.651871 77.792477 86.546825" y="-0.953125 -0.953125 -0.953125 -0.953125 -0.953125 -0.953125 -0.953125 -0.953125 -0.953125 -0.953125 -0.953125 -0.953125 -0.953125 -0.953125 -0.953125 -0.953125 -1.90625 -0.953125">Inicialización: ̂,</tspan>
+      <tspan style="font: 700 12px 'STIXGeneral'" x="71.651855 94.167573" y="-0.953125">xP</tspan>
+      <tspan style="font: 8.4px 'STIXGeneral'" x="77.837231 79.050189 101.684949 102.897907" y="2.224999999999998 -5.290625 2.224999999999998 -5.290625">0+0+</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_2">
+    <text style="font: 700 13px 'STIXGeneral'; text-anchor: middle" x="153.108" y="86.606131" transform="rotate(-0 153.108 86.606131)">Predicción</text>
+   </g>
+   <g id="text_3">
+    <!-- Entradas: $\mathbf{u}_k,\ \boldsymbol{\theta},\ k_Q\mathbf{D}_{\boldsymbol{\theta}}$ -->
+    <g transform="translate(42.21792 111.996528)">
+     <text>
+      <tspan style="font: 10.5px 'STIXGeneral'" x="0 6.415497 11.665497 14.584488 18.080978 22.742981 27.992981 32.654984 36.739487 39.658478 52.009252 63.93793" y="-0.671875">Entradas: ,,</tspan>
+      <tspan style="font: 700 10.5px 'STIXGeneral'" x="42.283478 81.037318" y="-0.671875">uD</tspan>
+      <tspan style="font: italic 7.35px 'STIXGeneral'" x="48.28335 75.268112" y="0.7156249999999993">kQ</tspan>
+      <tspan style="font: italic 700 10.5px 'STIXGeneral'" x="58.677431" y="-0.671875">θ</tspan>
+      <tspan style="font: italic 10.5px 'STIXGeneral'" x="70.606109" y="-0.671875">k</tspan>
+      <tspan style="font: italic 700 7.35px 'STIXGeneral'" x="88.780202" y="0.7156249999999993">θ</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- (1) $\hat{\mathbf{x}}_{k+1}^{-}=\mathbf{f}(\hat{\mathbf{x}}_k^+,\mathbf{u}_k,\boldsymbol{\theta})$ -->
+    <g transform="translate(42.21792 134.726208)">
+     <text>
+      <tspan style="font: 12px 'STIXGeneral'" x="0 3.995987 9.995972 13.991959 23.132565 41.54929 55.498061 65.634669 74.389017 90.238465 100.983241" y="-0.953125 -0.953125 -0.953125 -0.953125 -1.90625 -0.953125 -0.953125 -1.90625 -0.953125 -0.953125 -0.953125">(1) ̂=(̂,,)</tspan>
+      <tspan style="font: 700 12px 'STIXGeneral'" x="16.991943 51.502074 59.494048 79.121799" y="-0.953125">xfxu</tspan>
+      <tspan style="font: 8.4px 'STIXGeneral'" x="23.177319 28.119868 35.086816 66.892381" y="-5.190625000000001 2.2249999999999996 2.2249999999999996 -5.356250000000001">−+1+</tspan>
+      <tspan style="font: italic 8.4px 'STIXGeneral'" x="23.177319 65.679423 85.979186" y="2.2249999999999996 2.224999999999998 0.6359375000000007">kkk</tspan>
+      <tspan style="font: italic 700 12px 'STIXGeneral'" x="94.971247" y="-0.953125">θ</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_5">
+    <!-- (2) $\mathbf{F}_k=\left.\frac{\partial\mathbf{f}}{\partial\mathbf{x}}\right|_{\hat{\mathbf{x}}_k^+,\mathbf{u}_k}$ -->
+    <g transform="translate(42.21792 164.432448)">
+     <text>
+      <tspan style="font: 12px 'STIXGeneral'" x="0 3.995987 9.995972 13.991959 30.501396" y="-0.5734375000000007">(2) =</tspan>
+      <tspan style="font: 700 12px 'STIXGeneral'" x="16.991943" y="-0.5734375000000007">F</tspan>
+      <tspan style="font: italic 8.4px 'STIXGeneral'" x="24.509319" y="1.015625">k</tspan>
+      <tspan style="font: 8.4px 'STIXGeneral'" x="40.454179 41.454179 59.024067 65.166173" y="4.25625 -5.1921875 0.34375 1.015625">∂∂̂,</tspan>
+      <tspan style="font: 700 8.4px 'STIXGeneral'" x="44.410574 45.410574 54.739695 68.47912" y="4.25625 -5.1921875 1.015625 1.015625">xfxu</tspan>
+      <tspan style="font: 22.233962px 'STIXGeneral'" x="50.110563" y="4.03125">|</tspan>
+      <tspan style="font: 5.88px 'STIXGeneral'" x="59.918528" y="-2.0665625">+</tspan>
+      <tspan style="font: italic 5.88px 'STIXGeneral'" x="59.069457 73.279292" y="3.240312499999998 2.127968749999999">kk</tspan>
+     </text>
+     <rect x="40.454179" y="-3.104688" width="8.156384" height="0.75"/>
+    </g>
+   </g>
+   <g id="text_6">
+    <!-- (3) $\mathbf{G}_k=\left.\frac{\partial\mathbf{f}}{\partial\ln\boldsymbol{\theta}}\right|_{\hat{\mathbf{x}}_k^+,\mathbf{u}_k}$ -->
+    <g transform="translate(42.21792 196.929312)">
+     <text>
+      <tspan style="font: 12px 'STIXGeneral'" x="0 3.995987 9.995972 13.991959 32.505393" y="-0.5734375000000007">(3) =</tspan>
+      <tspan style="font: 700 12px 'STIXGeneral'" x="16.991943" y="-0.5734375000000007">G</tspan>
+      <tspan style="font: italic 8.4px 'STIXGeneral'" x="26.513317" y="1.015625">k</tspan>
+      <tspan style="font: 8.4px 'STIXGeneral'" x="42.458177 46.414572 46.458177 48.749771 68.663731 74.805837" y="4.5078125 4.5078125 -5.1921875 4.5078125 0.34375 1.015625">∂l∂n̂,</tspan>
+      <tspan style="font: 700 8.4px 'STIXGeneral'" x="50.414572 64.379358 78.118784" y="-5.1921875 1.015625 1.015625">fxu</tspan>
+      <tspan style="font: italic 700 8.4px 'STIXGeneral'" x="53.960578" y="4.5078125">θ</tspan>
+      <tspan style="font: 22.630189px 'STIXGeneral'" x="59.668974" y="4.3046875">|</tspan>
+      <tspan style="font: 5.88px 'STIXGeneral'" x="69.558192" y="-2.0665625">+</tspan>
+      <tspan style="font: italic 5.88px 'STIXGeneral'" x="68.709121 82.918956" y="3.240312499999998 2.127968749999999">kk</tspan>
+     </text>
+     <rect x="42.458177" y="-3.104688" width="15.710797" height="0.75"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- (4) $\mathbf{Q}_k=\mathbf{G}_k\,(k_Q\mathbf{D}_{\boldsymbol{\theta}})\,\mathbf{G}_k^\top$ -->
+    <g transform="translate(42.21792 228.780864)">
+     <text>
+      <tspan style="font: 12px 'STIXGeneral'" x="0 3.995987 9.995972 13.991959 32.505393 57.682856 87.188768" y="-0.2062500000000007">(4) =()</tspan>
+      <tspan style="font: 700 12px 'STIXGeneral'" x="16.991943 42.458177 73.601308 92.628782" y="-0.2062500000000007">QGDG</tspan>
+      <tspan style="font: italic 8.4px 'STIXGeneral'" x="26.513317 51.97955 67.006831 102.150156" y="1.3828125 1.3828125 1.3828125 2.971874999999999">kkQk</tspan>
+      <tspan style="font: italic 12px 'STIXGeneral'" x="61.678843" y="-0.2062500000000007">k</tspan>
+      <tspan style="font: italic 700 8.4px 'STIXGeneral'" x="82.450685" y="1.3828125">θ</tspan>
+      <tspan style="font: 8.4px 'STIXGeneral'" x="103.363114" y="-4.4437500000000005">⊤</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_8">
+    <!-- (5) $\mathbf{P}_{k+1}^{-}=\mathbf{F}_k\mathbf{P}_k^+\mathbf{F}_k^\top+\mathbf{Q}_k$ -->
+    <g transform="translate(42.21792 256.881792)">
+     <text>
+      <tspan style="font: 12px 'STIXGeneral'" x="0 3.995987 9.995972 13.991959 42.881291 98.797466" y="-0.2062500000000007">(5) =+</tspan>
+      <tspan style="font: 700 12px 'STIXGeneral'" x="16.991943 52.834074 64.610729 80.837699 108.75025" y="-0.2062500000000007">PFPFQ</tspan>
+      <tspan style="font: 8.4px 'STIXGeneral'" x="24.509319 29.451869 36.418817 73.341064 89.568033" y="-4.443750000000001 2.971874999999999 2.971874999999999 -4.609375000000002 -4.4437500000000005">−+1+⊤</tspan>
+      <tspan style="font: italic 8.4px 'STIXGeneral'" x="24.509319 60.351451 72.128105 88.355075 118.271624" y="2.971874999999999 1.3828125 2.971874999999997 2.971874999999999 1.3828125">kkkkk</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_9">
+    <text style="font: 11px 'STIXGeneral'; text-anchor: middle" x="153.108" y="318.702396" transform="rotate(-0 153.108 318.702396)">¿Hay medición</text>
+   </g>
+   <g id="text_10">
+    <!-- $\mathbf{z}_{k+1}$ en $t_{k+1}$? -->
+    <g transform="translate(123.408 336.531296)">
+     <text>
+      <tspan style="font: 700 11px 'STIXGeneral'" x="0" y="-0.5625">z</tspan>
+      <tspan style="font: italic 7.7px 'STIXGeneral'" x="5.053534 39.246975" y="0.890625">kk</tspan>
+      <tspan style="font: 7.7px 'STIXGeneral'" x="9.584216 15.970599 43.777657 50.16404" y="0.890625">+1+1</tspan>
+      <tspan style="font: 11px 'STIXGeneral'" x="20.304974 23.054974 27.938976 33.438976 54.498415" y="-0.5625"> en ?</tspan>
+      <tspan style="font: italic 11px 'STIXGeneral'" x="36.188976" y="-0.5625">t</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_11">
+    <text style="font: 11px 'STIXGeneral'; text-anchor: middle" x="272.75256" y="317.22224" transform="rotate(-0 272.75256 317.22224)">Sí</text>
+   </g>
+   <g id="text_12">
+    <!-- $\mathbf{z}_{k+1},\ \mathbf{R}_{k+1}$ -->
+    <g transform="translate(423.10032 161.497449)">
+     <text>
+      <tspan style="font: 700 12px 'STIXGeneral'" x="0 29.773301" y="-0.890625">zR</tspan>
+      <tspan style="font: italic 8.4px 'STIXGeneral'" x="5.513378 38.622678" y="0.6984375000000007">kk</tspan>
+      <tspan style="font: 8.4px 'STIXGeneral'" x="10.455928 17.422876 43.565228 50.532176" y="0.6984375000000007">+1+1</tspan>
+      <tspan style="font: 12px 'STIXGeneral'" x="22.152553" y="-0.890625">,</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_13">
+    <text style="font: 700 13px 'STIXGeneral'; text-anchor: middle" x="450.76032" y="204.836966" transform="rotate(-0 450.76032 204.836966)">Corrección</text>
+   </g>
+   <g id="text_14">
+    <!-- (1) $\mathbf{H}_{k+1}=\left.\frac{\partial\mathbf{h}}{\partial\mathbf{x}}\right|_{\hat{\mathbf{x}}_{k+1}^{-}}$ -->
+    <g transform="translate(339.87024 235.532424)">
+     <text>
+      <tspan style="font: 11.4px 'STIXGeneral'" x="0 3.793076 9.488388 13.281464 42.604391" y="-0.2078124999999993">(1) =</tspan>
+      <tspan style="font: 700 11.4px 'STIXGeneral'" x="16.12912" y="-0.2078124999999993">H</tspan>
+      <tspan style="font: italic 7.98px 'STIXGeneral'" x="25.166575" y="1.296875">k</tspan>
+      <tspan style="font: 7.98px 'STIXGeneral'" x="29.858143 36.471303 52.051763 52.051763 70.106433" y="1.296875 1.296875 -4.595312499999998 4.381250000000001 0.6712500000000006">+1∂∂̂</tspan>
+      <tspan style="font: 700 7.98px 'STIXGeneral'" x="55.807245 55.807245 66.031628" y="-4.595312499999998 4.381250000000001 1.296875">hxx</tspan>
+      <tspan style="font: 20.968748px 'STIXGeneral'" x="61.665468" y="4.171875">|</tspan>
+      <tspan style="font: 5.586px 'STIXGeneral'" x="70.14123 73.425327 78.05454" y="-1.5118749999999999 3.403437499999999 3.403437499999999">−+1</tspan>
+      <tspan style="font: italic 5.586px 'STIXGeneral'" x="70.14123" y="3.403437499999999">k</tspan>
+     </text>
+     <rect x="52.051763" y="-2.657812" width="8.188705" height="0.7125"/>
+    </g>
+   </g>
+   <g id="text_15">
+    <!-- (2) $\mathbf{y}_{k+1}=\mathbf{z}_{k+1}-\mathbf{h}(\hat{\mathbf{x}}_{k+1}^-)$ -->
+    <g transform="translate(339.87024 263.810352)">
+     <text>
+      <tspan style="font: 11.4px 'STIXGeneral'" x="0 3.793076 9.488388 13.281464 39.437795 71.555964 87.336512 96.944041 112.793457" y="-0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -1.328125 -0.4343749999999993">(2) =−(̂)</tspan>
+      <tspan style="font: 700 11.4px 'STIXGeneral'" x="16.12912 48.885168 81.003337 91.129588" y="-0.4343749999999993">yzhx</tspan>
+      <tspan style="font: italic 7.98px 'STIXGeneral'" x="21.999979 54.118148 97.000447" y="1.0703125 1.0703125 2.575000000000001">kkk</tspan>
+      <tspan style="font: 7.98px 'STIXGeneral'" x="26.691547 33.304708 58.809716 65.422877 98.151812 101.692015 108.305176" y="1.0703125 1.0703125 1.0703125 1.0703125 -4.446874999999999 2.575000000000001 2.575000000000001">+1+1−+1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_16">
+    <!-- (3) $\mathbf{S}_{k+1}=\mathbf{H}_{k+1}\mathbf{P}_{k+1}^{-}\mathbf{H}_{k+1}^{\top}+\mathbf{R}_{k+1}$ -->
+    <g transform="translate(339.87024 290.887968)">
+     <text>
+      <tspan style="font: 11.4px 'STIXGeneral'" x="0 3.793076 9.488388 13.281464 40.075658 123.756994" y="-0.7046875000000004">(3) =+</tspan>
+      <tspan style="font: 700 11.4px 'STIXGeneral'" x="16.12912 49.523031 74.353495 97.281723 133.204366" y="-0.7046875000000004">SHPHR</tspan>
+      <tspan style="font: italic 7.98px 'STIXGeneral'" x="22.637842 58.560486 81.488713 106.319178 141.603943" y="0.7999999999999989 0.7999999999999989 2.3046875 2.3046875 0.7999999999999989">kkkkk</tspan>
+      <tspan style="font: 7.98px 'STIXGeneral'" x="27.32941 33.942571 63.252054 69.865214 81.488713 86.180281 92.793442 107.470542 111.010746 117.623907 146.295511 152.908672" y="0.7999999999999989 0.7999999999999989 0.7999999999999989 0.7999999999999989 -4.7171875 2.3046875 2.3046875 -4.7171875000000005 2.3046875 2.3046875 0.7999999999999989 0.7999999999999989">+1+1−+1⊤+1+1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_17">
+    <!-- (4) $\mathbf{K}_{k+1}=\mathbf{P}_{k+1}^{-}\mathbf{H}_{k+1}^{\top}\mathbf{S}_{k+1}^{-1}$ -->
+    <g transform="translate(339.87024 317.680584)">
+     <text>
+      <tspan style="font: 11.4px 'STIXGeneral'" x="0 3.793076 9.488388 13.281464 42.604391" y="-0.5953125000000004">(4) =</tspan>
+      <tspan style="font: 700 11.4px 'STIXGeneral'" x="16.12912 52.051763 74.979991 99.810456" y="-0.5953125000000004">KPHS</tspan>
+      <tspan style="font: italic 7.98px 'STIXGeneral'" x="25.166575 59.186981 84.017446 106.319178" y="0.9093749999999989 2.4140625 2.4140625 2.4140625">kkkk</tspan>
+      <tspan style="font: 7.98px 'STIXGeneral'" x="29.858143 36.471303 59.186981 63.878549 70.49171 85.16881 88.709014 95.322174 106.319178 111.010746 111.780975 117.623907" y="0.9093749999999989 0.9093749999999989 -4.6078125 2.4140625 2.4140625 -4.6078125000000005 2.4140625 2.4140625 -4.6078125000000005 2.4140625 -4.6078125000000005 2.4140625">+1−+1⊤+1−+11</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_18">
+    <!-- (5) $\hat{\mathbf{x}}_{k+1}^{+}=\hat{\mathbf{x}}_{k+1}^{-}+\mathbf{K}_{k+1}\mathbf{y}_{k+1}$ -->
+    <g transform="translate(339.87024 344.0172)">
+     <text>
+      <tspan style="font: 11.4px 'STIXGeneral'" x="0 3.793076 9.488388 13.281464 21.943573 39.437795 54.699621 72.193843" y="-0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -1.328125 -0.4343749999999993 -1.328125 -0.4343749999999993">(5) ̂=̂+</tspan>
+      <tspan style="font: 700 11.4px 'STIXGeneral'" x="16.12912 48.885168 81.641215 106.47168" y="-0.4343749999999993">xxKy</tspan>
+      <tspan style="font: 7.98px 'STIXGeneral'" x="21.999979 26.691547 33.304708 54.756027 59.447595 66.060756 95.370238 101.983399 117.034107 123.647268" y="-4.624999999999998 2.575000000000001 2.575000000000001 -4.446874999999999 2.575000000000001 2.575000000000001 1.0703125 1.0703125 1.0703125 1.0703125">++1−+1+1+1</tspan>
+      <tspan style="font: italic 7.98px 'STIXGeneral'" x="21.999979 54.756027 90.67867 112.342539" y="2.575000000000001 2.575000000000001 1.0703125 1.0703125">kkkk</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_19">
+    <!-- (6) $\mathbf{P}_{k+1}^{+}=(\mathbf{I}-\mathbf{K}_{k+1}\mathbf{H}_{k+1})\,\mathbf{P}_{k+1}^{-}(\mathbf{I}-\mathbf{K}_{k+1}\mathbf{H}_{k+1})^\top$ -->
+    <g transform="translate(339.87024 371.094816)">
+     <text>
+      <tspan style="font: 11.4px 'STIXGeneral'" x="0 3.793076 9.488388 13.281464 40.702154 50.149526 60.018362 119.126664 147.218666 157.087501 216.195803" y="-0.7046875000000004">(6) =(−)(−)</tspan>
+      <tspan style="font: 700 11.4px 'STIXGeneral'" x="16.12912 53.942602 69.465734 94.296199 124.290438 151.011741 166.534874 191.365339" y="-0.7046875000000004">PIKHPIKH</tspan>
+      <tspan style="font: 7.98px 'STIXGeneral'" x="23.264338 27.955906 34.569066 83.194757 89.807917 108.025222 114.638382 131.425656 136.117224 142.730385 180.263897 186.877057 205.094361 211.707522 221.31579" y="-4.895312499999999 2.3046875 2.3046875 0.7999999999999989 0.7999999999999989 0.7999999999999989 0.7999999999999989 -4.7171875 2.3046875 2.3046875 0.7999999999999989 0.7999999999999989 0.7999999999999989 0.7999999999999989 -4.7171875000000005">++1+1+1−+1+1+1⊤</tspan>
+      <tspan style="font: italic 7.98px 'STIXGeneral'" x="23.264338 78.503189 103.333654 131.425656 175.572329 200.402793" y="2.3046875 0.7999999999999989 0.7999999999999989 2.3046875 0.7999999999999989 0.7999999999999989">kkkkkk</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_20">
+    <!-- $+\,\mathbf{K}_{k+1}\mathbf{R}_{k+1}\mathbf{K}_{k+1}^\top$ -->
+    <g transform="translate(392.39712 394.859808)">
+     <text>
+      <tspan style="font: 11.4px 'STIXGeneral'" x="0" y="-0.7046875000000004">+</tspan>
+      <tspan style="font: 700 11.4px 'STIXGeneral'" x="9.173266 34.00373 58.196317" y="-0.7046875000000004">KRK</tspan>
+      <tspan style="font: italic 7.98px 'STIXGeneral'" x="18.21072 42.403307 67.233772" y="0.7999999999999989 0.7999999999999989 2.3046875">kkk</tspan>
+      <tspan style="font: 7.98px 'STIXGeneral'" x="22.902288 29.515449 47.094875 53.708035 68.385136 71.92534 78.5385" y="0.7999999999999989 0.7999999999999989 0.7999999999999989 0.7999999999999989 -4.7171875000000005 2.3046875 2.3046875">+1+1⊤+1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_21">
+    <!-- (7) $\hat{\mathbf{x}}_{k+1,i}^{+}\leftarrow\max(\hat{\mathbf{x}}_{k+1,i}^{+},\,0),\quad i=1,\ldots,6$ -->
+    <g transform="translate(339.87024 419.369112)">
+     <text>
+      <tspan style="font: 11.4px 'STIXGeneral'" x="0 3.793076 9.488388 13.281464 21.943573 44.799125 56.991645 65.853553 70.910987 76.606299 86.213828 107.424574 113.287735 118.983048 122.776123 140.304001 149.751373 155.446686 159.939148 171.329773 175.822235" y="-0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -1.328125 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -1.328125 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993 -0.4343749999999993">(7) ̂←max(̂,0),=1,…,6</tspan>
+      <tspan style="font: 700 11.4px 'STIXGeneral'" x="16.12912 80.399375" y="-0.4343749999999993">xx</tspan>
+      <tspan style="font: 7.98px 'STIXGeneral'" x="21.999979 26.691547 33.304708 37.291427 86.270234 90.961802 97.574963 101.561682" y="-4.624999999999998 2.575000000000001 2.575000000000001 2.575000000000001 -4.624999999999998 2.575000000000001 2.575000000000001 2.575000000000001">++1,++1,</tspan>
+      <tspan style="font: italic 7.98px 'STIXGeneral'" x="21.999979 40.43615 86.270234 104.706405" y="2.575000000000001">kiki</tspan>
+      <tspan style="font: italic 11.4px 'STIXGeneral'" x="135.492615" y="-0.4343749999999993">i</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_22">
+    <text style="font: 11px 'STIXGeneral'; text-anchor: start" x="164.78064" y="364.752224" transform="rotate(-0 164.78064 364.752224)">No</text>
+   </g>
+   <g id="text_23">
+    <text style="font: 700 11.5px 'STIXGeneral'; text-anchor: middle" x="153.108" y="385.691827" transform="rotate(-0 153.108 385.691827)">Sin corrección</text>
+   </g>
+   <g id="text_24">
+    <!-- $\hat{\mathbf{x}}_{k+1}^{+}=\hat{\mathbf{x}}_{k+1}^{-}$ -->
+    <g transform="translate(124.428 403.56768)">
+     <text>
+      <tspan style="font: 12px 'STIXGeneral'" x="6.140621 24.557347 40.650751" y="-1.90625 -0.953125 -1.90625">̂=̂</tspan>
+      <tspan style="font: 700 12px 'STIXGeneral'" x="0 34.51013" y="-0.953125">xx</tspan>
+      <tspan style="font: 8.4px 'STIXGeneral'" x="6.185375 11.127925 18.094873 40.695506 45.638055 52.605003" y="-5.356250000000001 2.224999999999998 2.224999999999998 -5.190625000000001 2.2249999999999996 2.2249999999999996">++1−+1</tspan>
+      <tspan style="font: italic 8.4px 'STIXGeneral'" x="6.185375 40.695506" y="2.224999999999998 2.2249999999999996">kk</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_25">
+    <!-- $\mathbf{P}_{k+1}^{+}=\mathbf{P}_{k+1}^{-}$ -->
+    <g transform="translate(123.108 422.282611)">
+     <text>
+      <tspan style="font: 700 12px 'STIXGeneral'" x="0 35.842131" y="-0.003124999999998934">PP</tspan>
+      <tspan style="font: 8.4px 'STIXGeneral'" x="7.517376 12.459926 19.426874 43.359507 48.302057 55.269005" y="-4.40625 3.174999999999999 3.174999999999999 -4.240625 3.1750000000000007 3.1750000000000007">++1−+1</tspan>
+      <tspan style="font: italic 8.4px 'STIXGeneral'" x="7.517376 43.359507" y="3.174999999999999 3.1750000000000007">kk</tspan>
+      <tspan style="font: 12px 'STIXGeneral'" x="25.889348" y="-0.003124999999998934">=</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_26">
+    <!-- Salida en $t_{k+1}$ -->
+    <g transform="translate(276.8589 473.063516)">
+     <text>
+      <tspan style="font: 10.5px 'STIXGeneral'" x="0 5.837997 10.5 13.418991 16.337982 21.587982 26.249985 28.874985 33.536987 38.786987" y="-0.828125">Salida en </tspan>
+      <tspan style="font: italic 10.5px 'STIXGeneral'" x="41.411987" y="-0.828125">t</tspan>
+      <tspan style="font: italic 7.35px 'STIXGeneral'" x="44.330978" y="0.5593749999999993">k</tspan>
+      <tspan style="font: 7.35px 'STIXGeneral'" x="48.655721 54.751816" y="0.5593749999999993">+1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_27">
+    <!-- $\hat{\mathbf{x}}_{k+1}^{+},\ \mathbf{P}_{k+1}^{+}$ -->
+    <g transform="translate(276.6714 492.025213)">
+     <text>
+      <tspan style="font: 13px 'STIXGeneral'" x="6.640625 24.726122" y="-1.234375 -0.203125">̂,</tspan>
+      <tspan style="font: 700 13px 'STIXGeneral'" x="0 32.981959" y="-0.203125">xP</tspan>
+      <tspan style="font: 9.1px 'STIXGeneral'" x="6.700703 12.055146 19.602685 41.125655 46.480097 54.027637" y="-4.971875000000001 3.237499999999999 3.237499999999999 -4.971875000000001 3.237499999999999 3.237499999999999">++1++1</tspan>
+      <tspan style="font: italic 9.1px 'STIXGeneral'" x="6.700703 41.125655" y="3.237499999999999">kk</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_28">
+    <!-- $k\leftarrow k+1$ -->
+    <g transform="translate(105.1314 511.681628)">
+     <text>
+      <tspan style="font: italic 10.5px 'STIXGeneral'" x="0 17.417413" y="-0.828125">kk</tspan>
+      <tspan style="font: 10.5px 'STIXGeneral'" x="6.178204 23.595618 32.304324" y="-0.828125">←+1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_29">
+    <!-- EKF discreto de primer orden con ruido de proceso en $\ln\boldsymbol{\theta}$, independiente entre pasos. -->
+    <g transform="translate(117.996 543.838195)">
+     <text>
+      <tspan style="font: 10.5px 'STIXGeneral'" x="0 6.415497 13.996506 19.834503 22.459503 27.709503 30.628494 34.712997 39.375 42.87149 47.533493 50.452484 55.702484 58.327484 63.577484 68.239487 70.864487 76.114487 79.610977 82.529968 90.698975 95.360977 98.857468 101.482468 106.732468 110.228958 115.478958 120.140961 125.390961 128.015961 132.677963 137.927963 143.177963 145.802963 149.299454 154.549454 157.468445 162.718445 167.968445 170.593445 175.843445 180.505447 183.130447 188.380447 191.876938 197.126938 201.78894 206.450943 210.535446 215.785446 218.410446 223.072449 228.322449 230.947449 233.86644 245.640465 248.265465 250.890465 253.809456 259.059456 264.309456 268.971458 274.221458 278.883461 284.133461 289.383461 292.302452 296.964454 302.214454 305.133446 309.795448 312.420448 317.082451 322.332451 325.251442 328.747932 333.409935 336.034935 341.284935 345.946937 350.031441 355.281441 359.365944" y="-0.671875">EKF discreto de primer orden con ruido de proceso en ln, independiente entre pasos.</tspan>
+      <tspan style="font: italic 700 10.5px 'STIXGeneral'" x="240.379967" y="-0.671875">θ</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_30">
+    <!-- $\mathbf{x}=(X,N,G,F,E,C_d,\ln g,C_v)$; $\ln g$: constante en $\mathbf{f}$; $C_v$: CO$_2$ liberado en la ventana de medición abierta ($\Delta=30$ min); -->
+    <g transform="translate(55.521 559.264112)">
+     <text>
+      <tspan style="font: 700 10.5px 'STIXGeneral'" x="0 202.431245" y="-0.75">xf</tspan>
+      <tspan style="font: 10.5px 'STIXGeneral'" x="6.766202 15.474908 25.386896 36.531607 48.253818 58.810516 69.367215 84.649426 88.790628 91.709619 103.473146 118.343759 121.840249 124.759241 127.384241 130.303232 142.066758 144.985749 147.610749 152.272752 157.522752 162.772752 166.857255 169.776246 174.438249 179.688249 182.60724 187.269243 189.894243 194.556245 199.806245 205.927736 208.846727 222.201138 225.120129 227.745129 234.748639 246.629023 249.254023 252.173014 255.092005 260.342005 265.004007 268.500498 273.1625 278.4125 283.6625 286.2875 290.949503 296.199503 298.824503 301.743494 306.405497 309.030497 314.280497 318.942499 324.192499 327.11149 331.773493 337.023493 341.685495 344.310495 349.560495 354.222498 356.847498 365.016504 369.678507 374.928507 377.847498 382.5095 385.428491 390.678491 395.928491 398.553491 403.215494 408.465494 411.384485 416.046488 419.542978 422.461969 427.123972 429.748972 433.245462 442.342673 451.05138 456.30138 461.55138 464.17638 472.345386 475.264377 480.514377 484.010868" y="-0.75">=(,,,,,,ln,); ln: constante en ; : CO liberado en la ventana de medición abierta (Δ=30 min);</tspan>
+      <tspan style="font: italic 10.5px 'STIXGeneral'" x="18.971399 29.528098 40.672809 52.39502 62.951718 73.508417 98.223146 107.614348 136.816758 211.471727" y="-0.75">XNGFECgCgC</tspan>
+      <tspan style="font: italic 7.35px 'STIXGeneral'" x="80.511926 114.617857 218.475236" y="0.6374999999999993">dvv</tspan>
+      <tspan style="font: 7.35px 'STIXGeneral'" x="242.491523" y="0.6374999999999993">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_31">
+    <!-- $\mathbf{h}(\mathbf{x})=g\,C_v/\Delta$, con $g=\exp(\ln g)$; $\mathbf{u}_k$: temperatura y pulsos de YAN. -->
+    <g transform="translate(158.8935 574.680185)">
+     <text>
+      <tspan style="font: 700 10.5px 'STIXGeneral'" x="0 9.334488 136.942228" y="-0.828125">hxu</tspan>
+      <tspan style="font: 10.5px 'STIXGeneral'" x="5.837997 14.584488 19.59718 45.548825 48.467816 56.048825 58.673825 61.298825 65.960827 71.210827 76.460827 85.852029 94.560736 99.222738 104.472738 109.722738 113.219229 116.13822 127.901747 131.398237 134.317228 146.668003 149.586994 152.211994 155.130985 159.792987 167.961994 173.211994 177.873996 181.370487 186.032489 188.95148 194.20148 197.697971 202.359973 204.984973 210.234973 212.859973 218.109973 223.359973 226.278965 230.363468 235.613468 239.697971 242.322971 247.572971 252.234973 254.859973 262.440982 270.021991 277.603" y="-0.828125">()=/Δ, con =exp(ln); : temperatura y pulsos de YAN.</tspan>
+      <tspan style="font: italic 10.5px 'STIXGeneral'" x="28.305887 34.819414 79.085827 122.651747" y="-0.828125">gCgg</tspan>
+      <tspan style="font: italic 7.35px 'STIXGeneral'" x="41.822923 142.942101" y="0.5593749999999993">vk</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc5ceb5e1bd">
+   <rect x="7.2" y="7.2" width="583.632" height="579.27168"/>
+  </clipPath>
+ </defs>
+</svg>
