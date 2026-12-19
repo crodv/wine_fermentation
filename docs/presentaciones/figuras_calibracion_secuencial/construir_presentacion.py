@@ -95,8 +95,9 @@ for lab, l in LOTES.items():
                 obs = rc.ventanas_ajuste(lv, consecutivas, .5)
         else:
             tabla = validacion[lab].observaciones
-            q = tabla.loc[tabla.estado.eq(e) & tabla.t_h.ge(l.tiempo[0] - 1e-9)
-                          & tabla.t_h.le(l.tiempo[-1] + 1e-9)]
+            # La medición inicial se grafica aunque la simulación parta después (LAB022–024: química de t = 0,
+            # simulación desde 0,25 h); el RMSE la excluye más abajo (`despues`).
+            q = tabla.loc[tabla.estado.eq(e) & tabla.t_h.le(l.tiempo[-1] + 1e-9)]
             obs = pd.Series(escala * q.valor.to_numpy(float), index=q.t_h.to_numpy(float))
         MUESTRAS[lab, e] = obs
         if e == "CO2" and lab not in MEDIANAS_HORARIAS:
@@ -175,7 +176,7 @@ def panel_png(lab, e, ancho, alto, titulo_panel=None):
         texto = f"RMSE = {valor:.3f} {unidad}"
     ax.legend(loc="best", fontsize=7, title=texto, title_fontsize=7, framealpha=.9)
     ylabel = f"{SIMBOLO[e]} [{unidad}]" if titulo_panel else f"{titulo} [{unidad}]"
-    ax.set(title=titulo_panel or lab, xlabel="Tiempo [h]", ylabel=ylabel, xlim=(l.tiempo[0], l.tiempo[-1]))
+    ax.set(title=titulo_panel or lab, xlabel="Tiempo [h]", ylabel=ylabel, xlim=(min(0., l.tiempo[0]), l.tiempo[-1]))
     ax.grid(alpha=.25)
     fig.savefig(ruta, dpi=DPI)
     plt.close(fig)

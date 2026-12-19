@@ -28,6 +28,11 @@ def lote_sintetico(x0=.3, horizonte=60.):
                        dict(X=x0, N=.2, G=100., F=100., E=0.))
 
 
+def con_ln_g(z):
+    """Estado del EKF (físicos y ln g) a partir de los seis físicos."""
+    return np.r_[z, np.log(GAS.ganancia)]
+
+
 @pytest.fixture(scope="module")
 def simulacion():
     lote = lote_sintetico()
@@ -125,9 +130,11 @@ def test_regla_de_ventanas():
 def test_jacobiano_contra_diferencias_centrales(simulacion):
     lote, tabla = simulacion
     p = ekf._Prediccion(lote, THETA, GAS, "alguno", CONFIG)
-    z = tabla.loc[20., list(ekf.ESTADOS_EKF)].to_numpy(float)
+    z = con_ln_g(tabla.loc[20., list(ekf.ESTADOS_EKF)].to_numpy(float))
     _, F, G = p.con_jacobianos(z, 20., 20. + 1 / 12)
-    assert F.shape == (7, 6)            # estado al final del paso y emisión del paso
+    assert F.shape == (8, 7)            # estado (con ln g) al final del paso y emisión del paso
+    np.testing.assert_array_equal(F[:, ekf._LN_G], np.eye(8)[ekf._LN_G])
+    assert not G[ekf._LN_G].any()       # ln g sin ruido de proceso
     for j in range(6):
         h = CONFIG.paso_relativo * CONFIG.escalas[j]
         arriba, abajo = z.copy(), z.copy()
@@ -151,11 +158,14 @@ def test_sin_correcciones_ni_ruido_sigue_al_modelo(simulacion):
 
 def test_media_de_ventana_igual_a_estado_aumentado(simulacion):
     """Llevar la emisión de la ventana fuera del estado da el mismo filtro que
-    agregarla como séptimo estado que vuelve a cero al cerrar cada ventana."""
+    agregarla como séptimo estado que vuelve a cero al cerrar cada ventana.
+    Con sd(ln g) = 0 la ganancia queda fija y el filtro es el del EKF sin ln g."""
     lote, tabla = simulacion
     v = ventanas_desde(tabla, 6.)
     v.iloc[1::3, 0] *= 1.3              # innovaciones distintas de cero
-    resultado = ekf.filtrar(lote, v, 6., THETA, GAS, CONFIG)
+    resultado = ekf.filtrar(lote, v, 6., THETA, GAS, replace(CONFIG, sd_ln_ganancia=0.))
+    assert (resultado.estados.ganancia == GAS.ganancia).all()
+    assert (resultado.estados.sd_ln_g == 0.).all()
 
     p = ekf._Prediccion(lote, THETA, GAS, "alguno", CONFIG)
     n = len(ekf.ESTADOS_EKF) + 1
@@ -170,7 +180,9 @@ def test_media_de_ventana_igual_a_estado_aumentado(simulacion):
     estados, sd = [], []
     for i, t in enumerate(malla):
         if i:
-            base, F, G = p.con_jacobianos(z[:-1], malla[i - 1], t)
+            base, F, G = p.con_jacobianos(con_ln_g(z[:-1]), malla[i - 1], t)
+            fisicas = list(range(6)) + [7]  # sin la fila de ln g
+            base, F, G = base[fisicas], F[fisicas, :6], G[fisicas]
             A = np.eye(n)
             A[:, :-1] = F
             z = np.r_[base[:-1], z[-1] + base[-1]]
@@ -194,17 +206,50 @@ def test_media_de_ventana_igual_a_estado_aumentado(simulacion):
 
 
 def test_recupera_biomasa_en_caso_sintetico():
-    """Mediciones exactas de un lote con X0 = 0,45; el filtro parte de X0 = 0,25."""
+    """Mediciones exactas de un lote con X0 = 0,45; el filtro parte de X0 = 0,25.
+
+    Con la ganancia fija (sd ln g = 0) recupera X. Con ln g en el estado, parte
+    del exceso de CO₂ se atribuye a la ganancia (X y g no se separan del todo
+    con solo CO₂): X mejora menos, pero mejora."""
     verdad = gas.simular(lote_sintetico(x0=.45, horizonte=40.), THETA, GAS)
     lote = lote_sintetico(x0=.25, horizonte=40.)
     sin_filtro = gas.simular(lote, THETA, GAS)
-    resultado = ekf.filtrar(lote, ventanas_desde(verdad, 40.), 40., THETA, GAS, CONFIG)
     error_abierto = abs(sin_filtro.X.iloc[-1] - verdad.X.iloc[-1])
+    libre = ekf.filtrar(lote, ventanas_desde(verdad, 40.), 40., THETA, GAS, CONFIG)
+    assert abs(libre.estados.X.iloc[-1] - verdad.X.iloc[-1]) < error_abierto
+    assert libre.estados.ganancia.iloc[-1] > GAS.ganancia
+    resultado = ekf.filtrar(lote, ventanas_desde(verdad, 40.), 40., THETA, GAS,
+                            replace(CONFIG, sd_ln_ganancia=0.))
     error_filtro = abs(resultado.estados.X.iloc[-1] - verdad.X.iloc[-1])
     assert error_filtro < .25 * error_abierto
     asimiladas = resultado.ventanas[resultado.ventanas.asimilada]
     assert len(asimiladas) == 79 and np.isfinite(asimiladas.NIS).all()
     assert (resultado.estados.filter(like="sd_") >= 0).all().all()
+
+
+def test_jacobiano_de_la_observacion_con_ln_g():
+    """h = exp(ln g)·e/Δ: ∂h/∂e = g/Δ y ∂h/∂ln g = h; la corrección usa h(media)."""
+    z, P = ekf.estado_inicial(lote_sintetico(), GAS, CONFIG)
+    ventana = ekf._Ventana(z, P, np.zeros((7, 0)))
+    ventana.media[-1] = .3              # emisión de la ventana
+    fila = pd.Series(dict(flujo=.5, valida=True, asimilable=False))
+    diag = ekf.corregir_co2(ventana, fila, 1., 0., GAS, CONFIG)
+    h = GAS.ganancia * .3 / CONFIG.ventana_h
+    assert diag["predicho"] == pytest.approx(h)
+    assert diag["S"] == pytest.approx(h ** 2 * CONFIG.sd_ln_ganancia ** 2 + CONFIG.R)
+
+
+def test_ganancia_se_corrige_hacia_la_del_sensor():
+    """Mediciones exactas con ganancia 1,3 veces la calibrada: el filtro, que
+    parte de la calibrada, sube su estimación de g y la acerca a la verdadera."""
+    lote = lote_sintetico(horizonte=40.)
+    verdad = gas.simular(lote, THETA, GAS)
+    v = ventanas_desde(verdad, 40.)
+    v["flujo"] *= 1.3
+    resultado = ekf.filtrar(lote, v, 40., THETA, GAS, CONFIG)
+    final = resultado.estados.iloc[-1]
+    assert abs(final.ganancia / GAS.ganancia - 1.3) < .1
+    assert final.sd_ln_g < .5 * CONFIG.sd_ln_ganancia
 
 
 # --- D_θ en ln θ, k_Q y utilidades --------------------------------------------
@@ -229,7 +274,7 @@ def test_q_en_ln_theta_igual_a_q_absoluta(simulacion):
     """G·D_ln·Gᵀ con G respecto de ln θ = G_abs·D_abs·G_absᵀ (a primer orden)."""
     lote, tabla = simulacion
     p = ekf._Prediccion(lote, THETA, GAS, "alguno", CONFIG)
-    z = tabla.loc[20., list(ekf.ESTADOS_EKF)].to_numpy(float)
+    z = con_ln_g(tabla.loc[20., list(ekf.ESTADOS_EKF)].to_numpy(float))
     base, _, G = p.con_jacobianos(z, 20., 20. + 1 / 12)
     for k, nombre in enumerate(CONFIG.parametros_ruido):
         h = 1e-4 * THETA[nombre]

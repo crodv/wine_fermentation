@@ -4,7 +4,15 @@ El filtro no tiene ecuaciones propias: predice con `modelo.integrar` y la capa
 de CO₂ de `gas.py`, con el mismo integrador y los mismos eventos de azúcar
 agotado que la simulación en lazo abierto.
 
-Estado: las seis variables físicas X, N, G, F, E y Cd.
+Estado: las seis variables físicas X, N, G, F, E y Cd, más ln g, el logaritmo
+de la ganancia del CO₂ (variante del branch `ekf-ganancia`). ln g es constante
+en cada lote (sin ruido de proceso): parte de la ganancia calibrada con
+LAB019–021 y desviación estándar `ganancia_incierta.sd_ln` de `ekf.json`, y
+cada ventana de CO₂ la corrige junto con el resto del estado (estimación
+conjunta de estado y parámetro con estado aumentado; Ljung, 1979, IEEE Trans.
+Automatic Control 24(1):36–50; Dochain, 2003, J. Process Control
+13(8):801–818). La observación g·e/Δ es no lineal en (ln g, e): se usa su
+linealización en la media.
 
 Observación: el sensor entrega la media del flujo de CO₂ en ventanas de ancho
 Δ = 30 min, así que se compara con la media predicha en la misma ventana,
@@ -48,8 +56,12 @@ import pandas as pd
 from . import gas as capa_gas
 from . import modelo
 
-ESTADOS_EKF = modelo.ESTADOS + ("Cd",)
-_N = len(ESTADOS_EKF)
+ESTADOS_EKF = modelo.ESTADOS + ("Cd",)     # estados físicos
+AUMENTADOS = ("ln_g",)                     # parámetros en el estado
+COLUMNAS = ESTADOS_EKF + AUMENTADOS
+_NF = len(ESTADOS_EKF)
+_N = len(COLUMNAS)
+_LN_G = _NF
 
 
 @dataclass(frozen=True)
@@ -65,6 +77,7 @@ class ConfigEKF:
     parametros_ruido: tuple
     d_theta: np.ndarray
     k_q: float = 1.
+    sd_ln_ganancia: float = 0.
 
 
 def cargar_configuracion(ruta_ekf, ruta_parametros):
@@ -88,12 +101,22 @@ def cargar_configuracion(ruta_ekf, ruta_parametros):
         paso_h=float(ekf["paso_prediccion_h"]), paso_relativo=float(dif["paso_relativo"]),
         escalas=np.asarray(dif["escalas"], float),
         tolerancias={k: v for k, v in ekf["tolerancias"].items() if not k.startswith("_")},
-        parametros_ruido=orden, d_theta=d_theta, k_q=float(ekf["k_Q"]))
+        parametros_ruido=orden, d_theta=d_theta, k_q=float(ekf["k_Q"]),
+        sd_ln_ganancia=float(ekf["ganancia_incierta"]["sd_ln"]))
+
+
+def estado_inicial(lote, gas, config):
+    """(z0, P0) del estado completo: físicos y ln g."""
+    z = np.r_[[lote.iniciales[s] for s in modelo.ESTADOS], 0., np.log(gas.ganancia)]
+    P = np.zeros((_N, _N))
+    P[:_NF, :_NF] = covarianza_inicial(z[0], config.P0)
+    P[_LN_G, _LN_G] = config.sd_ln_ganancia ** 2
+    return z.astype(float), P
 
 
 def covarianza_inicial(x0, p0):
     """P0 de los seis estados físicos."""
-    P = np.zeros((_N, _N))
+    P = np.zeros((_NF, _NF))
     P[0, 0] = max(p0["X_sd_min"], p0["X_sd_relativa"] * x0) ** 2
     P[1, 1] = p0["N_sd"] ** 2
     P[2, 2], P[3, 3], P[2, 3] = p0["G_var"], p0["F_var"], p0["GF_cov"]
@@ -120,20 +143,20 @@ class _Prediccion:
 
     def propagar(self, z, inicio, fin, theta=None):
         """Estado al final del intervalo y, al final, el CO₂ emitido en el
-        intervalo (sin ganancia): un vector de largo `_N + 1`."""
+        intervalo (sin ganancia): un vector de largo `_N + 1`. ln g no cambia."""
         theta = self.theta if theta is None else theta
         extra = capa_gas.derivadas_gas(theta, self.lote, self.gas, self.s0)
-        y = modelo.integrar(theta, self.lote, self.regla, inicio, fin, np.r_[z, 0.],
+        y = modelo.integrar(theta, self.lote, self.regla, inicio, fin, np.r_[z[:_NF], 0.],
                             np.array([fin]), extra, self.config.tolerancias)[:, -1]
-        y[:_N] = np.maximum(y[:_N], 0.)
-        return y
+        return np.r_[np.maximum(y[:_NF], 0.), z[_NF:], y[_NF]]
 
     def con_jacobianos(self, z, inicio, fin):
         """(estado y emisión del intervalo, F, G); F y G tienen `_N + 1` filas:
         las del estado y la de la emisión del intervalo."""
         base = self.propagar(z, inicio, fin)
         F = np.zeros((_N + 1, _N))
-        for j in range(_N):
+        F[_LN_G, _LN_G] = 1.                       # ln g no afecta la dinámica
+        for j in range(_NF):
             h = self.config.paso_relativo * self.config.escalas[j]
             zp = z.copy()
             zp[j] += h
@@ -206,21 +229,24 @@ class _Ventana:
         self.mapa = T @ self.mapa
         self.ruido = np.hstack([T @ self.ruido, G @ self.raiz])
 
-    def corregir(self, H, R, observado):
-        """Corrección lineal de [x; e] con H (q × (_N + 1)) y R (q × q).
+    def corregir(self, H, R, observado, predicho=None):
+        """Corrección de [x; e] con H (q × (_N + 1)) y R (q × q).
 
         Forma de Joseph sobre la representación lineal: la medición agrega sus
-        propias columnas de ruido. Devuelve (innovación, S)."""
+        propias columnas de ruido. `predicho` es h(media) si la observación no
+        es lineal (H es entonces su jacobiano); por omisión, H·media.
+        Devuelve (innovación, S)."""
         H, R = np.atleast_2d(H), np.atleast_2d(R)
         C = self.covarianza()
         S = H @ C @ H.T + R
         K = np.linalg.solve(S, H @ C).T
-        innovacion = np.atleast_1d(observado) - H @ self.media
+        predicho = H @ self.media if predicho is None else np.atleast_1d(predicho)
+        innovacion = np.atleast_1d(observado) - predicho
         self.media = self.media + K @ innovacion
         A = np.eye(_N + 1) - K @ H
         self.mapa = A @ self.mapa
         self.ruido = np.hstack([A @ self.ruido, -K @ np.linalg.cholesky(R)])
-        self.media[:_N] = np.maximum(self.media[:_N], 0.)
+        self.media[:_NF] = np.maximum(self.media[:_NF], 0.)
         return innovacion, S
 
 
@@ -236,16 +262,19 @@ class ResultadoEKF:
 
 def corregir_co2(ventana, fila, t, inicio, gas, config):
     """Compara la media medida de la ventana que cierra en t con la predicha
-    (ganancia · e / Δ) y, si la ventana es asimilable, corrige. Devuelve la
-    fila de diagnóstico."""
+    (g · e / Δ, con g = exp(ln g) del estado) y, si la ventana es asimilable,
+    corrige. Devuelve la fila de diagnóstico."""
+    g = float(np.exp(ventana.media[_LN_G]))
+    h = g * ventana.emision / config.ventana_h
     H = np.zeros(_N + 1)
-    H[_N] = gas.ganancia / config.ventana_h
+    H[_N] = g / config.ventana_h               # ∂h/∂e
+    H[_LN_G] = h                               # ∂h/∂ln g
     completa = t - config.ventana_h >= inicio - 1e-9
-    predicho = H @ ventana.media if completa else np.nan
+    predicho = h if completa else np.nan
     S = float(H @ ventana.covarianza() @ H + config.R)
     innovacion = fila.flujo - predicho
     if fila.asimilable:
-        ventana.corregir(H, config.R, fila.flujo)
+        ventana.corregir(H, config.R, fila.flujo, h)
     return dict(fin_h=t, medido=fila.flujo, valida=bool(fila.valida),
                 asimilada=bool(fila.asimilable), predicho=predicho,
                 innovacion=innovacion, S=S,
@@ -257,6 +286,15 @@ def registrar(ventana, estados, sd, sd_gf):
     estados.append(ventana.z.copy())
     sd.append(np.sqrt(np.maximum(np.diag(P), 0.)))
     sd_gf.append(np.sqrt(max(P[2, 2] + P[3, 3] + 2 * P[2, 3], 0.)))
+
+
+def tabla_estados(malla, estados, sd, sd_gf):
+    tabla = pd.DataFrame(np.array(estados), index=malla, columns=COLUMNAS)
+    tabla[[f"sd_{s}" for s in COLUMNAS]] = np.array(sd)
+    tabla["GF"] = tabla.G + tabla.F
+    tabla["sd_GF"] = sd_gf
+    tabla["ganancia"] = np.exp(tabla.ln_g)
+    return tabla
 
 
 def filtrar(lote, ventanas, horizonte, theta, gas, config, regla="alguno"):
@@ -281,8 +319,7 @@ def filtrar(lote, ventanas, horizonte, theta, gas, config, regla="alguno"):
     por_fin = {round(float(f), 10): fila for f, fila in ventanas.iterrows()}
 
     prediccion = _Prediccion(lote, theta, gas, regla, config)
-    z = np.array([lote.iniciales[s] for s in modelo.ESTADOS] + [0.], float)
-    ventana = _Ventana(z, covarianza_inicial(z[0], config.P0), raiz_ruido(config))
+    ventana = _Ventana(*estado_inicial(lote, gas, config), raiz_ruido(config))
     estados, sd, sd_gf, filas = [], [], [], []
     for i, t in enumerate(malla):
         if i:
@@ -293,11 +330,8 @@ def filtrar(lote, ventanas, horizonte, theta, gas, config, regla="alguno"):
         registrar(ventana, estados, sd, sd_gf)
         if t in pulsos:
             ventana.media[1] += pulsos[t]
-    tabla = pd.DataFrame(np.array(estados), index=malla, columns=ESTADOS_EKF)
-    tabla[[f"sd_{s}" for s in ESTADOS_EKF]] = np.array(sd)
-    tabla["GF"] = tabla.G + tabla.F
-    tabla["sd_GF"] = sd_gf
-    return ResultadoEKF(tabla, pd.DataFrame(filas).set_index("fin_h"))
+    return ResultadoEKF(tabla_estados(malla, estados, sd, sd_gf),
+                        pd.DataFrame(filas).set_index("fin_h"))
 
 
 def _filtrar(args):
