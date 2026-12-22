@@ -1,15 +1,12 @@
-"""Pruebas de las piezas de las recalibraciones de 2026-12.
+"""Pruebas de las piezas de ajuste por bloques, gas e identificabilidad.
 
-- Variante de YAN crudo de LAB004–009 y conversión de LAB019–021 a lotes de ajuste.
+- Lecturas de YAN de LAB004–009 sin tratar y conversión de LAB019–021 a lotes de ajuste.
 - Ajuste por bloques en paralelo: igual a la evaluación en serie y recupera
   parámetros conocidos en casos sintéticos.
 - Ajuste de gas con medias de ventana, pesos del CO₂ autocorrelacionado y
   medidas de identificabilidad.
 - LAB025–027 como lotes del modelo (decisiones del usuario del 2026-12-04).
-- Coherencia de `configs/ajustes_recalibracion.json` y exclusión de muestras del
-  objetivo (`excluir_del_ajuste`, decisión del usuario del 2026-12-05).
 """
-import json
 from pathlib import Path
 
 import numpy as np
@@ -18,7 +15,6 @@ import pytest
 
 from fermentacion import calibracion as cal
 from fermentacion import gas, identificabilidad as idf, modelo
-from fermentacion import recalibracion as rc
 from fermentacion.datos import cargar_config, lote_de_calibracion, lotes_calibracion, lotes_validacion
 from fermentacion.datos_lab025_027 import lotes_lab025_027, preparar_lab025_027
 
@@ -26,8 +22,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 THETA, _ = modelo.cargar_parametros(RAIZ / "configs/parametros_16_3.json")
 GAS = gas.cargar_gas(RAIZ / "configs/parametros_16_3.json")
 CONFIG = cargar_config(RAIZ)
-AJUSTES = cargar_config(RAIZ, "ajustes_recalibracion.json")
-PONDERACION = {k: v for k, v in AJUSTES["ponderacion"].items() if not k.startswith("_")}
+PONDERACION = {k: v for k, v in CONFIG["ponderacion"].items() if not k.startswith("_")}
+COTAS = {**CONFIG["ajuste"]["cotas"], **cargar_config(RAIZ, "calibracion_gas.json")["cotas"]}
 
 
 @pytest.fixture(scope="module")
@@ -161,7 +157,7 @@ def test_ajustar_bloques_recupera_parametros():
     gas_verdad = gas.ParametrosGas(GAS.kla, .7)
     bloque = _datos_sinteticos(verdad, gas_verdad, _lote_sintetico())
     espacio = cal.Espacio(["mu0", "Yxn", "ganancia"], THETA, GAS)
-    cotas = {k: AJUSTES["cotas"][k] for k in espacio.nombres}
+    cotas = {k: COTAS[k] for k in espacio.nombres}
     opciones = dict(max_nfev=60, diff_step=1e-6, ftol=1e-12, xtol=1e-12, gtol=1e-12)
     with cal.Evaluador([bloque], PONDERACION, "alguno", procesos=1) as ev:
         res = cal.ajustar_bloques(ev, espacio, cotas, {"16_3": espacio.valores()}, opciones, verbose=False)
@@ -213,72 +209,3 @@ def test_medidas_de_identificabilidad():
     assert orden.parametro.tolist()[0] == "a" and orden.parametro.tolist()[-1] == "c"
     sub = idf.subconjuntos(J, ["a", "b", "c"], [2])
     assert len(sub) == 3 and sub.gamma.max() > 100
-
-
-# --- Configuración ------------------------------------------------------------
-
-def test_configuracion_de_recalibracion():
-    libres = AJUSTES["libres"]
-    assert set(libres["quimica"]) <= set(modelo.PARAMETROS)
-    assert set(libres["gas"]) <= set(cal.PARAMETROS_GAS)
-    assert set(AJUSTES["cotas"]) == set(modelo.PARAMETROS) | set(cal.PARAMETROS_GAS)
-    for k, (lo, hi) in AJUSTES["cotas"].items():
-        assert 0 < lo < hi
-        if k in THETA and k in libres["quimica"]:
-            assert lo <= THETA[k] <= hi
-    for nombre, v in AJUSTES["variantes"].items():
-        assert v["parametros"] == f"configs/parametros_{nombre}.json"
-        assert v["notebook"] == f"notebooks/calibraciones/cal_{nombre}.source.ipynb"
-        assert v["esquema"] in AJUSTES["esquemas"]
-        if v["esquema"] == "conjunta":
-            assert AJUSTES["variantes"][v["secuencial_de_partida"]]["yan_tratado"] == v["yan_tratado"]
-        if "comparar_con" in v:
-            assert AJUSTES["variantes"][v["comparar_con"]]["yan_tratado"] == v["yan_tratado"]
-        for estado, labs in v.get("excluir_del_ajuste", {}).items():
-            assert estado in modelo.ESTADOS and set(labs) <= set(AJUSTES["esquemas"][v["esquema"]]["quimica"])
-        assert nombre in rc.ESTILOS
-    for inicio in AJUSTES["inicios"].values():
-        assert (RAIZ / inicio["desde"]).is_file()
-
-
-@pytest.mark.parametrize("nombre", list(AJUSTES["variantes"]))
-def test_archivos_de_parametros(nombre):
-    ruta = RAIZ / AJUSTES["variantes"][nombre]["parametros"]
-    if not ruta.is_file():
-        pytest.skip("La calibración todavía no se ha ejecutado")
-    datos = json.loads(ruta.read_text(encoding="utf-8"))
-    theta, regla = modelo.cargar_parametros(ruta)
-    assert regla == AJUSTES["regla_crecimiento"]
-    assert datos["calibracion"] == nombre and datos["notebook"] == AJUSTES["variantes"][nombre]["notebook"]
-    fijos = set(modelo.PARAMETROS) - set(AJUSTES["libres"]["quimica"])
-    assert all(theta[k] == THETA[k] for k in fijos)
-    g = gas.cargar_gas(ruta)
-    assert g.kla > 0 and g.ganancia > 0
-
-
-def test_exclusion_de_x_lab019_021(validacion):
-    """Sin X de LAB019–021 en el objetivo; todo lo demás igual que en la conjunta."""
-    sin_x = rc.datos_variante(RAIZ, AJUSTES, "yan_tratado_conjunta_sin_x019_021", validacion)
-    con_x = rc.datos_variante(RAIZ, AJUSTES, "yan_tratado_conjunta", validacion)
-    excluidos = ("LAB019", "LAB020", "LAB021")
-    assert sin_x["excluidas"] == {lab: ["X"] for lab in excluidos} and con_x["excluidas"] == {}
-    assert list(sin_x["quimica"]) == list(con_x["quimica"])
-    for lab, lote in sin_x["quimica"].items():
-        ref = con_x["quimica"][lab]
-        assert lote.iniciales == ref.iniciales
-        np.testing.assert_array_equal(lote.tiempo, ref.tiempo)
-        for e, obs in ref.observaciones.items():
-            if lab in excluidos and e == "X":
-                assert np.isnan(lote.observaciones[e]).all() and np.isfinite(obs).sum() >= 10
-                np.testing.assert_array_equal(sin_x["sin_excluir"][lab].observaciones[e], obs)
-            else:
-                np.testing.assert_array_equal(lote.observaciones[e], obs)
-        assert lote.iniciales["X"] == ref.iniciales["X"] > 0
-    for lab in sin_x["co2"]:
-        pd.testing.assert_series_equal(sin_x["co2"][lab], con_x["co2"][lab])
-    n = {lab: dict(cal.mascaras_quimicas(l))["X"].sum() for lab, l in sin_x["quimica"].items()}
-    assert all(n[lab] == 0 for lab in excluidos) and all(n[lab] > 0 for lab in n if lab not in excluidos)
-    malo = json.loads(json.dumps(AJUSTES))
-    malo["variantes"]["yan_tratado_conjunta_sin_x019_021"]["excluir_del_ajuste"] = {"X": ["LAB099"]}
-    with pytest.raises(ValueError):
-        rc.datos_variante(RAIZ, malo, "yan_tratado_conjunta_sin_x019_021", validacion)

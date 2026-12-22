@@ -75,11 +75,12 @@ repetir la estimación.
 | Perfiles LAB022–024 (Y15, Oculyze, temperatura y CO₂) | [Código](notebooks/preparing_data/lab022_024_data.source.ipynb) | [Resultados](notebooks/preparing_data/lab022_024_data.executed.ipynb) |
 | Calibración secuencial vigente | [Código](notebooks/calibraciones/calibracion_secuencial.source.ipynb) | [Resultados](notebooks/calibraciones/calibracion_secuencial.executed.ipynb) |
 | Referencia 16_3 con reglas vigentes, sin recalibrar | [Código](notebooks/calibraciones/16_3_reglas_vigentes.source.ipynb) | [Resultados](notebooks/calibraciones/16_3_reglas_vigentes.executed.ipynb) |
+| Sensibilidad e identificabilidad de la calibración secuencial | [Código](notebooks/analisis/sensibilidad_identificabilidad.source.ipynb) | [Resultados](notebooks/analisis/sensibilidad_identificabilidad.executed.ipynb) |
 
-Se retiraron los notebooks de las variantes descartadas y su comparación general.
-Sus JSON de parámetros se conservan porque el notebook de sensibilidad e
-identificabilidad todavía analiza las variantes secuenciales anteriores de nueve
-libres; ese diagnóstico aún no corresponde a la calibración actual de ocho libres.
+Las recalibraciones de nueve libres (K_G0 libre; YAN tratado y crudo, esquemas
+secuencial y conjunto) se descartaron por dar valores sin sentido físico. Se
+borraron sus notebooks, sus archivos de parámetros y `ajustes_recalibracion.json`;
+quedan en el historial de git.
 
 Para regenerar un `.executed`, desde la carpeta del notebook:
 
@@ -91,5 +92,4 @@ jupyter nbconvert --to notebook --execute nombre.source.ipynb --output nombre.ex
 
 ## Pendiente
 
-- Calcular D_θ para la calibración actual antes de usarla en el EKF.
 - Decidir X₀ de LAB023–024 (ver `pendientes` en los configs).

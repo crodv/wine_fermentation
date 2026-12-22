@@ -5,8 +5,8 @@
 - `Bloque`, `Evaluador` y `ajustar_bloques`: ajuste por bloques, evaluado en
   paralelo. Un bloque es un lote con sus muestras químicas y, opcionalmente,
   su CO₂ medido (medias de ventana). Los parámetros pueden ser químicos y de
-  gas (kLa, ganancia). Lo usan las recalibraciones
-  (`configs/ajustes_recalibracion.json`) y el análisis de identificabilidad.
+  gas (kLa, ganancia). Lo usan el cálculo de D_θ y el análisis de
+  sensibilidad e identificabilidad.
 """
 from __future__ import annotations
 
