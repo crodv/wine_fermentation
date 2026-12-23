@@ -1,0 +1,10 @@
+alternativa,excluye [min],cubre [%],cubiertos /30,con 1.er minuto /30,sin tocar /30,lecturas excluidas,ventanas afectadas,cobertura mínima [%],"perdidas, umbral 60%","perdidas, umbral 70%","perdidas, umbral 80%","perdidas, umbral 90%",perdidas como hueco
+B ±1 min,2,17.91,1,0,19,321,27,93.33,0,0,0,0,54
+C ±2 min,4,36.03,6,3,15,625,27,86.67,0,0,0,54,54
+D ±3 min,6,48.18,11,8,14,942,27,80.0,0,0,0,54,54
+E ±5 min,10,66.19,17,15,9,1605,45,66.67,0,24,54,54,72
+F −14/+11 min,25,100.0,30,29,0,4108,51,16.67,54,72,72,76,76
+G botón 3 min,3,94.12,18,2,0,459,32,90.0,0,0,0,0,52
+G botón 5 min,5,100.0,30,29,0,783,37,83.33,0,0,0,52,55
+G botón 7 min,7,100.0,30,30,0,1092,40,76.67,0,0,38,58,60
+G botón 10 min,10,100.0,30,30,0,1566,42,66.67,0,30,50,62,64

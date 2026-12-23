@@ -1,0 +1,22 @@
+{
+  "descripcion": "EXPERIMENTAL, sin adoptar. Exclusión del CO₂ afectado por muestreos, usada solo por el replay (gui_replay/). El EKF vigente y sus ajustes (configs/ekf.json, configs/datos_validacion.json) no cambian.",
+  "duracion_min": 5.0,
+  "cobertura_min": 0.6,
+  "observacion": "simple",
+  "_justificacion": "Valores propuestos en notebooks/EKF/intervenciones_co2: 5 min es la menor duración entera que cubrió los 30 muestreos de LAB025–027; 60 % admite dos pulsaciones en una ventana de 30 min (67 %). observacion: 'simple' o 'mismos_intervalos'.",
+  "pulsacion_simulada": {
+    "referencia": "inicio",
+    "desfase_min": -1.0,
+    "tipos": ["muestreo"],
+    "_descripcion": "Hipótesis del replay: el operador pulsa el botón 1 min antes de la primera lectura perturbada. Ese inicio se conoce solo en retrospectiva (perturbaciones_co2.py); la pulsación se fija antes de correr el replay y el EKF la recibe cuando el reloj llega a ella."
+  },
+  "deteccion": {
+    "corriente_corte_mA": 1.1,
+    "corriente_alta_mA": 20.5,
+    "rango_meseta_mA": [11.5, 12.6],
+    "tolerancia_meseta_mA": 0.06,
+    "separacion_s": 300,
+    "emparejar_min": 16,
+    "_descripcion": "Solo para el análisis retrospectivo. Corte: el lazo 4–20 mA no entrega menos de ~3,3 mA con caudal cero en estos registros; las lecturas de corte están entre −0,11 y 1,02 mA (otras dos, aisladas, en 1,4 y 2,4 mA). Alta: el mismo límite de 20,5 mA que usa la GUI. Meseta: valor casi constante de cada caudalímetro (≈ 12,0–12,2 mA) entre cortes."
+  }
+}

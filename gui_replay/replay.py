@@ -43,12 +43,12 @@ class Reloj:
     def terminado(self):
         return self.t >= self.fin
 
-    def avanzar(self, segundos_reales):
-        """Avanza y devuelve el intervalo (desde, hasta] recorrido."""
+    def avanzar(self, segundos_reales, tope=None):
+        """Avanza, sin pasar de `tope`, y devuelve el intervalo (desde, hasta] recorrido."""
         desde = self.t
         paso = (PASO_MAXIMA_S if self.velocidad is None
                 else self.velocidad * min(max(segundos_reales, 0.), SALTO_REAL_MAX_S))
-        self.t = min(self.t + paso, self.fin)
+        self.t = min(self.t + paso, self.fin, self.fin if tope is None else tope)
         return desde, self.t
 
 

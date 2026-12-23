@@ -10,6 +10,8 @@ como respaldo de solo lectura; nada de aquí lo importa ni lo lee.
 | `configs/` | `parametros_16_3.json` (calibración 16_3, para comparar), `calibracion_quimica.json` (datos y ajuste de LAB004–009), `biomass_initial_conditions.json` (X₀ corregidas de LAB019–021), `co2_instrument.json` (instrumento de CO₂), `inicio_theta_full.json` (vector de inicio para recalibrar), `datos_validacion.json` (preparación de LAB016–024), `calibracion_gas.json` (ajuste de kLa y ganancia), `ekf.json` (ajustes del EKF). |
 | `src/fermentacion/` | `modelo.py` (ecuaciones G/F, regla de crecimiento, simulación con pulsos de YAN), `datos.py` (lotes de calibración LAB004–009 y de validación LAB016–024 con su CO₂ medido), `calibracion.py` (residuos ponderados y optimizador), `gas.py` (capa de CO₂: fuente, CO₂ disuelto, flujo predicho y ajuste de kLa/ganancia), `ekf.py` (EKF que asimila el flujo de CO₂ con las mismas ecuaciones del modelo). |
 | `tests/` | Pruebas con `pytest`. Comprueban que el código reproduce exactamente la calibración 16_3 y la preparación de LAB016–024, que la regla de crecimiento hace lo que dice, y que la capa de CO₂ y el EKF cumplen sus propias ecuaciones (balances, jacobianos, caso sintético). |
+| `gui_replay/` | Replay acelerado de LAB025–027 con el EKF dentro de la GUI (guía en `gui_replay/CLAUDE.md`). Incluye, como variante **experimental sin adoptar**, el botón que excluye el CO₂ de los muestreos |
+| `results/` | Resultados de evaluaciones. `intervenciones_co2/` se regenera con `python gui_replay/evaluar_intervenciones.py` |
 | `notebooks/` | Notebooks en pares `.source.ipynb` (código, sin salidas) y `.executed.ipynb` (misma versión, ejecutada con figuras y tablas). Importan desde `src/fermentacion/` y leen parámetros solo desde `configs/`. |
 | `data/` | Copia completa de los datos. `original/` es lo irremplazable; `sources.csv` registra procedencia y hash. `cleaned/`, `processed/` y `compatibility/` son derivados congelados. |
 | `docs/memoria/` | Fuentes LaTeX de la memoria. |
@@ -76,6 +78,7 @@ repetir la estimación.
 | Calibración secuencial vigente | [Código](notebooks/calibraciones/calibracion_secuencial.source.ipynb) | [Resultados](notebooks/calibraciones/calibracion_secuencial.executed.ipynb) |
 | Referencia 16_3 con reglas vigentes, sin recalibrar | [Código](notebooks/calibraciones/16_3_reglas_vigentes.source.ipynb) | [Resultados](notebooks/calibraciones/16_3_reglas_vigentes.executed.ipynb) |
 | Sensibilidad e identificabilidad de la calibración secuencial | [Código](notebooks/analisis/sensibilidad_identificabilidad.source.ipynb) | [Resultados](notebooks/analisis/sensibilidad_identificabilidad.executed.ipynb) |
+| Exclusión del CO₂ perturbado por los muestreos, LAB025–027 (experimental) | [Código](notebooks/EKF/intervenciones_co2.source.ipynb) | [Resultados](notebooks/EKF/intervenciones_co2.executed.ipynb) |
 
 Las recalibraciones de nueve libres (K_G0 libre; YAN tratado y crudo, esquemas
 secuencial y conjunto) se descartaron por dar valores sin sentido físico. Se

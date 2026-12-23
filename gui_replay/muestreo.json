@@ -1,0 +1,19 @@
+{
+  "descripcion": "Botón de muestreo del replay (Iniciar / Finalizar muestreo). Solo afecta a gui_replay/. No cambia Q, R, los parámetros ni las reglas de validez de configs/.",
+  "cobertura_min": 0.6,
+  "observacion": "simple",
+  "recuperacion_min": 1.0,
+  "aviso_min": 10.0,
+  "_notas": {
+    "cobertura_min": "Fracción mínima de la ventana de 30 min con mediciones utilizables. Adoptada por el usuario para el replay el 2026-12-22.",
+    "observacion": "'simple': media de las lecturas utilizables frente a la predicción de los 30 min. Adoptada por el usuario para el replay el 2026-12-22.",
+    "recuperacion_min": "Tiempo que se sigue excluyendo después de Finalizar muestreo. En los 30 muestreos de LAB025–027 el exceso de caudal supera 5 SCCM en 15 durante los primeros 30 s, en 7 entre 30 y 60 s y en 1 entre 60 y 90 s (0,5 esperado sin muestreo). Ver resultados_muestreos/RESULTADOS.md.",
+    "aviso_min": "Solo cambia el color y el texto; no finaliza el muestreo. Con 60 % de cobertura una ventana admite 12 min excluidos, y 1 min es de recuperación."
+  },
+  "simulacion": {
+    "tipos": ["muestreo", "nutrición"],
+    "margen_inicio_s": 30.0,
+    "regreso_s": 90.0,
+    "_descripcion": "Pulsaciones SIMULADAS; la hora real del operador no se conoce. Inicio: 30 s antes de la primera lectura con firma eléctrica de corte, porque la señal ya cambia hasta 2 lecturas (≈ 21 s) antes. Fin: primera lectura normal después de la última perturbada (≈ 10 s). Si la meseta del caudalímetro reaparece antes de `regreso_s`, la intervención sigue: ocurre en la nutrición de LAB025 (a los 62 s) y en las muestras 3 y 5 de LAB026 (31 s). Entre 62 y 155 s el valor da el mismo resultado. Las nutriciones se incluyen por decisión del usuario (2026-12-22): perturban la señal igual que un muestreo. Tipos posibles: 'muestreo', 'nutrición', 'sin anotar'."
+  }
+}

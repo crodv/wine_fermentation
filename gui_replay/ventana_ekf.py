@@ -11,7 +11,7 @@ from tkinter import ttk
 
 import numpy as np
 
-AZUL, GRIS, TINTA = "#0072B2", "#737373", "#191919"
+AZUL, GRIS, TINTA, NARANJA = "#0072B2", "#737373", "#191919", "#E69F00"
 PANELES = [                 # columna, título, factor, decimales
     ("CO2", "Flujo de CO₂ [g/(L·h)]", 1., 2), ("GF", "Glucosa + fructosa [g/L]", 1., 1),
     ("E", "Etanol [g/L]", 1., 1), ("X", "Biomasa viable [g/L]", 1., 2),
@@ -86,7 +86,15 @@ class VentanaEKF:
                         label="Calibrada" if columna == "ganancia" else "Sin EKF")
                 ax.plot(t, y, color=AZUL, lw=1.8, label="EKF antes de corregir" if columna == "CO2" else "EKF")
                 if columna == "CO2":
-                    ax.plot(v["t"], v["medido"], ".", color=TINTA, ms=4, label="Medido (media de 30 min)")
+                    usada = np.array(v["asimilada"], bool)
+                    tv, medido = np.array(v["t"]), np.array(v["medido"], float)
+                    ax.plot(tv[usada], medido[usada], ".", color=TINTA, ms=4, label="Medido, corrige")
+                    ax.plot(tv[~usada], medido[~usada], "o", mfc="white", mec=GRIS, ms=3.5, mew=.8,
+                            label="Medido, sin corregir")
+                    for i, (a, b) in enumerate(self.app.tramos_excluidos(self.fermentador)):
+                        if a <= ahora:
+                            ax.axvspan(a, min(b, ahora), color=NARANJA, alpha=.6, lw=1.,
+                                       label=None if i else "Muestreo excluido")
             muestras = [(o["t_h"], factor * o["valor"]) for o in self.info["observaciones"]
                         if o["estado"] == columna and o["t_h"] <= ahora + 1e-9]
             if muestras:

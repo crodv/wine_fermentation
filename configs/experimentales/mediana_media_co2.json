@@ -1,0 +1,13 @@
+{
+  "descripcion": "Comparación exploratoria de filtros causales sobre flow_sccm en LAB016–027. Uso exclusivo del notebook de análisis.",
+  "mediana_min": 20,
+  "medias_min": [5, 10, 15],
+  "media_principal_min": 10,
+  "medianas_bloques_min": [10, 20],
+  "reiniciar_hueco_min": 2,
+  "diagnostico": {
+    "incremento_min": 20,
+    "buscar_desfase_min": 40,
+    "detalle_min": 180
+  }
+}

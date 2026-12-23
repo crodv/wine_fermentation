@@ -1,0 +1,237 @@
+{
+ "A": null,
+ "G5 | simple": {
+  "referencia": "inicio",
+  "desfase_min": -1.0,
+  "duracion_min": 5.0,
+  "observacion": "simple",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "G7 | simple": {
+  "referencia": "inicio",
+  "desfase_min": -1.0,
+  "duracion_min": 7.0,
+  "observacion": "simple",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "G10 | simple": {
+  "referencia": "inicio",
+  "desfase_min": -1.0,
+  "duracion_min": 10.0,
+  "observacion": "simple",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "G3 | simple": {
+  "referencia": "inicio",
+  "desfase_min": -1.0,
+  "duracion_min": 3.0,
+  "observacion": "simple",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "B ±1 | simple": {
+  "referencia": "hora_anotada",
+  "desfase_min": -1.0,
+  "duracion_min": 2.0,
+  "observacion": "simple",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "C ±2 | simple": {
+  "referencia": "hora_anotada",
+  "desfase_min": -2.0,
+  "duracion_min": 4.0,
+  "observacion": "simple",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "D ±3 | simple": {
+  "referencia": "hora_anotada",
+  "desfase_min": -3.0,
+  "duracion_min": 6.0,
+  "observacion": "simple",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "E ±5 | simple": {
+  "referencia": "hora_anotada",
+  "desfase_min": -5.0,
+  "duracion_min": 10.0,
+  "observacion": "simple",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "G7 todas | simple": {
+  "referencia": "inicio",
+  "desfase_min": -1.0,
+  "duracion_min": 7.0,
+  "observacion": "simple",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo",
+   "nutrición",
+   "sin anotar"
+  ]
+ },
+ "G5 | mismos": {
+  "referencia": "inicio",
+  "desfase_min": -1.0,
+  "duracion_min": 5.0,
+  "observacion": "mismos_intervalos",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "G7 | mismos": {
+  "referencia": "inicio",
+  "desfase_min": -1.0,
+  "duracion_min": 7.0,
+  "observacion": "mismos_intervalos",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "G10 | mismos": {
+  "referencia": "inicio",
+  "desfase_min": -1.0,
+  "duracion_min": 10.0,
+  "observacion": "mismos_intervalos",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "C ±2 | mismos": {
+  "referencia": "hora_anotada",
+  "desfase_min": -2.0,
+  "duracion_min": 4.0,
+  "observacion": "mismos_intervalos",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "E ±5 | mismos": {
+  "referencia": "hora_anotada",
+  "desfase_min": -5.0,
+  "duracion_min": 10.0,
+  "observacion": "mismos_intervalos",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "G7 todas | mismos": {
+  "referencia": "inicio",
+  "desfase_min": -1.0,
+  "duracion_min": 7.0,
+  "observacion": "mismos_intervalos",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo",
+   "nutrición",
+   "sin anotar"
+  ]
+ },
+ "F −14/+11 | simple": {
+  "referencia": "hora_anotada",
+  "desfase_min": -14.0,
+  "duracion_min": 25.0,
+  "observacion": "simple",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "G5 cobertura 90% | simple": {
+  "referencia": "inicio",
+  "desfase_min": -1.0,
+  "duracion_min": 5.0,
+  "observacion": "simple",
+  "cobertura_min": 0.9,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "G7 cobertura 80% | simple": {
+  "referencia": "inicio",
+  "desfase_min": -1.0,
+  "duracion_min": 7.0,
+  "observacion": "simple",
+  "cobertura_min": 0.8,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "G7 cobertura 90% | simple": {
+  "referencia": "inicio",
+  "desfase_min": -1.0,
+  "duracion_min": 7.0,
+  "observacion": "simple",
+  "cobertura_min": 0.9,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "G10 cobertura 70% | simple": {
+  "referencia": "inicio",
+  "desfase_min": -1.0,
+  "duracion_min": 10.0,
+  "observacion": "simple",
+  "cobertura_min": 0.7,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "G10 cobertura 80% | simple": {
+  "referencia": "inicio",
+  "desfase_min": -1.0,
+  "duracion_min": 10.0,
+  "observacion": "simple",
+  "cobertura_min": 0.8,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "G5 pulsa tarde 1 min | simple": {
+  "referencia": "inicio",
+  "desfase_min": 1.0,
+  "duracion_min": 5.0,
+  "observacion": "simple",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ },
+ "G5 pulsa 3 min antes | simple": {
+  "referencia": "inicio",
+  "desfase_min": -3.0,
+  "duracion_min": 5.0,
+  "observacion": "simple",
+  "cobertura_min": 0.6,
+  "tipos": [
+   "muestreo"
+  ]
+ }
+}

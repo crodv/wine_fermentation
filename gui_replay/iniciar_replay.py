@@ -26,6 +26,23 @@ def preparar_entorno():
         sys.path.insert(0, str(CARPETA))
 
 
+def leer_muestreos():
+    """(ajustes del botón, operador simulado con las pulsaciones deducidas de la señal)."""
+    import csv
+    from datetime import datetime
+
+    import muestreos
+    import replay
+
+    programa = {}
+    with open(CARPETA / "datos/muestreos_simulados.csv", encoding="utf-8", newline="") as archivo:
+        for fila in csv.DictReader(archivo):
+            for columna, tipo in (("inicio_simulado", muestreos.INICIO), ("fin_simulado", muestreos.FIN)):
+                segundo = replay.a_segundos(datetime.fromisoformat(fila[columna]))
+                programa.setdefault(fila["fermentador"], []).append((segundo, tipo))
+    return muestreos.cargar_ajustes(CARPETA / "muestreo.json"), muestreos.OperadorSimulado(programa)
+
+
 def medir(horas, datos, fuente, gestor):
     """Tiempo del EKF con los tres fermentadores a la vez y velocidad que soporta."""
     import replay
@@ -75,7 +92,8 @@ def main():
     datos = json.loads((CARPETA / "datos/lotes_replay.json").read_text(encoding="utf-8"))
     print("Leyendo los CSV…", flush=True)
     fuente = replay.FuenteCSV(CARPETA / "datos")
-    gestor = GestorEKF(datos["lotes"], CARPETA / "configs", datos["parametros"])
+    ajustes, operador = leer_muestreos()
+    gestor = GestorEKF(datos["lotes"], CARPETA / "configs", datos["parametros"], muestreo=ajustes)
     try:
         if args.medir:
             return medir(args.medir, datos, fuente, gestor)
@@ -90,7 +108,7 @@ def main():
         inoculacion = [datetime.fromisoformat(i["inoculacion"]) for i in datos["lotes"].values()]
         fin = [t + timedelta(hours=i["horizonte_h"]) for t, i in zip(inoculacion, datos["lotes"].values())]
         reloj = replay.Reloj(min(inoculacion), max(fin), replay.VELOCIDADES[args.velocidad])
-        AppReplay(datos["lotes"], fuente, reloj, gestor, salida).mainloop()
+        AppReplay(datos["lotes"], fuente, reloj, gestor, salida, ajustes, operador).mainloop()
         return 0
     finally:
         gestor.cerrar()

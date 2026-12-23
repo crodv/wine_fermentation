@@ -1,0 +1,1153 @@
+t_h,estado,valor,escenario,lab,estimado
+0,F,75.83,"1 min, finaliza 1 min antes",LAB025,75.82544
+15.55,F,74.06,"1 min, finaliza 1 min antes",LAB025,74.69646
+39.55,F,74.24,"1 min, finaliza 1 min antes",LAB025,68.9289
+46.55,F,70.16,"1 min, finaliza 1 min antes",LAB025,66.8746
+63.55,F,70.12,"1 min, finaliza 1 min antes",LAB025,64.41157
+69.55,F,65.43,"1 min, finaliza 1 min antes",LAB025,63.64306
+88.3,F,59.85,"1 min, finaliza 1 min antes",LAB025,58.74164
+159.8,F,16.21,"1 min, finaliza 1 min antes",LAB025,12.57049
+207.55,F,6.68,"1 min, finaliza 1 min antes",LAB025,0.6930407
+0,G,77.5,"1 min, finaliza 1 min antes",LAB025,77.49097
+15.55,G,77.23,"1 min, finaliza 1 min antes",LAB025,75.27717
+39.55,G,75.54,"1 min, finaliza 1 min antes",LAB025,72.35131
+46.55,G,72.91,"1 min, finaliza 1 min antes",LAB025,72.52306
+63.55,G,65.64,"1 min, finaliza 1 min antes",LAB025,69.53418
+69.55,G,62.59,"1 min, finaliza 1 min antes",LAB025,65.45153
+88.3,G,47.96,"1 min, finaliza 1 min antes",LAB025,55.2218
+159.8,G,3.53,"1 min, finaliza 1 min antes",LAB025,0.004348611
+207.55,G,-1.53,"1 min, finaliza 1 min antes",LAB025,1.701298e-08
+0,GF,153.33,"1 min, finaliza 1 min antes",LAB025,153.3164
+15.55,GF,151.29,"1 min, finaliza 1 min antes",LAB025,149.9736
+39.55,GF,149.78,"1 min, finaliza 1 min antes",LAB025,141.2802
+46.55,GF,143.07,"1 min, finaliza 1 min antes",LAB025,139.3977
+63.55,GF,135.76,"1 min, finaliza 1 min antes",LAB025,133.9457
+69.55,GF,128.02,"1 min, finaliza 1 min antes",LAB025,129.0946
+88.3,GF,107.81,"1 min, finaliza 1 min antes",LAB025,113.9634
+159.8,GF,19.74,"1 min, finaliza 1 min antes",LAB025,12.57483
+207.55,GF,5.15,"1 min, finaliza 1 min antes",LAB025,0.6930407
+0,N,0.252,"1 min, finaliza 1 min antes",LAB025,0.2519242
+15.55,N,0.257,"1 min, finaliza 1 min antes",LAB025,0.2331236
+23.13333,N,0.25,"1 min, finaliza 1 min antes",LAB025,0.2195158
+39.55,N,0.238,"1 min, finaliza 1 min antes",LAB025,0.2060233
+46.55,N,0.221,"1 min, finaliza 1 min antes",LAB025,0.2077876
+63.55,N,0.192,"1 min, finaliza 1 min antes",LAB025,0.1824949
+69.55,N,0.172,"1 min, finaliza 1 min antes",LAB025,0.1484059
+88.3,N,0.104,"1 min, finaliza 1 min antes",LAB025,0.06453302
+89.71667,N,0.157,"1 min, finaliza 1 min antes",LAB025,0.1491171
+159.8,N,0.039,"1 min, finaliza 1 min antes",LAB025,5.657646e-56
+207.55,N,0.045,"1 min, finaliza 1 min antes",LAB025,7.473918e-93
+0,X,0.1394,"1 min, finaliza 1 min antes",LAB025,0.1397996
+15.55,X,0.3731639,"1 min, finaliza 1 min antes",LAB025,0.2389658
+23.13333,X,0.3226465,"1 min, finaliza 1 min antes",LAB025,0.3107419
+39.55,X,0.3388288,"1 min, finaliza 1 min antes",LAB025,0.3224501
+46.55,X,0.5931979,"1 min, finaliza 1 min antes",LAB025,0.287191
+63.55,X,0.4862952,"1 min, finaliza 1 min antes",LAB025,0.4081631
+69.55,X,0.8664454,"1 min, finaliza 1 min antes",LAB025,0.6002845
+88.3,X,1.658914,"1 min, finaliza 1 min antes",LAB025,1.060483
+159.8,X,1.124504,"1 min, finaliza 1 min antes",LAB025,1.739327
+207.55,X,0.8480707,"1 min, finaliza 1 min antes",LAB025,1.658301
+0,F,72.87,"1 min, finaliza 1 min antes",LAB026,72.86543
+15.55,F,70.94,"1 min, finaliza 1 min antes",LAB026,71.57243
+39.55,F,70.58,"1 min, finaliza 1 min antes",LAB026,64.47001
+46.55,F,69.77,"1 min, finaliza 1 min antes",LAB026,64.28712
+63.55,F,61.77,"1 min, finaliza 1 min antes",LAB026,59.00501
+69.55,F,57.83,"1 min, finaliza 1 min antes",LAB026,55.48422
+88.3,F,44.59,"1 min, finaliza 1 min antes",LAB026,41.89225
+159.8,F,4.29,"1 min, finaliza 1 min antes",LAB026,1.692485
+207.55,F,0.93,"1 min, finaliza 1 min antes",LAB026,0.01941983
+0,G,77.32,"1 min, finaliza 1 min antes",LAB026,77.31094
+15.55,G,78.04,"1 min, finaliza 1 min antes",LAB026,74.88694
+39.55,G,72.46,"1 min, finaliza 1 min antes",LAB026,69.17719
+46.55,G,67.53,"1 min, finaliza 1 min antes",LAB026,64.72375
+63.55,G,51.48,"1 min, finaliza 1 min antes",LAB026,54.52267
+69.55,G,44.03,"1 min, finaliza 1 min antes",LAB026,48.87238
+88.3,G,25.7,"1 min, finaliza 1 min antes",LAB026,27.81838
+159.8,G,-1.21,"1 min, finaliza 1 min antes",LAB026,2.674834e-08
+207.55,G,-2.04,"1 min, finaliza 1 min antes",LAB026,3.082363e-29
+0,GF,150.19,"1 min, finaliza 1 min antes",LAB026,150.1764
+15.55,GF,148.98,"1 min, finaliza 1 min antes",LAB026,146.4594
+39.55,GF,143.04,"1 min, finaliza 1 min antes",LAB026,133.6472
+46.55,GF,137.3,"1 min, finaliza 1 min antes",LAB026,129.0109
+63.55,GF,113.25,"1 min, finaliza 1 min antes",LAB026,113.5277
+69.55,GF,101.86,"1 min, finaliza 1 min antes",LAB026,104.3566
+88.3,GF,70.29,"1 min, finaliza 1 min antes",LAB026,69.71063
+159.8,GF,3.08,"1 min, finaliza 1 min antes",LAB026,1.692485
+207.55,GF,-1.11,"1 min, finaliza 1 min antes",LAB026,0.01941983
+0,N,0.249,"1 min, finaliza 1 min antes",LAB026,0.2489233
+15.55,N,0.255,"1 min, finaliza 1 min antes",LAB026,0.2257973
+23.13333,N,0.242,"1 min, finaliza 1 min antes",LAB026,0.2076207
+39.55,N,0.221,"1 min, finaliza 1 min antes",LAB026,0.1685325
+46.55,N,0.19,"1 min, finaliza 1 min antes",LAB026,0.1265164
+63.55,N,0.108,"1 min, finaliza 1 min antes",LAB026,0.04264146
+69.55,N,0.069,"1 min, finaliza 1 min antes",LAB026,0.001795115
+88.3,N,0.028,"1 min, finaliza 1 min antes",LAB026,0
+89.71667,N,0.085,"1 min, finaliza 1 min antes",LAB026,0.08506766
+159.8,N,0.032,"1 min, finaliza 1 min antes",LAB026,9.177124e-68
+207.55,N,0.038,"1 min, finaliza 1 min antes",LAB026,4.70845e-111
+0,X,0.1394,"1 min, finaliza 1 min antes",LAB026,0.1398044
+15.55,X,0.5092056,"1 min, finaliza 1 min antes",LAB026,0.2617854
+23.13333,X,0.3744823,"1 min, finaliza 1 min antes",LAB026,0.3576604
+39.55,X,0.5495411,"1 min, finaliza 1 min antes",LAB026,0.5280849
+46.55,X,0.6809414,"1 min, finaliza 1 min antes",LAB026,0.763293
+63.55,X,1.101381,"1 min, finaliza 1 min antes",LAB026,1.270303
+69.55,X,1.347859,"1 min, finaliza 1 min antes",LAB026,1.490309
+88.3,X,1.783287,"1 min, finaliza 1 min antes",LAB026,1.567341
+159.8,X,1.23039,"1 min, finaliza 1 min antes",LAB026,2.000279
+207.55,X,2.133524,"1 min, finaliza 1 min antes",LAB026,1.863315
+0,F,72.6,"1 min, finaliza 1 min antes",LAB027,72.59528
+15.55,F,71.79,"1 min, finaliza 1 min antes",LAB027,71.06784
+39.55,F,66.72,"1 min, finaliza 1 min antes",LAB027,61.97972
+46.55,F,66.04,"1 min, finaliza 1 min antes",LAB027,61.97951
+63.55,F,58.66,"1 min, finaliza 1 min antes",LAB027,55.05705
+69.55,F,53.95,"1 min, finaliza 1 min antes",LAB027,51.18711
+88.3,F,37.99,"1 min, finaliza 1 min antes",LAB027,29.32785
+159.8,F,-0.19,"1 min, finaliza 1 min antes",LAB027,1.133481
+207.55,F,0.53,"1 min, finaliza 1 min antes",LAB027,0.01689759
+0,G,75.58,"1 min, finaliza 1 min antes",LAB027,75.57086
+15.55,G,78.05,"1 min, finaliza 1 min antes",LAB027,72.87413
+39.55,G,68.95,"1 min, finaliza 1 min antes",LAB027,67.62694
+46.55,G,64.31,"1 min, finaliza 1 min antes",LAB027,62.46979
+63.55,G,44.18,"1 min, finaliza 1 min antes",LAB027,48.88957
+69.55,G,36.7,"1 min, finaliza 1 min antes",LAB027,42.81493
+88.3,G,17.42,"1 min, finaliza 1 min antes",LAB027,9.338942
+159.8,G,-2.03,"1 min, finaliza 1 min antes",LAB027,2.543365e-07
+207.55,G,-2.07,"1 min, finaliza 1 min antes",LAB027,1.261575e-12
+0,GF,148.18,"1 min, finaliza 1 min antes",LAB027,148.1661
+15.55,GF,149.84,"1 min, finaliza 1 min antes",LAB027,143.942
+39.55,GF,135.67,"1 min, finaliza 1 min antes",LAB027,129.6067
+46.55,GF,130.35,"1 min, finaliza 1 min antes",LAB027,124.4493
+63.55,GF,102.84,"1 min, finaliza 1 min antes",LAB027,103.9466
+69.55,GF,90.65,"1 min, finaliza 1 min antes",LAB027,94.00203
+88.3,GF,55.41,"1 min, finaliza 1 min antes",LAB027,38.6668
+159.8,GF,-2.22,"1 min, finaliza 1 min antes",LAB027,1.133481
+207.55,GF,-1.54,"1 min, finaliza 1 min antes",LAB027,0.01689759
+0,N,0.245,"1 min, finaliza 1 min antes",LAB027,0.2449206
+15.55,N,0.253,"1 min, finaliza 1 min antes",LAB027,0.215609
+23.13333,N,0.237,"1 min, finaliza 1 min antes",LAB027,0.1909996
+39.55,N,0.203,"1 min, finaliza 1 min antes",LAB027,0.1550888
+46.55,N,0.17,"1 min, finaliza 1 min antes",LAB027,0.1025763
+63.55,N,0.076,"1 min, finaliza 1 min antes",LAB027,0.0001620412
+69.55,N,0.055,"1 min, finaliza 1 min antes",LAB027,6.705646e-09
+70.88333,N,0.123,"1 min, finaliza 1 min antes",LAB027,0.08405898
+88.3,N,0.05,"1 min, finaliza 1 min antes",LAB027,0
+159.8,N,0.042,"1 min, finaliza 1 min antes",LAB027,5.691761e-84
+207.55,N,0.05,"1 min, finaliza 1 min antes",LAB027,1.462782e-124
+0,X,0.1394,"1 min, finaliza 1 min antes",LAB027,0.139819
+15.55,X,0.3537915,"1 min, finaliza 1 min antes",LAB027,0.2944267
+23.13333,X,0.409031,"1 min, finaliza 1 min antes",LAB027,0.4242317
+39.55,X,0.5565365,"1 min, finaliza 1 min antes",LAB027,0.5517221
+46.55,X,0.7948685,"1 min, finaliza 1 min antes",LAB027,0.8493091
+63.55,X,1.163588,"1 min, finaliza 1 min antes",LAB027,1.442378
+69.55,X,1.255803,"1 min, finaliza 1 min antes",LAB027,1.442579
+88.3,X,1.451706,"1 min, finaliza 1 min antes",LAB027,2.240209
+159.8,X,0.8203642,"1 min, finaliza 1 min antes",LAB027,1.801994
+207.55,X,0.5576158,"1 min, finaliza 1 min antes",LAB027,1.65951
+0,F,75.83,"1 min, finaliza 3 min después",LAB025,75.82544
+15.55,F,74.06,"1 min, finaliza 3 min después",LAB025,74.69646
+39.55,F,74.24,"1 min, finaliza 3 min después",LAB025,68.9289
+46.55,F,70.16,"1 min, finaliza 3 min después",LAB025,66.87959
+63.55,F,70.12,"1 min, finaliza 3 min después",LAB025,64.41005
+69.55,F,65.43,"1 min, finaliza 3 min después",LAB025,63.63433
+88.3,F,59.85,"1 min, finaliza 3 min después",LAB025,58.74262
+159.8,F,16.21,"1 min, finaliza 3 min después",LAB025,12.55367
+207.55,F,6.68,"1 min, finaliza 3 min después",LAB025,0.6918293
+0,G,77.5,"1 min, finaliza 3 min después",LAB025,77.49097
+15.55,G,77.23,"1 min, finaliza 3 min después",LAB025,75.27717
+39.55,G,75.54,"1 min, finaliza 3 min después",LAB025,72.35131
+46.55,G,72.91,"1 min, finaliza 3 min después",LAB025,72.50985
+63.55,G,65.64,"1 min, finaliza 3 min después",LAB025,69.52681
+69.55,G,62.59,"1 min, finaliza 3 min después",LAB025,65.45453
+88.3,G,47.96,"1 min, finaliza 3 min después",LAB025,55.22185
+159.8,G,3.53,"1 min, finaliza 3 min después",LAB025,0.004464681
+207.55,G,-1.53,"1 min, finaliza 3 min después",LAB025,1.738422e-08
+0,GF,153.33,"1 min, finaliza 3 min después",LAB025,153.3164
+15.55,GF,151.29,"1 min, finaliza 3 min después",LAB025,149.9736
+39.55,GF,149.78,"1 min, finaliza 3 min después",LAB025,141.2802
+46.55,GF,143.07,"1 min, finaliza 3 min después",LAB025,139.3894
+63.55,GF,135.76,"1 min, finaliza 3 min después",LAB025,133.9369
+69.55,GF,128.02,"1 min, finaliza 3 min después",LAB025,129.0889
+88.3,GF,107.81,"1 min, finaliza 3 min después",LAB025,113.9645
+159.8,GF,19.74,"1 min, finaliza 3 min después",LAB025,12.55813
+207.55,GF,5.15,"1 min, finaliza 3 min después",LAB025,0.6918294
+0,N,0.252,"1 min, finaliza 3 min después",LAB025,0.2519242
+15.55,N,0.257,"1 min, finaliza 3 min después",LAB025,0.2331236
+23.13333,N,0.25,"1 min, finaliza 3 min después",LAB025,0.2195158
+39.55,N,0.238,"1 min, finaliza 3 min después",LAB025,0.2060233
+46.55,N,0.221,"1 min, finaliza 3 min después",LAB025,0.207669
+63.55,N,0.192,"1 min, finaliza 3 min después",LAB025,0.1824294
+69.55,N,0.172,"1 min, finaliza 3 min después",LAB025,0.1484112
+88.3,N,0.104,"1 min, finaliza 3 min después",LAB025,0.06459006
+89.71667,N,0.157,"1 min, finaliza 3 min después",LAB025,0.1480296
+159.8,N,0.039,"1 min, finaliza 3 min después",LAB025,3.135244e-56
+207.55,N,0.045,"1 min, finaliza 3 min después",LAB025,3.954104e-93
+0,X,0.1394,"1 min, finaliza 3 min después",LAB025,0.1397996
+15.55,X,0.3731639,"1 min, finaliza 3 min después",LAB025,0.2389658
+23.13333,X,0.3226465,"1 min, finaliza 3 min después",LAB025,0.3107419
+39.55,X,0.3388288,"1 min, finaliza 3 min después",LAB025,0.3224501
+46.55,X,0.5931979,"1 min, finaliza 3 min después",LAB025,0.28798
+63.55,X,0.4862952,"1 min, finaliza 3 min después",LAB025,0.4085486
+69.55,X,0.8664454,"1 min, finaliza 3 min después",LAB025,0.6002328
+88.3,X,1.658914,"1 min, finaliza 3 min después",LAB025,1.060418
+159.8,X,1.124504,"1 min, finaliza 3 min después",LAB025,1.740286
+207.55,X,0.8480707,"1 min, finaliza 3 min después",LAB025,1.658794
+0,F,72.87,"1 min, finaliza 3 min después",LAB026,72.86543
+15.55,F,70.94,"1 min, finaliza 3 min después",LAB026,71.57243
+39.55,F,70.58,"1 min, finaliza 3 min después",LAB026,64.4692
+46.55,F,69.77,"1 min, finaliza 3 min después",LAB026,64.28742
+63.55,F,61.77,"1 min, finaliza 3 min después",LAB026,59.00489
+69.55,F,57.83,"1 min, finaliza 3 min después",LAB026,55.49903
+88.3,F,44.59,"1 min, finaliza 3 min después",LAB026,41.92035
+159.8,F,4.29,"1 min, finaliza 3 min después",LAB026,1.697092
+207.55,F,0.93,"1 min, finaliza 3 min después",LAB026,0.01947149
+0,G,77.32,"1 min, finaliza 3 min después",LAB026,77.31094
+15.55,G,78.04,"1 min, finaliza 3 min después",LAB026,74.88694
+39.55,G,72.46,"1 min, finaliza 3 min después",LAB026,69.17791
+46.55,G,67.53,"1 min, finaliza 3 min después",LAB026,64.72316
+63.55,G,51.48,"1 min, finaliza 3 min después",LAB026,54.52267
+69.55,G,44.03,"1 min, finaliza 3 min después",LAB026,48.91871
+88.3,G,25.7,"1 min, finaliza 3 min después",LAB026,27.86297
+159.8,G,-1.21,"1 min, finaliza 3 min después",LAB026,2.721038e-08
+207.55,G,-2.04,"1 min, finaliza 3 min después",LAB026,3.315246e-29
+0,GF,150.19,"1 min, finaliza 3 min después",LAB026,150.1764
+15.55,GF,148.98,"1 min, finaliza 3 min después",LAB026,146.4594
+39.55,GF,143.04,"1 min, finaliza 3 min después",LAB026,133.6471
+46.55,GF,137.3,"1 min, finaliza 3 min después",LAB026,129.0106
+63.55,GF,113.25,"1 min, finaliza 3 min después",LAB026,113.5276
+69.55,GF,101.86,"1 min, finaliza 3 min después",LAB026,104.4177
+88.3,GF,70.29,"1 min, finaliza 3 min después",LAB026,69.78331
+159.8,GF,3.08,"1 min, finaliza 3 min después",LAB026,1.697092
+207.55,GF,-1.11,"1 min, finaliza 3 min después",LAB026,0.01947149
+0,N,0.249,"1 min, finaliza 3 min después",LAB026,0.2489233
+15.55,N,0.255,"1 min, finaliza 3 min después",LAB026,0.2257973
+23.13333,N,0.242,"1 min, finaliza 3 min después",LAB026,0.2076207
+39.55,N,0.221,"1 min, finaliza 3 min después",LAB026,0.1685393
+46.55,N,0.19,"1 min, finaliza 3 min después",LAB026,0.1265106
+63.55,N,0.108,"1 min, finaliza 3 min después",LAB026,0.0426476
+69.55,N,0.069,"1 min, finaliza 3 min después",LAB026,0.001881158
+88.3,N,0.028,"1 min, finaliza 3 min después",LAB026,0
+89.71667,N,0.085,"1 min, finaliza 3 min después",LAB026,0.08506487
+159.8,N,0.032,"1 min, finaliza 3 min después",LAB026,9.238899e-68
+207.55,N,0.038,"1 min, finaliza 3 min después",LAB026,4.642368e-111
+0,X,0.1394,"1 min, finaliza 3 min después",LAB026,0.1398044
+15.55,X,0.5092056,"1 min, finaliza 3 min después",LAB026,0.2617854
+23.13333,X,0.3744823,"1 min, finaliza 3 min después",LAB026,0.3576604
+39.55,X,0.5495411,"1 min, finaliza 3 min después",LAB026,0.5280384
+46.55,X,0.6809414,"1 min, finaliza 3 min después",LAB026,0.7633295
+63.55,X,1.101381,"1 min, finaliza 3 min después",LAB026,1.270314
+69.55,X,1.347859,"1 min, finaliza 3 min después",LAB026,1.488864
+88.3,X,1.783287,"1 min, finaliza 3 min después",LAB026,1.56577
+159.8,X,1.23039,"1 min, finaliza 3 min después",LAB026,1.999475
+207.55,X,2.133524,"1 min, finaliza 3 min después",LAB026,1.862873
+0,F,72.6,"1 min, finaliza 3 min después",LAB027,72.59528
+15.55,F,71.79,"1 min, finaliza 3 min después",LAB027,71.06784
+39.55,F,66.72,"1 min, finaliza 3 min después",LAB027,61.96779
+46.55,F,66.04,"1 min, finaliza 3 min después",LAB027,61.96665
+63.55,F,58.66,"1 min, finaliza 3 min después",LAB027,55.05417
+69.55,F,53.95,"1 min, finaliza 3 min después",LAB027,51.17355
+88.3,F,37.99,"1 min, finaliza 3 min después",LAB027,29.36266
+159.8,F,-0.19,"1 min, finaliza 3 min después",LAB027,1.136125
+207.55,F,0.53,"1 min, finaliza 3 min después",LAB027,0.0169559
+0,G,75.58,"1 min, finaliza 3 min después",LAB027,75.57086
+15.55,G,78.05,"1 min, finaliza 3 min después",LAB027,72.87413
+39.55,G,68.95,"1 min, finaliza 3 min después",LAB027,67.64545
+46.55,G,64.31,"1 min, finaliza 3 min después",LAB027,62.47488
+63.55,G,44.18,"1 min, finaliza 3 min después",LAB027,48.88567
+69.55,G,36.7,"1 min, finaliza 3 min después",LAB027,42.78285
+88.3,G,17.42,"1 min, finaliza 3 min después",LAB027,9.388412
+159.8,G,-2.03,"1 min, finaliza 3 min después",LAB027,2.622806e-07
+207.55,G,-2.07,"1 min, finaliza 3 min después",LAB027,1.305724e-12
+0,GF,148.18,"1 min, finaliza 3 min después",LAB027,148.1661
+15.55,GF,149.84,"1 min, finaliza 3 min después",LAB027,143.942
+39.55,GF,135.67,"1 min, finaliza 3 min después",LAB027,129.6132
+46.55,GF,130.35,"1 min, finaliza 3 min después",LAB027,124.4415
+63.55,GF,102.84,"1 min, finaliza 3 min después",LAB027,103.9398
+69.55,GF,90.65,"1 min, finaliza 3 min después",LAB027,93.9564
+88.3,GF,55.41,"1 min, finaliza 3 min después",LAB027,38.75107
+159.8,GF,-2.22,"1 min, finaliza 3 min después",LAB027,1.136126
+207.55,GF,-1.54,"1 min, finaliza 3 min después",LAB027,0.0169559
+0,N,0.245,"1 min, finaliza 3 min después",LAB027,0.2449206
+15.55,N,0.253,"1 min, finaliza 3 min después",LAB027,0.215609
+23.13333,N,0.237,"1 min, finaliza 3 min después",LAB027,0.1909996
+39.55,N,0.203,"1 min, finaliza 3 min después",LAB027,0.1552909
+46.55,N,0.17,"1 min, finaliza 3 min después",LAB027,0.1026028
+63.55,N,0.076,"1 min, finaliza 3 min después",LAB027,0.0001613644
+69.55,N,0.055,"1 min, finaliza 3 min después",LAB027,6.212817e-09
+70.88333,N,0.123,"1 min, finaliza 3 min después",LAB027,0.08404892
+88.3,N,0.05,"1 min, finaliza 3 min después",LAB027,0
+159.8,N,0.042,"1 min, finaliza 3 min después",LAB027,6.485844e-84
+207.55,N,0.05,"1 min, finaliza 3 min después",LAB027,1.704618e-124
+0,X,0.1394,"1 min, finaliza 3 min después",LAB027,0.139819
+15.55,X,0.3537915,"1 min, finaliza 3 min después",LAB027,0.2944267
+23.13333,X,0.409031,"1 min, finaliza 3 min después",LAB027,0.4242317
+39.55,X,0.5565365,"1 min, finaliza 3 min después",LAB027,0.5504277
+46.55,X,0.7948685,"1 min, finaliza 3 min después",LAB027,0.8490493
+63.55,X,1.163588,"1 min, finaliza 3 min después",LAB027,1.442915
+69.55,X,1.255803,"1 min, finaliza 3 min después",LAB027,1.443103
+88.3,X,1.451706,"1 min, finaliza 3 min después",LAB027,2.238174
+159.8,X,0.8203642,"1 min, finaliza 3 min después",LAB027,1.801104
+207.55,X,0.5576158,"1 min, finaliza 3 min después",LAB027,1.658887
+0,F,75.83,"1 min, inicia 1 min tarde",LAB025,75.82544
+15.55,F,74.06,"1 min, inicia 1 min tarde",LAB025,74.69646
+39.55,F,74.24,"1 min, inicia 1 min tarde",LAB025,68.93146
+46.55,F,70.16,"1 min, inicia 1 min tarde",LAB025,66.90669
+63.55,F,70.12,"1 min, inicia 1 min tarde",LAB025,64.39237
+69.55,F,65.43,"1 min, inicia 1 min tarde",LAB025,63.58942
+88.3,F,59.85,"1 min, inicia 1 min tarde",LAB025,58.63082
+159.8,F,16.21,"1 min, inicia 1 min tarde",LAB025,12.54063
+207.55,F,6.68,"1 min, inicia 1 min tarde",LAB025,0.6994834
+0,G,77.5,"1 min, inicia 1 min tarde",LAB025,77.49097
+15.55,G,77.23,"1 min, inicia 1 min tarde",LAB025,75.27717
+39.55,G,75.54,"1 min, inicia 1 min tarde",LAB025,72.34832
+46.55,G,72.91,"1 min, inicia 1 min tarde",LAB025,72.43777
+63.55,G,65.64,"1 min, inicia 1 min tarde",LAB025,69.40894
+69.55,G,62.59,"1 min, inicia 1 min tarde",LAB025,65.27575
+88.3,G,47.96,"1 min, inicia 1 min tarde",LAB025,54.96823
+159.8,G,3.53,"1 min, inicia 1 min tarde",LAB025,0.004616452
+207.55,G,-1.53,"1 min, inicia 1 min tarde",LAB025,1.864509e-08
+0,GF,153.33,"1 min, inicia 1 min tarde",LAB025,153.3164
+15.55,GF,151.29,"1 min, inicia 1 min tarde",LAB025,149.9736
+39.55,GF,149.78,"1 min, inicia 1 min tarde",LAB025,141.2798
+46.55,GF,143.07,"1 min, inicia 1 min tarde",LAB025,139.3445
+63.55,GF,135.76,"1 min, inicia 1 min tarde",LAB025,133.8013
+69.55,GF,128.02,"1 min, inicia 1 min tarde",LAB025,128.8652
+88.3,GF,107.81,"1 min, inicia 1 min tarde",LAB025,113.599
+159.8,GF,19.74,"1 min, inicia 1 min tarde",LAB025,12.54525
+207.55,GF,5.15,"1 min, inicia 1 min tarde",LAB025,0.6994834
+0,N,0.252,"1 min, inicia 1 min tarde",LAB025,0.2519242
+15.55,N,0.257,"1 min, inicia 1 min tarde",LAB025,0.2331236
+23.13333,N,0.25,"1 min, inicia 1 min tarde",LAB025,0.2195158
+39.55,N,0.238,"1 min, inicia 1 min tarde",LAB025,0.2059977
+46.55,N,0.221,"1 min, inicia 1 min tarde",LAB025,0.2070212
+63.55,N,0.192,"1 min, inicia 1 min tarde",LAB025,0.1813632
+69.55,N,0.172,"1 min, inicia 1 min tarde",LAB025,0.1467951
+88.3,N,0.104,"1 min, inicia 1 min tarde",LAB025,0.06245936
+89.71667,N,0.157,"1 min, inicia 1 min tarde",LAB025,0.1466802
+159.8,N,0.039,"1 min, inicia 1 min tarde",LAB025,1.022698e-56
+207.55,N,0.045,"1 min, inicia 1 min tarde",LAB025,1.68887e-93
+0,X,0.1394,"1 min, inicia 1 min tarde",LAB025,0.1397996
+15.55,X,0.3731639,"1 min, inicia 1 min tarde",LAB025,0.2389658
+23.13333,X,0.3226465,"1 min, inicia 1 min tarde",LAB025,0.3107419
+39.55,X,0.3388288,"1 min, inicia 1 min tarde",LAB025,0.3226341
+46.55,X,0.5931979,"1 min, inicia 1 min tarde",LAB025,0.2922885
+63.55,X,0.4862952,"1 min, inicia 1 min tarde",LAB025,0.4148747
+69.55,X,0.8664454,"1 min, inicia 1 min tarde",LAB025,0.6097252
+88.3,X,1.658914,"1 min, inicia 1 min tarde",LAB025,1.073173
+159.8,X,1.124504,"1 min, inicia 1 min tarde",LAB025,1.736115
+207.55,X,0.8480707,"1 min, inicia 1 min tarde",LAB025,1.654313
+0,F,72.87,"1 min, inicia 1 min tarde",LAB026,72.86543
+15.55,F,70.94,"1 min, inicia 1 min tarde",LAB026,71.57243
+39.55,F,70.58,"1 min, inicia 1 min tarde",LAB026,64.52898
+46.55,F,69.77,"1 min, inicia 1 min tarde",LAB026,64.29855
+63.55,F,61.77,"1 min, inicia 1 min tarde",LAB026,58.99518
+69.55,F,57.83,"1 min, inicia 1 min tarde",LAB026,55.48526
+88.3,F,44.59,"1 min, inicia 1 min tarde",LAB026,41.90496
+159.8,F,4.29,"1 min, inicia 1 min tarde",LAB026,1.695906
+207.55,F,0.93,"1 min, inicia 1 min tarde",LAB026,0.01953012
+0,G,77.32,"1 min, inicia 1 min tarde",LAB026,77.31094
+15.55,G,78.04,"1 min, inicia 1 min tarde",LAB026,74.88694
+39.55,G,72.46,"1 min, inicia 1 min tarde",LAB026,69.12473
+46.55,G,67.53,"1 min, inicia 1 min tarde",LAB026,64.70594
+63.55,G,51.48,"1 min, inicia 1 min tarde",LAB026,54.51427
+69.55,G,44.03,"1 min, inicia 1 min tarde",LAB026,48.90006
+88.3,G,25.7,"1 min, inicia 1 min tarde",LAB026,27.84102
+159.8,G,-1.21,"1 min, inicia 1 min tarde",LAB026,2.713038e-08
+207.55,G,-2.04,"1 min, inicia 1 min tarde",LAB026,3.425995e-29
+0,GF,150.19,"1 min, inicia 1 min tarde",LAB026,150.1764
+15.55,GF,148.98,"1 min, inicia 1 min tarde",LAB026,146.4594
+39.55,GF,143.04,"1 min, inicia 1 min tarde",LAB026,133.6537
+46.55,GF,137.3,"1 min, inicia 1 min tarde",LAB026,129.0045
+63.55,GF,113.25,"1 min, inicia 1 min tarde",LAB026,113.5094
+69.55,GF,101.86,"1 min, inicia 1 min tarde",LAB026,104.3853
+88.3,GF,70.29,"1 min, inicia 1 min tarde",LAB026,69.74598
+159.8,GF,3.08,"1 min, inicia 1 min tarde",LAB026,1.695906
+207.55,GF,-1.11,"1 min, inicia 1 min tarde",LAB026,0.01953012
+0,N,0.249,"1 min, inicia 1 min tarde",LAB026,0.2489233
+15.55,N,0.255,"1 min, inicia 1 min tarde",LAB026,0.2257973
+23.13333,N,0.242,"1 min, inicia 1 min tarde",LAB026,0.2076207
+39.55,N,0.221,"1 min, inicia 1 min tarde",LAB026,0.1680385
+46.55,N,0.19,"1 min, inicia 1 min tarde",LAB026,0.126345
+63.55,N,0.108,"1 min, inicia 1 min tarde",LAB026,0.0426065
+69.55,N,0.069,"1 min, inicia 1 min tarde",LAB026,0.001859354
+88.3,N,0.028,"1 min, inicia 1 min tarde",LAB026,0
+89.71667,N,0.085,"1 min, inicia 1 min tarde",LAB026,0.08507495
+159.8,N,0.032,"1 min, inicia 1 min tarde",LAB026,9.129921e-68
+207.55,N,0.038,"1 min, inicia 1 min tarde",LAB026,4.890559e-111
+0,X,0.1394,"1 min, inicia 1 min tarde",LAB026,0.1398044
+15.55,X,0.5092056,"1 min, inicia 1 min tarde",LAB026,0.2617854
+23.13333,X,0.3744823,"1 min, inicia 1 min tarde",LAB026,0.3576604
+39.55,X,0.5495411,"1 min, inicia 1 min tarde",LAB026,0.5314426
+46.55,X,0.6809414,"1 min, inicia 1 min tarde",LAB026,0.7643764
+63.55,X,1.101381,"1 min, inicia 1 min tarde",LAB026,1.27102
+69.55,X,1.347859,"1 min, inicia 1 min tarde",LAB026,1.489919
+88.3,X,1.783287,"1 min, inicia 1 min tarde",LAB026,1.566497
+159.8,X,1.23039,"1 min, inicia 1 min tarde",LAB026,1.999644
+207.55,X,2.133524,"1 min, inicia 1 min tarde",LAB026,1.862555
+0,F,72.6,"1 min, inicia 1 min tarde",LAB027,72.59528
+15.55,F,71.79,"1 min, inicia 1 min tarde",LAB027,71.06784
+39.55,F,66.72,"1 min, inicia 1 min tarde",LAB027,62.00516
+46.55,F,66.04,"1 min, inicia 1 min tarde",LAB027,61.98908
+63.55,F,58.66,"1 min, inicia 1 min tarde",LAB027,55.02285
+69.55,F,53.95,"1 min, inicia 1 min tarde",LAB027,51.1786
+88.3,F,37.99,"1 min, inicia 1 min tarde",LAB027,29.34509
+159.8,F,-0.19,"1 min, inicia 1 min tarde",LAB027,1.135069
+207.55,F,0.53,"1 min, inicia 1 min tarde",LAB027,0.01696569
+0,G,75.58,"1 min, inicia 1 min tarde",LAB027,75.57086
+15.55,G,78.05,"1 min, inicia 1 min tarde",LAB027,72.87413
+39.55,G,68.95,"1 min, inicia 1 min tarde",LAB027,67.58746
+46.55,G,64.31,"1 min, inicia 1 min tarde",LAB027,62.4606
+63.55,G,44.18,"1 min, inicia 1 min tarde",LAB027,48.80545
+69.55,G,36.7,"1 min, inicia 1 min tarde",LAB027,42.79808
+88.3,G,17.42,"1 min, inicia 1 min tarde",LAB027,9.361264
+159.8,G,-2.03,"1 min, inicia 1 min tarde",LAB027,2.583739e-07
+207.55,G,-2.07,"1 min, inicia 1 min tarde",LAB027,1.287545e-12
+0,GF,148.18,"1 min, inicia 1 min tarde",LAB027,148.1661
+15.55,GF,149.84,"1 min, inicia 1 min tarde",LAB027,143.942
+39.55,GF,135.67,"1 min, inicia 1 min tarde",LAB027,129.5926
+46.55,GF,130.35,"1 min, inicia 1 min tarde",LAB027,124.4497
+63.55,GF,102.84,"1 min, inicia 1 min tarde",LAB027,103.8283
+69.55,GF,90.65,"1 min, inicia 1 min tarde",LAB027,93.97669
+88.3,GF,55.41,"1 min, inicia 1 min tarde",LAB027,38.70636
+159.8,GF,-2.22,"1 min, inicia 1 min tarde",LAB027,1.13507
+207.55,GF,-1.54,"1 min, inicia 1 min tarde",LAB027,0.01696569
+0,N,0.245,"1 min, inicia 1 min tarde",LAB027,0.2449206
+15.55,N,0.253,"1 min, inicia 1 min tarde",LAB027,0.215609
+23.13333,N,0.237,"1 min, inicia 1 min tarde",LAB027,0.1909996
+39.55,N,0.203,"1 min, inicia 1 min tarde",LAB027,0.1546577
+46.55,N,0.17,"1 min, inicia 1 min tarde",LAB027,0.1024925
+63.55,N,0.076,"1 min, inicia 1 min tarde",LAB027,0.0001420289
+69.55,N,0.055,"1 min, inicia 1 min tarde",LAB027,6.462726e-09
+70.88333,N,0.123,"1 min, inicia 1 min tarde",LAB027,0.08405813
+88.3,N,0.05,"1 min, inicia 1 min tarde",LAB027,0
+159.8,N,0.042,"1 min, inicia 1 min tarde",LAB027,6.484805e-84
+207.55,N,0.05,"1 min, inicia 1 min tarde",LAB027,1.639188e-124
+0,X,0.1394,"1 min, inicia 1 min tarde",LAB027,0.139819
+15.55,X,0.3537915,"1 min, inicia 1 min tarde",LAB027,0.2944267
+23.13333,X,0.409031,"1 min, inicia 1 min tarde",LAB027,0.4242317
+39.55,X,0.5565365,"1 min, inicia 1 min tarde",LAB027,0.5544821
+46.55,X,0.7948685,"1 min, inicia 1 min tarde",LAB027,0.8498786
+63.55,X,1.163588,"1 min, inicia 1 min tarde",LAB027,1.442974
+69.55,X,1.255803,"1 min, inicia 1 min tarde",LAB027,1.442711
+88.3,X,1.451706,"1 min, inicia 1 min tarde",LAB027,2.238937
+159.8,X,0.8203642,"1 min, inicia 1 min tarde",LAB027,1.801459
+207.55,X,0.5576158,"1 min, inicia 1 min tarde",LAB027,1.658964
+0,F,75.83,"1 min, solo muestreos",LAB025,75.82544
+15.55,F,74.06,"1 min, solo muestreos",LAB025,74.69646
+39.55,F,74.24,"1 min, solo muestreos",LAB025,68.9289
+46.55,F,70.16,"1 min, solo muestreos",LAB025,66.87659
+63.55,F,70.12,"1 min, solo muestreos",LAB025,64.41043
+69.55,F,65.43,"1 min, solo muestreos",LAB025,63.63798
+88.3,F,59.85,"1 min, solo muestreos",LAB025,58.73892
+159.8,F,16.21,"1 min, solo muestreos",LAB025,12.57798
+207.55,F,6.68,"1 min, solo muestreos",LAB025,0.6911838
+0,G,77.5,"1 min, solo muestreos",LAB025,77.49097
+15.55,G,77.23,"1 min, solo muestreos",LAB025,75.27717
+39.55,G,75.54,"1 min, solo muestreos",LAB025,72.35131
+46.55,G,72.91,"1 min, solo muestreos",LAB025,72.51781
+63.55,G,65.64,"1 min, solo muestreos",LAB025,69.52673
+69.55,G,62.59,"1 min, solo muestreos",LAB025,65.44777
+88.3,G,47.96,"1 min, solo muestreos",LAB025,55.21465
+159.8,G,3.53,"1 min, solo muestreos",LAB025,0.004307848
+207.55,G,-1.53,"1 min, solo muestreos",LAB025,1.674844e-08
+0,GF,153.33,"1 min, solo muestreos",LAB025,153.3164
+15.55,GF,151.29,"1 min, solo muestreos",LAB025,149.9736
+39.55,GF,149.78,"1 min, solo muestreos",LAB025,141.2802
+46.55,GF,143.07,"1 min, solo muestreos",LAB025,139.3944
+63.55,GF,135.76,"1 min, solo muestreos",LAB025,133.9372
+69.55,GF,128.02,"1 min, solo muestreos",LAB025,129.0857
+88.3,GF,107.81,"1 min, solo muestreos",LAB025,113.9536
+159.8,GF,19.74,"1 min, solo muestreos",LAB025,12.58229
+207.55,GF,5.15,"1 min, solo muestreos",LAB025,0.6911839
+0,N,0.252,"1 min, solo muestreos",LAB025,0.2519242
+15.55,N,0.257,"1 min, solo muestreos",LAB025,0.2331236
+23.13333,N,0.25,"1 min, solo muestreos",LAB025,0.2195158
+39.55,N,0.238,"1 min, solo muestreos",LAB025,0.2060233
+46.55,N,0.221,"1 min, solo muestreos",LAB025,0.2077405
+63.55,N,0.192,"1 min, solo muestreos",LAB025,0.1824275
+69.55,N,0.172,"1 min, solo muestreos",LAB025,0.1483617
+88.3,N,0.104,"1 min, solo muestreos",LAB025,0.06449677
+89.71667,N,0.157,"1 min, solo muestreos",LAB025,0.1494489
+159.8,N,0.039,"1 min, solo muestreos",LAB025,7.34192e-56
+207.55,N,0.045,"1 min, solo muestreos",LAB025,9.274636e-93
+0,X,0.1394,"1 min, solo muestreos",LAB025,0.1397996
+15.55,X,0.3731639,"1 min, solo muestreos",LAB025,0.2389658
+23.13333,X,0.3226465,"1 min, solo muestreos",LAB025,0.3107419
+39.55,X,0.3388288,"1 min, solo muestreos",LAB025,0.3224501
+46.55,X,0.5931979,"1 min, solo muestreos",LAB025,0.2875043
+63.55,X,0.4862952,"1 min, solo muestreos",LAB025,0.4085621
+69.55,X,0.8664454,"1 min, solo muestreos",LAB025,0.600535
+88.3,X,1.658914,"1 min, solo muestreos",LAB025,1.060818
+159.8,X,1.124504,"1 min, solo muestreos",LAB025,1.739737
+207.55,X,0.8480707,"1 min, solo muestreos",LAB025,1.659045
+0,F,72.87,"1 min, solo muestreos",LAB026,72.86543
+15.55,F,70.94,"1 min, solo muestreos",LAB026,71.57243
+39.55,F,70.58,"1 min, solo muestreos",LAB026,64.4692
+46.55,F,69.77,"1 min, solo muestreos",LAB026,64.28736
+63.55,F,61.77,"1 min, solo muestreos",LAB026,59.00522
+69.55,F,57.83,"1 min, solo muestreos",LAB026,55.49159
+88.3,F,44.59,"1 min, solo muestreos",LAB026,41.91559
+159.8,F,4.29,"1 min, solo muestreos",LAB026,1.695321
+207.55,F,0.93,"1 min, solo muestreos",LAB026,0.01945377
+0,G,77.32,"1 min, solo muestreos",LAB026,77.31094
+15.55,G,78.04,"1 min, solo muestreos",LAB026,74.88694
+39.55,G,72.46,"1 min, solo muestreos",LAB026,69.17791
+46.55,G,67.53,"1 min, solo muestreos",LAB026,64.72328
+63.55,G,51.48,"1 min, solo muestreos",LAB026,54.52313
+69.55,G,44.03,"1 min, solo muestreos",LAB026,48.89491
+88.3,G,25.7,"1 min, solo muestreos",LAB026,27.84588
+159.8,G,-1.21,"1 min, solo muestreos",LAB026,2.708254e-08
+207.55,G,-2.04,"1 min, solo muestreos",LAB026,3.235122e-29
+0,GF,150.19,"1 min, solo muestreos",LAB026,150.1764
+15.55,GF,148.98,"1 min, solo muestreos",LAB026,146.4594
+39.55,GF,143.04,"1 min, solo muestreos",LAB026,133.6471
+46.55,GF,137.3,"1 min, solo muestreos",LAB026,129.0106
+63.55,GF,113.25,"1 min, solo muestreos",LAB026,113.5284
+69.55,GF,101.86,"1 min, solo muestreos",LAB026,104.3865
+88.3,GF,70.29,"1 min, solo muestreos",LAB026,69.76147
+159.8,GF,3.08,"1 min, solo muestreos",LAB026,1.695321
+207.55,GF,-1.11,"1 min, solo muestreos",LAB026,0.01945377
+0,N,0.249,"1 min, solo muestreos",LAB026,0.2489233
+15.55,N,0.255,"1 min, solo muestreos",LAB026,0.2257973
+23.13333,N,0.242,"1 min, solo muestreos",LAB026,0.2076207
+39.55,N,0.221,"1 min, solo muestreos",LAB026,0.1685393
+46.55,N,0.19,"1 min, solo muestreos",LAB026,0.1265118
+63.55,N,0.108,"1 min, solo muestreos",LAB026,0.04266053
+69.55,N,0.069,"1 min, solo muestreos",LAB026,0.001841646
+88.3,N,0.028,"1 min, solo muestreos",LAB026,0
+89.71667,N,0.085,"1 min, solo muestreos",LAB026,0.08506169
+159.8,N,0.032,"1 min, solo muestreos",LAB026,9.184279e-68
+207.55,N,0.038,"1 min, solo muestreos",LAB026,4.723148e-111
+0,X,0.1394,"1 min, solo muestreos",LAB026,0.1398044
+15.55,X,0.5092056,"1 min, solo muestreos",LAB026,0.2617854
+23.13333,X,0.3744823,"1 min, solo muestreos",LAB026,0.3576604
+39.55,X,0.5495411,"1 min, solo muestreos",LAB026,0.5280384
+46.55,X,0.6809414,"1 min, solo muestreos",LAB026,0.7633219
+63.55,X,1.101381,"1 min, solo muestreos",LAB026,1.270291
+69.55,X,1.347859,"1 min, solo muestreos",LAB026,1.489695
+88.3,X,1.783287,"1 min, solo muestreos",LAB026,1.5661
+159.8,X,1.23039,"1 min, solo muestreos",LAB026,1.999812
+207.55,X,2.133524,"1 min, solo muestreos",LAB026,1.863081
+0,F,72.6,"1 min, solo muestreos",LAB027,72.59528
+15.55,F,71.79,"1 min, solo muestreos",LAB027,71.06784
+39.55,F,66.72,"1 min, solo muestreos",LAB027,61.97728
+46.55,F,66.04,"1 min, solo muestreos",LAB027,61.96847
+63.55,F,58.66,"1 min, solo muestreos",LAB027,55.05177
+69.55,F,53.95,"1 min, solo muestreos",LAB027,51.18469
+88.3,F,37.99,"1 min, solo muestreos",LAB027,29.32035
+159.8,F,-0.19,"1 min, solo muestreos",LAB027,1.132552
+207.55,F,0.53,"1 min, solo muestreos",LAB027,0.01685993
+0,G,75.58,"1 min, solo muestreos",LAB027,75.57086
+15.55,G,78.05,"1 min, solo muestreos",LAB027,72.87413
+39.55,G,68.95,"1 min, solo muestreos",LAB027,67.63073
+46.55,G,64.31,"1 min, solo muestreos",LAB027,62.46938
+63.55,G,44.18,"1 min, solo muestreos",LAB027,48.87852
+69.55,G,36.7,"1 min, solo muestreos",LAB027,42.81198
+88.3,G,17.42,"1 min, solo muestreos",LAB027,9.323407
+159.8,G,-2.03,"1 min, solo muestreos",LAB027,2.515373e-07
+207.55,G,-2.07,"1 min, solo muestreos",LAB027,1.244078e-12
+0,GF,148.18,"1 min, solo muestreos",LAB027,148.1661
+15.55,GF,149.84,"1 min, solo muestreos",LAB027,143.942
+39.55,GF,135.67,"1 min, solo muestreos",LAB027,129.608
+46.55,GF,130.35,"1 min, solo muestreos",LAB027,124.4379
+63.55,GF,102.84,"1 min, solo muestreos",LAB027,103.9303
+69.55,GF,90.65,"1 min, solo muestreos",LAB027,93.99667
+88.3,GF,55.41,"1 min, solo muestreos",LAB027,38.64375
+159.8,GF,-2.22,"1 min, solo muestreos",LAB027,1.132553
+207.55,GF,-1.54,"1 min, solo muestreos",LAB027,0.01685993
+0,N,0.245,"1 min, solo muestreos",LAB027,0.2449206
+15.55,N,0.253,"1 min, solo muestreos",LAB027,0.215609
+23.13333,N,0.237,"1 min, solo muestreos",LAB027,0.1909996
+39.55,N,0.203,"1 min, solo muestreos",LAB027,0.1551301
+46.55,N,0.17,"1 min, solo muestreos",LAB027,0.1025419
+63.55,N,0.076,"1 min, solo muestreos",LAB027,0.0001595689
+69.55,N,0.055,"1 min, solo muestreos",LAB027,6.622233e-09
+70.88333,N,0.123,"1 min, solo muestreos",LAB027,0.08405262
+88.3,N,0.05,"1 min, solo muestreos",LAB027,0
+159.8,N,0.042,"1 min, solo muestreos",LAB027,5.553091e-84
+207.55,N,0.05,"1 min, solo muestreos",LAB027,1.382299e-124
+0,X,0.1394,"1 min, solo muestreos",LAB027,0.139819
+15.55,X,0.3537915,"1 min, solo muestreos",LAB027,0.2944267
+23.13333,X,0.409031,"1 min, solo muestreos",LAB027,0.4242317
+39.55,X,0.5565365,"1 min, solo muestreos",LAB027,0.5514571
+46.55,X,0.7948685,"1 min, solo muestreos",LAB027,0.8494177
+63.55,X,1.163588,"1 min, solo muestreos",LAB027,1.442704
+69.55,X,1.255803,"1 min, solo muestreos",LAB027,1.442839
+88.3,X,1.451706,"1 min, solo muestreos",LAB027,2.241144
+159.8,X,0.8203642,"1 min, solo muestreos",LAB027,1.802392
+207.55,X,0.5576158,"1 min, solo muestreos",LAB027,1.659875
+0,F,75.83,A: sin exclusión,LAB025,75.82544
+15.55,F,74.06,A: sin exclusión,LAB025,74.69646
+39.55,F,74.24,A: sin exclusión,LAB025,68.93146
+46.55,F,70.16,A: sin exclusión,LAB025,66.95316
+63.55,F,70.12,A: sin exclusión,LAB025,64.3707
+69.55,F,65.43,A: sin exclusión,LAB025,63.53719
+88.3,F,59.85,A: sin exclusión,LAB025,58.49623
+159.8,F,16.21,A: sin exclusión,LAB025,12.54137
+207.55,F,6.68,A: sin exclusión,LAB025,0.7059284
+0,G,77.5,A: sin exclusión,LAB025,77.49097
+15.55,G,77.23,A: sin exclusión,LAB025,75.27717
+39.55,G,75.54,A: sin exclusión,LAB025,72.34832
+46.55,G,72.91,A: sin exclusión,LAB025,72.31286
+63.55,G,65.64,A: sin exclusión,LAB025,69.28313
+69.55,G,62.59,A: sin exclusión,LAB025,65.05473
+88.3,G,47.96,A: sin exclusión,LAB025,54.66306
+159.8,G,3.53,A: sin exclusión,LAB025,0.004632283
+207.55,G,-1.53,A: sin exclusión,LAB025,1.920528e-08
+0,GF,153.33,A: sin exclusión,LAB025,153.3164
+15.55,GF,151.29,A: sin exclusión,LAB025,149.9736
+39.55,GF,149.78,A: sin exclusión,LAB025,141.2798
+46.55,GF,143.07,A: sin exclusión,LAB025,139.266
+63.55,GF,135.76,A: sin exclusión,LAB025,133.6538
+69.55,GF,128.02,A: sin exclusión,LAB025,128.5919
+88.3,GF,107.81,A: sin exclusión,LAB025,113.1593
+159.8,GF,19.74,A: sin exclusión,LAB025,12.546
+207.55,GF,5.15,A: sin exclusión,LAB025,0.7059284
+0,N,0.252,A: sin exclusión,LAB025,0.2519242
+15.55,N,0.257,A: sin exclusión,LAB025,0.2331236
+23.13333,N,0.25,A: sin exclusión,LAB025,0.2195158
+39.55,N,0.238,A: sin exclusión,LAB025,0.2059977
+46.55,N,0.221,A: sin exclusión,LAB025,0.2058953
+63.55,N,0.192,A: sin exclusión,LAB025,0.1802283
+69.55,N,0.172,A: sin exclusión,LAB025,0.1448117
+88.3,N,0.104,A: sin exclusión,LAB025,0.05992861
+89.71667,N,0.157,A: sin exclusión,LAB025,0.145736
+159.8,N,0.039,A: sin exclusión,LAB025,7.845549e-57
+207.55,N,0.045,A: sin exclusión,LAB025,1.492442e-93
+0,X,0.1394,A: sin exclusión,LAB025,0.1397996
+15.55,X,0.3731639,A: sin exclusión,LAB025,0.2389658
+23.13333,X,0.3226465,A: sin exclusión,LAB025,0.3107419
+39.55,X,0.3388288,A: sin exclusión,LAB025,0.3226341
+46.55,X,0.5931979,A: sin exclusión,LAB025,0.2997771
+63.55,X,0.4862952,A: sin exclusión,LAB025,0.4215904
+69.55,X,0.8664454,A: sin exclusión,LAB025,0.6213738
+88.3,X,1.658914,A: sin exclusión,LAB025,1.088472
+159.8,X,1.124504,A: sin exclusión,LAB025,1.73263
+207.55,X,0.8480707,A: sin exclusión,LAB025,1.651204
+0,F,72.87,A: sin exclusión,LAB026,72.86543
+15.55,F,70.94,A: sin exclusión,LAB026,71.57243
+39.55,F,70.58,A: sin exclusión,LAB026,64.5953
+46.55,F,69.77,A: sin exclusión,LAB026,64.307
+63.55,F,61.77,A: sin exclusión,LAB026,58.98253
+69.55,F,57.83,A: sin exclusión,LAB026,55.48382
+88.3,F,44.59,A: sin exclusión,LAB026,41.89018
+159.8,F,4.29,A: sin exclusión,LAB026,1.690499
+207.55,F,0.93,A: sin exclusión,LAB026,0.01952175
+0,G,77.32,A: sin exclusión,LAB026,77.31094
+15.55,G,78.04,A: sin exclusión,LAB026,74.88694
+39.55,G,72.46,A: sin exclusión,LAB026,69.06573
+46.55,G,67.53,A: sin exclusión,LAB026,64.687
+63.55,G,51.48,A: sin exclusión,LAB026,54.50185
+69.55,G,44.03,A: sin exclusión,LAB026,48.92607
+88.3,G,25.7,A: sin exclusión,LAB026,27.85058
+159.8,G,-1.21,A: sin exclusión,LAB026,2.672554e-08
+207.55,G,-2.04,A: sin exclusión,LAB026,3.32116e-29
+0,GF,150.19,A: sin exclusión,LAB026,150.1764
+15.55,GF,148.98,A: sin exclusión,LAB026,146.4594
+39.55,GF,143.04,A: sin exclusión,LAB026,133.661
+46.55,GF,137.3,A: sin exclusión,LAB026,128.994
+63.55,GF,113.25,A: sin exclusión,LAB026,113.4844
+69.55,GF,101.86,A: sin exclusión,LAB026,104.4099
+88.3,GF,70.29,A: sin exclusión,LAB026,69.74077
+159.8,GF,3.08,A: sin exclusión,LAB026,1.690499
+207.55,GF,-1.11,A: sin exclusión,LAB026,0.01952175
+0,N,0.249,A: sin exclusión,LAB026,0.2489233
+15.55,N,0.255,A: sin exclusión,LAB026,0.2257973
+23.13333,N,0.242,A: sin exclusión,LAB026,0.2076207
+39.55,N,0.221,A: sin exclusión,LAB026,0.1674831
+46.55,N,0.19,A: sin exclusión,LAB026,0.1261556
+63.55,N,0.108,A: sin exclusión,LAB026,0.0424708
+69.55,N,0.069,A: sin exclusión,LAB026,0.001892572
+88.3,N,0.028,A: sin exclusión,LAB026,0
+89.71667,N,0.085,A: sin exclusión,LAB026,0.08506546
+159.8,N,0.032,A: sin exclusión,LAB026,8.790641e-68
+207.55,N,0.038,A: sin exclusión,LAB026,4.586788e-111
+0,X,0.1394,A: sin exclusión,LAB026,0.1398044
+15.55,X,0.5092056,A: sin exclusión,LAB026,0.2617854
+23.13333,X,0.3744823,A: sin exclusión,LAB026,0.3576604
+39.55,X,0.5495411,A: sin exclusión,LAB026,0.5352184
+46.55,X,0.6809414,A: sin exclusión,LAB026,0.7655577
+63.55,X,1.101381,A: sin exclusión,LAB026,1.271952
+69.55,X,1.347859,A: sin exclusión,LAB026,1.48913
+88.3,X,1.783287,A: sin exclusión,LAB026,1.566854
+159.8,X,1.23039,A: sin exclusión,LAB026,2.000443
+207.55,X,2.133524,A: sin exclusión,LAB026,1.862732
+0,F,72.6,A: sin exclusión,LAB027,72.59528
+15.55,F,71.79,A: sin exclusión,LAB027,71.06784
+39.55,F,66.72,A: sin exclusión,LAB027,62.06249
+46.55,F,66.04,A: sin exclusión,LAB027,62.03879
+63.55,F,58.66,A: sin exclusión,LAB027,54.97835
+69.55,F,53.95,A: sin exclusión,LAB027,51.1599
+88.3,F,37.99,A: sin exclusión,LAB027,29.3085
+159.8,F,-0.19,A: sin exclusión,LAB027,1.129409
+207.55,F,0.53,A: sin exclusión,LAB027,0.01685438
+0,G,75.58,A: sin exclusión,LAB027,75.57086
+15.55,G,78.05,A: sin exclusión,LAB027,72.87413
+39.55,G,68.95,A: sin exclusión,LAB027,67.49849
+46.55,G,64.31,A: sin exclusión,LAB027,62.4427
+63.55,G,44.18,A: sin exclusión,LAB027,48.69147
+69.55,G,36.7,A: sin exclusión,LAB027,42.75353
+88.3,G,17.42,A: sin exclusión,LAB027,9.252309
+159.8,G,-2.03,A: sin exclusión,LAB027,2.439021e-07
+207.55,G,-2.07,A: sin exclusión,LAB027,1.206299e-12
+0,GF,148.18,A: sin exclusión,LAB027,148.1661
+15.55,GF,149.84,A: sin exclusión,LAB027,143.942
+39.55,GF,135.67,A: sin exclusión,LAB027,129.561
+46.55,GF,130.35,A: sin exclusión,LAB027,124.4815
+63.55,GF,102.84,A: sin exclusión,LAB027,103.6698
+69.55,GF,90.65,A: sin exclusión,LAB027,93.91343
+88.3,GF,55.41,A: sin exclusión,LAB027,38.56081
+159.8,GF,-2.22,A: sin exclusión,LAB027,1.129409
+207.55,GF,-1.54,A: sin exclusión,LAB027,0.01685438
+0,N,0.245,A: sin exclusión,LAB027,0.2449206
+15.55,N,0.253,A: sin exclusión,LAB027,0.215609
+23.13333,N,0.237,A: sin exclusión,LAB027,0.1909996
+39.55,N,0.203,A: sin exclusión,LAB027,0.1536861
+46.55,N,0.17,A: sin exclusión,LAB027,0.1024145
+63.55,N,0.076,A: sin exclusión,LAB027,0.0001154751
+69.55,N,0.055,A: sin exclusión,LAB027,5.895658e-09
+70.88333,N,0.123,A: sin exclusión,LAB027,0.08405602
+88.3,N,0.05,A: sin exclusión,LAB027,0
+159.8,N,0.042,A: sin exclusión,LAB027,5.380082e-84
+207.55,N,0.05,A: sin exclusión,LAB027,1.289739e-124
+0,X,0.1394,A: sin exclusión,LAB027,0.139819
+15.55,X,0.3537915,A: sin exclusión,LAB027,0.2944267
+23.13333,X,0.409031,A: sin exclusión,LAB027,0.4242317
+39.55,X,0.5565365,A: sin exclusión,LAB027,0.5607034
+46.55,X,0.7948685,A: sin exclusión,LAB027,0.8507618
+63.55,X,1.163588,A: sin exclusión,LAB027,1.443056
+69.55,X,1.255803,A: sin exclusión,LAB027,1.4424
+88.3,X,1.451706,A: sin exclusión,LAB027,2.242667
+159.8,X,0.8203642,A: sin exclusión,LAB027,1.803362
+207.55,X,0.5576158,A: sin exclusión,LAB027,1.660258
+0,F,75.83,Recuperación 0 min,LAB025,75.82544
+15.55,F,74.06,Recuperación 0 min,LAB025,74.69646
+39.55,F,74.24,Recuperación 0 min,LAB025,68.9289
+46.55,F,70.16,Recuperación 0 min,LAB025,66.8746
+63.55,F,70.12,Recuperación 0 min,LAB025,64.41157
+69.55,F,65.43,Recuperación 0 min,LAB025,63.64306
+88.3,F,59.85,Recuperación 0 min,LAB025,58.74164
+159.8,F,16.21,Recuperación 0 min,LAB025,12.57049
+207.55,F,6.68,Recuperación 0 min,LAB025,0.6930407
+0,G,77.5,Recuperación 0 min,LAB025,77.49097
+15.55,G,77.23,Recuperación 0 min,LAB025,75.27717
+39.55,G,75.54,Recuperación 0 min,LAB025,72.35131
+46.55,G,72.91,Recuperación 0 min,LAB025,72.52306
+63.55,G,65.64,Recuperación 0 min,LAB025,69.53418
+69.55,G,62.59,Recuperación 0 min,LAB025,65.45153
+88.3,G,47.96,Recuperación 0 min,LAB025,55.2218
+159.8,G,3.53,Recuperación 0 min,LAB025,0.004348611
+207.55,G,-1.53,Recuperación 0 min,LAB025,1.701298e-08
+0,GF,153.33,Recuperación 0 min,LAB025,153.3164
+15.55,GF,151.29,Recuperación 0 min,LAB025,149.9736
+39.55,GF,149.78,Recuperación 0 min,LAB025,141.2802
+46.55,GF,143.07,Recuperación 0 min,LAB025,139.3977
+63.55,GF,135.76,Recuperación 0 min,LAB025,133.9457
+69.55,GF,128.02,Recuperación 0 min,LAB025,129.0946
+88.3,GF,107.81,Recuperación 0 min,LAB025,113.9634
+159.8,GF,19.74,Recuperación 0 min,LAB025,12.57483
+207.55,GF,5.15,Recuperación 0 min,LAB025,0.6930407
+0,N,0.252,Recuperación 0 min,LAB025,0.2519242
+15.55,N,0.257,Recuperación 0 min,LAB025,0.2331236
+23.13333,N,0.25,Recuperación 0 min,LAB025,0.2195158
+39.55,N,0.238,Recuperación 0 min,LAB025,0.2060233
+46.55,N,0.221,Recuperación 0 min,LAB025,0.2077876
+63.55,N,0.192,Recuperación 0 min,LAB025,0.1824949
+69.55,N,0.172,Recuperación 0 min,LAB025,0.1484059
+88.3,N,0.104,Recuperación 0 min,LAB025,0.06453302
+89.71667,N,0.157,Recuperación 0 min,LAB025,0.1491171
+159.8,N,0.039,Recuperación 0 min,LAB025,5.657646e-56
+207.55,N,0.045,Recuperación 0 min,LAB025,7.473918e-93
+0,X,0.1394,Recuperación 0 min,LAB025,0.1397996
+15.55,X,0.3731639,Recuperación 0 min,LAB025,0.2389658
+23.13333,X,0.3226465,Recuperación 0 min,LAB025,0.3107419
+39.55,X,0.3388288,Recuperación 0 min,LAB025,0.3224501
+46.55,X,0.5931979,Recuperación 0 min,LAB025,0.287191
+63.55,X,0.4862952,Recuperación 0 min,LAB025,0.4081631
+69.55,X,0.8664454,Recuperación 0 min,LAB025,0.6002845
+88.3,X,1.658914,Recuperación 0 min,LAB025,1.060483
+159.8,X,1.124504,Recuperación 0 min,LAB025,1.739327
+207.55,X,0.8480707,Recuperación 0 min,LAB025,1.658301
+0,F,72.87,Recuperación 0 min,LAB026,72.86543
+15.55,F,70.94,Recuperación 0 min,LAB026,71.57243
+39.55,F,70.58,Recuperación 0 min,LAB026,64.47001
+46.55,F,69.77,Recuperación 0 min,LAB026,64.28712
+63.55,F,61.77,Recuperación 0 min,LAB026,59.00501
+69.55,F,57.83,Recuperación 0 min,LAB026,55.48422
+88.3,F,44.59,Recuperación 0 min,LAB026,41.89225
+159.8,F,4.29,Recuperación 0 min,LAB026,1.692485
+207.55,F,0.93,Recuperación 0 min,LAB026,0.01941983
+0,G,77.32,Recuperación 0 min,LAB026,77.31094
+15.55,G,78.04,Recuperación 0 min,LAB026,74.88694
+39.55,G,72.46,Recuperación 0 min,LAB026,69.17719
+46.55,G,67.53,Recuperación 0 min,LAB026,64.72375
+63.55,G,51.48,Recuperación 0 min,LAB026,54.52267
+69.55,G,44.03,Recuperación 0 min,LAB026,48.87238
+88.3,G,25.7,Recuperación 0 min,LAB026,27.81838
+159.8,G,-1.21,Recuperación 0 min,LAB026,2.674834e-08
+207.55,G,-2.04,Recuperación 0 min,LAB026,3.082363e-29
+0,GF,150.19,Recuperación 0 min,LAB026,150.1764
+15.55,GF,148.98,Recuperación 0 min,LAB026,146.4594
+39.55,GF,143.04,Recuperación 0 min,LAB026,133.6472
+46.55,GF,137.3,Recuperación 0 min,LAB026,129.0109
+63.55,GF,113.25,Recuperación 0 min,LAB026,113.5277
+69.55,GF,101.86,Recuperación 0 min,LAB026,104.3566
+88.3,GF,70.29,Recuperación 0 min,LAB026,69.71063
+159.8,GF,3.08,Recuperación 0 min,LAB026,1.692485
+207.55,GF,-1.11,Recuperación 0 min,LAB026,0.01941983
+0,N,0.249,Recuperación 0 min,LAB026,0.2489233
+15.55,N,0.255,Recuperación 0 min,LAB026,0.2257973
+23.13333,N,0.242,Recuperación 0 min,LAB026,0.2076207
+39.55,N,0.221,Recuperación 0 min,LAB026,0.1685325
+46.55,N,0.19,Recuperación 0 min,LAB026,0.1265164
+63.55,N,0.108,Recuperación 0 min,LAB026,0.04264146
+69.55,N,0.069,Recuperación 0 min,LAB026,0.001795115
+88.3,N,0.028,Recuperación 0 min,LAB026,0
+89.71667,N,0.085,Recuperación 0 min,LAB026,0.08506766
+159.8,N,0.032,Recuperación 0 min,LAB026,9.177124e-68
+207.55,N,0.038,Recuperación 0 min,LAB026,4.70845e-111
+0,X,0.1394,Recuperación 0 min,LAB026,0.1398044
+15.55,X,0.5092056,Recuperación 0 min,LAB026,0.2617854
+23.13333,X,0.3744823,Recuperación 0 min,LAB026,0.3576604
+39.55,X,0.5495411,Recuperación 0 min,LAB026,0.5280849
+46.55,X,0.6809414,Recuperación 0 min,LAB026,0.763293
+63.55,X,1.101381,Recuperación 0 min,LAB026,1.270303
+69.55,X,1.347859,Recuperación 0 min,LAB026,1.490309
+88.3,X,1.783287,Recuperación 0 min,LAB026,1.567341
+159.8,X,1.23039,Recuperación 0 min,LAB026,2.000279
+207.55,X,2.133524,Recuperación 0 min,LAB026,1.863315
+0,F,72.6,Recuperación 0 min,LAB027,72.59528
+15.55,F,71.79,Recuperación 0 min,LAB027,71.06784
+39.55,F,66.72,Recuperación 0 min,LAB027,61.97972
+46.55,F,66.04,Recuperación 0 min,LAB027,61.97951
+63.55,F,58.66,Recuperación 0 min,LAB027,55.05705
+69.55,F,53.95,Recuperación 0 min,LAB027,51.18711
+88.3,F,37.99,Recuperación 0 min,LAB027,29.32785
+159.8,F,-0.19,Recuperación 0 min,LAB027,1.133481
+207.55,F,0.53,Recuperación 0 min,LAB027,0.01689759
+0,G,75.58,Recuperación 0 min,LAB027,75.57086
+15.55,G,78.05,Recuperación 0 min,LAB027,72.87413
+39.55,G,68.95,Recuperación 0 min,LAB027,67.62694
+46.55,G,64.31,Recuperación 0 min,LAB027,62.46979
+63.55,G,44.18,Recuperación 0 min,LAB027,48.88957
+69.55,G,36.7,Recuperación 0 min,LAB027,42.81493
+88.3,G,17.42,Recuperación 0 min,LAB027,9.338942
+159.8,G,-2.03,Recuperación 0 min,LAB027,2.543365e-07
+207.55,G,-2.07,Recuperación 0 min,LAB027,1.261575e-12
+0,GF,148.18,Recuperación 0 min,LAB027,148.1661
+15.55,GF,149.84,Recuperación 0 min,LAB027,143.942
+39.55,GF,135.67,Recuperación 0 min,LAB027,129.6067
+46.55,GF,130.35,Recuperación 0 min,LAB027,124.4493
+63.55,GF,102.84,Recuperación 0 min,LAB027,103.9466
+69.55,GF,90.65,Recuperación 0 min,LAB027,94.00203
+88.3,GF,55.41,Recuperación 0 min,LAB027,38.6668
+159.8,GF,-2.22,Recuperación 0 min,LAB027,1.133481
+207.55,GF,-1.54,Recuperación 0 min,LAB027,0.01689759
+0,N,0.245,Recuperación 0 min,LAB027,0.2449206
+15.55,N,0.253,Recuperación 0 min,LAB027,0.215609
+23.13333,N,0.237,Recuperación 0 min,LAB027,0.1909996
+39.55,N,0.203,Recuperación 0 min,LAB027,0.1550888
+46.55,N,0.17,Recuperación 0 min,LAB027,0.1025763
+63.55,N,0.076,Recuperación 0 min,LAB027,0.0001620412
+69.55,N,0.055,Recuperación 0 min,LAB027,6.705646e-09
+70.88333,N,0.123,Recuperación 0 min,LAB027,0.08405898
+88.3,N,0.05,Recuperación 0 min,LAB027,0
+159.8,N,0.042,Recuperación 0 min,LAB027,5.691761e-84
+207.55,N,0.05,Recuperación 0 min,LAB027,1.462782e-124
+0,X,0.1394,Recuperación 0 min,LAB027,0.139819
+15.55,X,0.3537915,Recuperación 0 min,LAB027,0.2944267
+23.13333,X,0.409031,Recuperación 0 min,LAB027,0.4242317
+39.55,X,0.5565365,Recuperación 0 min,LAB027,0.5517221
+46.55,X,0.7948685,Recuperación 0 min,LAB027,0.8493091
+63.55,X,1.163588,Recuperación 0 min,LAB027,1.442378
+69.55,X,1.255803,Recuperación 0 min,LAB027,1.442579
+88.3,X,1.451706,Recuperación 0 min,LAB027,2.240209
+159.8,X,0.8203642,Recuperación 0 min,LAB027,1.801994
+207.55,X,0.5576158,Recuperación 0 min,LAB027,1.65951
+0,F,75.83,Recuperación 1 min,LAB025,75.82544
+15.55,F,74.06,Recuperación 1 min,LAB025,74.69646
+39.55,F,74.24,Recuperación 1 min,LAB025,68.9289
+46.55,F,70.16,Recuperación 1 min,LAB025,66.87659
+63.55,F,70.12,Recuperación 1 min,LAB025,64.41043
+69.55,F,65.43,Recuperación 1 min,LAB025,63.63798
+88.3,F,59.85,Recuperación 1 min,LAB025,58.73892
+159.8,F,16.21,Recuperación 1 min,LAB025,12.56341
+207.55,F,6.68,Recuperación 1 min,LAB025,0.6922437
+0,G,77.5,Recuperación 1 min,LAB025,77.49097
+15.55,G,77.23,Recuperación 1 min,LAB025,75.27717
+39.55,G,75.54,Recuperación 1 min,LAB025,72.35131
+46.55,G,72.91,Recuperación 1 min,LAB025,72.51781
+63.55,G,65.64,Recuperación 1 min,LAB025,69.52673
+69.55,G,62.59,Recuperación 1 min,LAB025,65.44777
+88.3,G,47.96,Recuperación 1 min,LAB025,55.21465
+159.8,G,3.53,Recuperación 1 min,LAB025,0.004396358
+207.55,G,-1.53,Recuperación 1 min,LAB025,1.717669e-08
+0,GF,153.33,Recuperación 1 min,LAB025,153.3164
+15.55,GF,151.29,Recuperación 1 min,LAB025,149.9736
+39.55,GF,149.78,Recuperación 1 min,LAB025,141.2802
+46.55,GF,143.07,Recuperación 1 min,LAB025,139.3944
+63.55,GF,135.76,Recuperación 1 min,LAB025,133.9372
+69.55,GF,128.02,Recuperación 1 min,LAB025,129.0857
+88.3,GF,107.81,Recuperación 1 min,LAB025,113.9536
+159.8,GF,19.74,Recuperación 1 min,LAB025,12.5678
+207.55,GF,5.15,Recuperación 1 min,LAB025,0.6922437
+0,N,0.252,Recuperación 1 min,LAB025,0.2519242
+15.55,N,0.257,Recuperación 1 min,LAB025,0.2331236
+23.13333,N,0.25,Recuperación 1 min,LAB025,0.2195158
+39.55,N,0.238,Recuperación 1 min,LAB025,0.2060233
+46.55,N,0.221,Recuperación 1 min,LAB025,0.2077405
+63.55,N,0.192,Recuperación 1 min,LAB025,0.1824275
+69.55,N,0.172,Recuperación 1 min,LAB025,0.1483617
+88.3,N,0.104,Recuperación 1 min,LAB025,0.06449677
+89.71667,N,0.157,Recuperación 1 min,LAB025,0.1487271
+159.8,N,0.039,Recuperación 1 min,LAB025,4.366505e-56
+207.55,N,0.045,Recuperación 1 min,LAB025,5.574644e-93
+0,X,0.1394,Recuperación 1 min,LAB025,0.1397996
+15.55,X,0.3731639,Recuperación 1 min,LAB025,0.2389658
+23.13333,X,0.3226465,Recuperación 1 min,LAB025,0.3107419
+39.55,X,0.3388288,Recuperación 1 min,LAB025,0.3224501
+46.55,X,0.5931979,Recuperación 1 min,LAB025,0.2875043
+63.55,X,0.4862952,Recuperación 1 min,LAB025,0.4085621
+69.55,X,0.8664454,Recuperación 1 min,LAB025,0.600535
+88.3,X,1.658914,Recuperación 1 min,LAB025,1.060818
+159.8,X,1.124504,Recuperación 1 min,LAB025,1.739527
+207.55,X,0.8480707,Recuperación 1 min,LAB025,1.658419
+0,F,72.87,Recuperación 1 min,LAB026,72.86543
+15.55,F,70.94,Recuperación 1 min,LAB026,71.57243
+39.55,F,70.58,Recuperación 1 min,LAB026,64.4692
+46.55,F,69.77,Recuperación 1 min,LAB026,64.28736
+63.55,F,61.77,Recuperación 1 min,LAB026,59.00522
+69.55,F,57.83,Recuperación 1 min,LAB026,55.49159
+88.3,F,44.59,Recuperación 1 min,LAB026,41.91559
+159.8,F,4.29,Recuperación 1 min,LAB026,1.696476
+207.55,F,0.93,Recuperación 1 min,LAB026,0.01948726
+0,G,77.32,Recuperación 1 min,LAB026,77.31094
+15.55,G,78.04,Recuperación 1 min,LAB026,74.88694
+39.55,G,72.46,Recuperación 1 min,LAB026,69.17791
+46.55,G,67.53,Recuperación 1 min,LAB026,64.72328
+63.55,G,51.48,Recuperación 1 min,LAB026,54.52313
+69.55,G,44.03,Recuperación 1 min,LAB026,48.89491
+88.3,G,25.7,Recuperación 1 min,LAB026,27.84588
+159.8,G,-1.21,Recuperación 1 min,LAB026,2.714451e-08
+207.55,G,-2.04,Recuperación 1 min,LAB026,3.326508e-29
+0,GF,150.19,Recuperación 1 min,LAB026,150.1764
+15.55,GF,148.98,Recuperación 1 min,LAB026,146.4594
+39.55,GF,143.04,Recuperación 1 min,LAB026,133.6471
+46.55,GF,137.3,Recuperación 1 min,LAB026,129.0106
+63.55,GF,113.25,Recuperación 1 min,LAB026,113.5284
+69.55,GF,101.86,Recuperación 1 min,LAB026,104.3865
+88.3,GF,70.29,Recuperación 1 min,LAB026,69.76147
+159.8,GF,3.08,Recuperación 1 min,LAB026,1.696476
+207.55,GF,-1.11,Recuperación 1 min,LAB026,0.01948726
+0,N,0.249,Recuperación 1 min,LAB026,0.2489233
+15.55,N,0.255,Recuperación 1 min,LAB026,0.2257973
+23.13333,N,0.242,Recuperación 1 min,LAB026,0.2076207
+39.55,N,0.221,Recuperación 1 min,LAB026,0.1685393
+46.55,N,0.19,Recuperación 1 min,LAB026,0.1265118
+63.55,N,0.108,Recuperación 1 min,LAB026,0.04266053
+69.55,N,0.069,Recuperación 1 min,LAB026,0.001841646
+88.3,N,0.028,Recuperación 1 min,LAB026,0
+89.71667,N,0.085,Recuperación 1 min,LAB026,0.08507124
+159.8,N,0.032,Recuperación 1 min,LAB026,8.664379e-68
+207.55,N,0.038,Recuperación 1 min,LAB026,4.596453e-111
+0,X,0.1394,Recuperación 1 min,LAB026,0.1398044
+15.55,X,0.5092056,Recuperación 1 min,LAB026,0.2617854
+23.13333,X,0.3744823,Recuperación 1 min,LAB026,0.3576604
+39.55,X,0.5495411,Recuperación 1 min,LAB026,0.5280384
+46.55,X,0.6809414,Recuperación 1 min,LAB026,0.7633219
+63.55,X,1.101381,Recuperación 1 min,LAB026,1.270291
+69.55,X,1.347859,Recuperación 1 min,LAB026,1.489695
+88.3,X,1.783287,Recuperación 1 min,LAB026,1.5661
+159.8,X,1.23039,Recuperación 1 min,LAB026,1.999619
+207.55,X,2.133524,Recuperación 1 min,LAB026,1.862834
+0,F,72.6,Recuperación 1 min,LAB027,72.59528
+15.55,F,71.79,Recuperación 1 min,LAB027,71.06784
+39.55,F,66.72,Recuperación 1 min,LAB027,61.97728
+46.55,F,66.04,Recuperación 1 min,LAB027,61.96847
+63.55,F,58.66,Recuperación 1 min,LAB027,55.05177
+69.55,F,53.95,Recuperación 1 min,LAB027,51.18469
+88.3,F,37.99,Recuperación 1 min,LAB027,29.34023
+159.8,F,-0.19,Recuperación 1 min,LAB027,1.135406
+207.55,F,0.53,Recuperación 1 min,LAB027,0.01695177
+0,G,75.58,Recuperación 1 min,LAB027,75.57086
+15.55,G,78.05,Recuperación 1 min,LAB027,72.87413
+39.55,G,68.95,Recuperación 1 min,LAB027,67.63073
+46.55,G,64.31,Recuperación 1 min,LAB027,62.46938
+63.55,G,44.18,Recuperación 1 min,LAB027,48.87852
+69.55,G,36.7,Recuperación 1 min,LAB027,42.81198
+88.3,G,17.42,Recuperación 1 min,LAB027,9.366186
+159.8,G,-2.03,Recuperación 1 min,LAB027,2.576951e-07
+207.55,G,-2.07,Recuperación 1 min,LAB027,1.282599e-12
+0,GF,148.18,Recuperación 1 min,LAB027,148.1661
+15.55,GF,149.84,Recuperación 1 min,LAB027,143.942
+39.55,GF,135.67,Recuperación 1 min,LAB027,129.608
+46.55,GF,130.35,Recuperación 1 min,LAB027,124.4379
+63.55,GF,102.84,Recuperación 1 min,LAB027,103.9303
+69.55,GF,90.65,Recuperación 1 min,LAB027,93.99667
+88.3,GF,55.41,Recuperación 1 min,LAB027,38.70642
+159.8,GF,-2.22,Recuperación 1 min,LAB027,1.135406
+207.55,GF,-1.54,Recuperación 1 min,LAB027,0.01695177
+0,N,0.245,Recuperación 1 min,LAB027,0.2449206
+15.55,N,0.253,Recuperación 1 min,LAB027,0.215609
+23.13333,N,0.237,Recuperación 1 min,LAB027,0.1909996
+39.55,N,0.203,Recuperación 1 min,LAB027,0.1551301
+46.55,N,0.17,Recuperación 1 min,LAB027,0.1025419
+63.55,N,0.076,Recuperación 1 min,LAB027,0.0001595689
+69.55,N,0.055,Recuperación 1 min,LAB027,6.622233e-09
+70.88333,N,0.123,Recuperación 1 min,LAB027,0.08405702
+88.3,N,0.05,Recuperación 1 min,LAB027,0
+159.8,N,0.042,Recuperación 1 min,LAB027,6.055564e-84
+207.55,N,0.05,Recuperación 1 min,LAB027,1.578984e-124
+0,X,0.1394,Recuperación 1 min,LAB027,0.139819
+15.55,X,0.3537915,Recuperación 1 min,LAB027,0.2944267
+23.13333,X,0.409031,Recuperación 1 min,LAB027,0.4242317
+39.55,X,0.5565365,Recuperación 1 min,LAB027,0.5514571
+46.55,X,0.7948685,Recuperación 1 min,LAB027,0.8494177
+63.55,X,1.163588,Recuperación 1 min,LAB027,1.442704
+69.55,X,1.255803,Recuperación 1 min,LAB027,1.442839
+88.3,X,1.451706,Recuperación 1 min,LAB027,2.239206
+159.8,X,0.8203642,Recuperación 1 min,LAB027,1.801471
+207.55,X,0.5576158,Recuperación 1 min,LAB027,1.659064
+0,F,75.83,Recuperación 2 min,LAB025,75.82544
+15.55,F,74.06,Recuperación 2 min,LAB025,74.69646
+39.55,F,74.24,Recuperación 2 min,LAB025,68.9289
+46.55,F,70.16,Recuperación 2 min,LAB025,66.87803
+63.55,F,70.12,Recuperación 2 min,LAB025,64.40996
+69.55,F,65.43,Recuperación 2 min,LAB025,63.63554
+88.3,F,59.85,Recuperación 2 min,LAB025,58.73872
+159.8,F,16.21,Recuperación 2 min,LAB025,12.56033
+207.55,F,6.68,Recuperación 2 min,LAB025,0.6918721
+0,G,77.5,Recuperación 2 min,LAB025,77.49097
+15.55,G,77.23,Recuperación 2 min,LAB025,75.27717
+39.55,G,75.54,Recuperación 2 min,LAB025,72.35131
+46.55,G,72.91,Recuperación 2 min,LAB025,72.514
+63.55,G,65.64,Recuperación 2 min,LAB025,69.52434
+69.55,G,62.59,Recuperación 2 min,LAB025,65.4479
+88.3,G,47.96,Recuperación 2 min,LAB025,55.21373
+159.8,G,3.53,Recuperación 2 min,LAB025,0.00441838
+207.55,G,-1.53,Recuperación 2 min,LAB025,1.724047e-08
+0,GF,153.33,Recuperación 2 min,LAB025,153.3164
+15.55,GF,151.29,Recuperación 2 min,LAB025,149.9736
+39.55,GF,149.78,Recuperación 2 min,LAB025,141.2802
+46.55,GF,143.07,Recuperación 2 min,LAB025,139.392
+63.55,GF,135.76,Recuperación 2 min,LAB025,133.9343
+69.55,GF,128.02,Recuperación 2 min,LAB025,129.0834
+88.3,GF,107.81,Recuperación 2 min,LAB025,113.9524
+159.8,GF,19.74,Recuperación 2 min,LAB025,12.56475
+207.55,GF,5.15,Recuperación 2 min,LAB025,0.6918721
+0,N,0.252,Recuperación 2 min,LAB025,0.2519242
+15.55,N,0.257,Recuperación 2 min,LAB025,0.2331236
+23.13333,N,0.25,Recuperación 2 min,LAB025,0.2195158
+39.55,N,0.238,Recuperación 2 min,LAB025,0.2060233
+46.55,N,0.221,Recuperación 2 min,LAB025,0.2077063
+63.55,N,0.192,Recuperación 2 min,LAB025,0.1824064
+69.55,N,0.172,Recuperación 2 min,LAB025,0.148357
+88.3,N,0.104,Recuperación 2 min,LAB025,0.06450356
+89.71667,N,0.157,Recuperación 2 min,LAB025,0.1485295
+159.8,N,0.039,Recuperación 2 min,LAB025,3.950992e-56
+207.55,N,0.045,Recuperación 2 min,LAB025,5.072339e-93
+0,X,0.1394,Recuperación 2 min,LAB025,0.1397996
+15.55,X,0.3731639,Recuperación 2 min,LAB025,0.2389658
+23.13333,X,0.3226465,Recuperación 2 min,LAB025,0.3107419
+39.55,X,0.3388288,Recuperación 2 min,LAB025,0.3224501
+46.55,X,0.5931979,Recuperación 2 min,LAB025,0.2877318
+63.55,X,0.4862952,Recuperación 2 min,LAB025,0.4086872
+69.55,X,0.8664454,Recuperación 2 min,LAB025,0.6005579
+88.3,X,1.658914,Recuperación 2 min,LAB025,1.06085
+159.8,X,1.124504,Recuperación 2 min,LAB025,1.739747
+207.55,X,0.8480707,Recuperación 2 min,LAB025,1.658562
+0,F,72.87,Recuperación 2 min,LAB026,72.86543
+15.55,F,70.94,Recuperación 2 min,LAB026,71.57243
+39.55,F,70.58,Recuperación 2 min,LAB026,64.4692
+46.55,F,69.77,Recuperación 2 min,LAB026,64.28747
+63.55,F,61.77,Recuperación 2 min,LAB026,59.00513
+69.55,F,57.83,Recuperación 2 min,LAB026,55.49592
+88.3,F,44.59,Recuperación 2 min,LAB026,41.92584
+159.8,F,4.29,Recuperación 2 min,LAB026,1.698004
+207.55,F,0.93,Recuperación 2 min,LAB026,0.01951008
+0,G,77.32,Recuperación 2 min,LAB026,77.31094
+15.55,G,78.04,Recuperación 2 min,LAB026,74.88694
+39.55,G,72.46,Recuperación 2 min,LAB026,69.17791
+46.55,G,67.53,Recuperación 2 min,LAB026,64.72305
+63.55,G,51.48,Recuperación 2 min,LAB026,54.52302
+69.55,G,44.03,Recuperación 2 min,LAB026,48.90855
+88.3,G,25.7,Recuperación 2 min,LAB026,27.86066
+159.8,G,-1.21,Recuperación 2 min,LAB026,2.731676e-08
+207.55,G,-2.04,Recuperación 2 min,LAB026,3.424422e-29
+0,GF,150.19,Recuperación 2 min,LAB026,150.1764
+15.55,GF,148.98,Recuperación 2 min,LAB026,146.4594
+39.55,GF,143.04,Recuperación 2 min,LAB026,133.6471
+46.55,GF,137.3,Recuperación 2 min,LAB026,129.0105
+63.55,GF,113.25,Recuperación 2 min,LAB026,113.5282
+69.55,GF,101.86,Recuperación 2 min,LAB026,104.4045
+88.3,GF,70.29,Recuperación 2 min,LAB026,69.7865
+159.8,GF,3.08,Recuperación 2 min,LAB026,1.698004
+207.55,GF,-1.11,Recuperación 2 min,LAB026,0.01951008
+0,N,0.249,Recuperación 2 min,LAB026,0.2489233
+15.55,N,0.255,Recuperación 2 min,LAB026,0.2257973
+23.13333,N,0.242,Recuperación 2 min,LAB026,0.2076207
+39.55,N,0.221,Recuperación 2 min,LAB026,0.1685393
+46.55,N,0.19,Recuperación 2 min,LAB026,0.1265095
+63.55,N,0.108,Recuperación 2 min,LAB026,0.04266138
+69.55,N,0.069,Recuperación 2 min,LAB026,0.001867086
+88.3,N,0.028,Recuperación 2 min,LAB026,0
+89.71667,N,0.085,Recuperación 2 min,LAB026,0.08507104
+159.8,N,0.032,Recuperación 2 min,LAB026,9.513763e-68
+207.55,N,0.038,Recuperación 2 min,LAB026,4.945714e-111
+0,X,0.1394,Recuperación 2 min,LAB026,0.1398044
+15.55,X,0.5092056,Recuperación 2 min,LAB026,0.2617854
+23.13333,X,0.3744823,Recuperación 2 min,LAB026,0.3576604
+39.55,X,0.5495411,Recuperación 2 min,LAB026,0.5280384
+46.55,X,0.6809414,Recuperación 2 min,LAB026,0.7633358
+63.55,X,1.101381,Recuperación 2 min,LAB026,1.2703
+69.55,X,1.347859,Recuperación 2 min,LAB026,1.489269
+88.3,X,1.783287,Recuperación 2 min,LAB026,1.56553
+159.8,X,1.23039,Recuperación 2 min,LAB026,1.999358
+207.55,X,2.133524,Recuperación 2 min,LAB026,1.862664
+0,F,72.6,Recuperación 2 min,LAB027,72.59528
+15.55,F,71.79,Recuperación 2 min,LAB027,71.06784
+39.55,F,66.72,Recuperación 2 min,LAB027,61.97126
+46.55,F,66.04,Recuperación 2 min,LAB027,61.96776
+63.55,F,58.66,Recuperación 2 min,LAB027,55.05275
+69.55,F,53.95,Recuperación 2 min,LAB027,51.18297
+88.3,F,37.99,Recuperación 2 min,LAB027,29.34345
+159.8,F,-0.19,Recuperación 2 min,LAB027,1.135276
+207.55,F,0.53,Recuperación 2 min,LAB027,0.01694252
+0,G,75.58,Recuperación 2 min,LAB027,75.57086
+15.55,G,78.05,Recuperación 2 min,LAB027,72.87413
+39.55,G,68.95,Recuperación 2 min,LAB027,67.64007
+46.55,G,64.31,Recuperación 2 min,LAB027,62.47183
+63.55,G,44.18,Recuperación 2 min,LAB027,48.88103
+69.55,G,36.7,Recuperación 2 min,LAB027,42.80742
+88.3,G,17.42,Recuperación 2 min,LAB027,9.36901
+159.8,G,-2.03,Recuperación 2 min,LAB027,2.584815e-07
+207.55,G,-2.07,Recuperación 2 min,LAB027,1.285769e-12
+0,GF,148.18,Recuperación 2 min,LAB027,148.1661
+15.55,GF,149.84,Recuperación 2 min,LAB027,143.942
+39.55,GF,135.67,Recuperación 2 min,LAB027,129.6113
+46.55,GF,130.35,Recuperación 2 min,LAB027,124.4396
+63.55,GF,102.84,Recuperación 2 min,LAB027,103.9338
+69.55,GF,90.65,Recuperación 2 min,LAB027,93.99039
+88.3,GF,55.41,Recuperación 2 min,LAB027,38.71246
+159.8,GF,-2.22,Recuperación 2 min,LAB027,1.135276
+207.55,GF,-1.54,Recuperación 2 min,LAB027,0.01694252
+0,N,0.245,Recuperación 2 min,LAB027,0.2449206
+15.55,N,0.253,Recuperación 2 min,LAB027,0.215609
+23.13333,N,0.237,Recuperación 2 min,LAB027,0.1909996
+39.55,N,0.203,Recuperación 2 min,LAB027,0.1552321
+46.55,N,0.17,Recuperación 2 min,LAB027,0.1025691
+63.55,N,0.076,Recuperación 2 min,LAB027,0.0001602149
+69.55,N,0.055,Recuperación 2 min,LAB027,6.553348e-09
+70.88333,N,0.123,Recuperación 2 min,LAB027,0.08405538
+88.3,N,0.05,Recuperación 2 min,LAB027,0
+159.8,N,0.042,Recuperación 2 min,LAB027,6.32809e-84
+207.55,N,0.05,Recuperación 2 min,LAB027,1.641587e-124
+0,X,0.1394,Recuperación 2 min,LAB027,0.139819
+15.55,X,0.3537915,Recuperación 2 min,LAB027,0.2944267
+23.13333,X,0.409031,Recuperación 2 min,LAB027,0.4242317
+39.55,X,0.5565365,Recuperación 2 min,LAB027,0.5508039
+46.55,X,0.7948685,Recuperación 2 min,LAB027,0.8492533
+63.55,X,1.163588,Recuperación 2 min,LAB027,1.442774
+69.55,X,1.255803,Recuperación 2 min,LAB027,1.442922
+88.3,X,1.451706,Recuperación 2 min,LAB027,2.239136
+159.8,X,0.8203642,Recuperación 2 min,LAB027,1.801458
+207.55,X,0.5576158,Recuperación 2 min,LAB027,1.659096

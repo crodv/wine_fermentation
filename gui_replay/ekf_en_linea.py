@@ -93,6 +93,7 @@ class EKFEnLinea:
         self._co2 = [np.zeros(0), np.zeros(0)]                  # h, g/(L·h)
         self._temp = [np.zeros(0), np.zeros(0)]                 # s, °C
         self._ultima_temperatura = None
+        self.detalle_ventana = {}                               # columnas extra del diagnóstico
         for t, dosis in info.get("pulsos", ()):
             self.agregar_pulso(t, dosis)
 
@@ -166,6 +167,9 @@ class EKFEnLinea:
         puntos = np.unique(np.r_[pasos, list(self.pulsos), round(fin, 10)])
         return puntos[(puntos > self.t) & (puntos <= round(fin, 10))]
 
+    def _antes_de_corregir(self):
+        """Gancho para variantes experimentales (`ekf_intervenciones.py`)."""
+
     def _cerrar(self, fin):
         reloj = time.perf_counter()
         a, c = self.ajustes, self.ajustes.config
@@ -183,6 +187,7 @@ class EKFEnLinea:
             libre = self.prediccion.propagar(self.z_modelo, self.t, t)
             self.z_modelo, self.emision_modelo = libre[:-1], self.emision_modelo + libre[-1]
             if t == malla[-1]:
+                self._antes_de_corregir()
                 medicion = SimpleNamespace(flujo=flujo, valida=valida, asimilable=asimilable)
                 fila = ekf.corregir_co2(self.ventana, medicion, fin, self.inicio, a.gas, c)
                 self.ventana.abrir(self.ventana.z, self.ventana.P)
@@ -200,7 +205,7 @@ class EKFEnLinea:
             tabla[f"{s}_sin_ekf"] = modelo_solo[s]
         tabla["GF_sin_ekf"] = modelo_solo.G + modelo_solo.F
         tabla["temperatura"] = np.interp(malla, tiempos, temperaturas)
-        fila.update(lecturas=lecturas, segundos_calculo=time.perf_counter() - reloj)
+        fila.update(lecturas=lecturas, **self.detalle_ventana, segundos_calculo=time.perf_counter() - reloj)
         return dict(estados=tabla, ventana=fila)
 
 
@@ -208,14 +213,21 @@ class EKFEnLinea:
 # Un proceso por fermentador
 # ---------------------------------------------------------------------------
 
-def _trabajar(entrada, salida, fermentador, info, carpeta_configs, parametros):
+def _trabajar(entrada, salida, fermentador, info, carpeta_configs, parametros, muestreo):
     try:
-        filtro = EKFEnLinea(info, cargar_ajustes(carpeta_configs, parametros))
+        ajustes = cargar_ajustes(carpeta_configs, parametros)
+        if muestreo is None:
+            filtro = EKFEnLinea(info, ajustes)
+        else:
+            from ekf_muestreos import EKFConMuestreos
+            filtro = EKFConMuestreos(info, ajustes, muestreo)
         salida.put((fermentador, "listo", None))
         while True:
             m = entrada.get()
             if m is None:
                 return
+            for tipo, segundo in m["eventos"]:
+                filtro.agregar_evento(tipo, segundo)
             filtro.agregar_co2(*m["co2"])
             filtro.agregar_temperatura(*m["temperatura"])
             for resultado in filtro.avanzar(m["t_h"]):
@@ -227,9 +239,13 @@ def _trabajar(entrada, salida, fermentador, info, carpeta_configs, parametros):
 
 
 class GestorEKF:
-    """Lanza los procesos, les envía lecturas y reúne los resultados."""
+    """Lanza los procesos, les envía lecturas y reúne los resultados.
 
-    def __init__(self, lotes, carpeta_configs, parametros, ventana_h=0.5):
+    `muestreo` (`muestreos.AjustesMuestreo`) activa la variante que excluye el CO₂
+    de los muestreos; `None` es el EKF original.
+    """
+
+    def __init__(self, lotes, carpeta_configs, parametros, ventana_h=0.5, muestreo=None):
         ctx = multiprocessing.get_context("spawn")
         self.lotes, self.ventana_h = lotes, ventana_h
         self.salida = ctx.Queue()
@@ -241,18 +257,20 @@ class GestorEKF:
             self.entradas[f] = ctx.Queue()
             self.procesos[f] = ctx.Process(
                 target=_trabajar, daemon=True, name=f"EKF-{f}",
-                args=(self.entradas[f], self.salida, f, info, str(carpeta_configs), parametros))
+                args=(self.entradas[f], self.salida, f, info, str(carpeta_configs), parametros, muestreo))
             self.procesos[f].start()
 
     def _cierres(self, fermentador, t_h):
         hasta = min(t_h, float(self.lotes[fermentador]["horizonte_h"]))
         return max(0, int(np.floor(hasta / self.ventana_h + 1e-9)))
 
-    def enviar(self, fermentador, t_h, co2, temperatura):
-        """`co2` y `temperatura`: pares (segundos desde la inoculación, valores)."""
+    def enviar(self, fermentador, t_h, co2, temperatura, eventos=()):
+        """`co2` y `temperatura`: pares (segundos desde la inoculación, valores).
+        `eventos`: pulsaciones del botón ya ocurridas, ("inicio" o "fin", segundo)."""
         cierres = self._cierres(fermentador, t_h)
-        if len(co2[0]) or len(temperatura[0]) or cierres > self.enviadas[fermentador]:
-            self.entradas[fermentador].put(dict(t_h=t_h, co2=co2, temperatura=temperatura))
+        if len(co2[0]) or len(temperatura[0]) or len(eventos) or cierres > self.enviadas[fermentador]:
+            self.entradas[fermentador].put(dict(t_h=t_h, co2=co2, temperatura=temperatura,
+                                                eventos=list(eventos)))
             self.enviadas[fermentador] = cierres
 
     def recoger(self):

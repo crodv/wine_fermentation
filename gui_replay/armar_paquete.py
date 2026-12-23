@@ -23,9 +23,11 @@ sys.path.insert(0, str(RAIZ / "src"))
 
 GUI = RAIZ / "references/codigo_GUI/GUI_Final_corrected.py"
 CODIGO = ["iniciar_replay.py", "panel_replay.py", "ventana_ekf.py", "ekf_en_linea.py", "replay.py",
+          "ekf_intervenciones.py", "ekf_muestreos.py", "muestreos.py", "muestreo.json", "ventana_intervenciones.py",
           "CLAUDE.md", "requirements.txt"]
-MODULOS = ["__init__.py", "modelo.py", "gas.py", "ekf.py", "datos.py"]
+MODULOS = ["__init__.py", "modelo.py", "gas.py", "ekf.py", "datos.py", "intervenciones.py"]
 CONFIGS = ["ekf.json", "datos_validacion.json", "co2_instrument.json"]
+DETECCION = "experimentales/intervenciones_co2.json"      # parámetros para buscar las perturbaciones
 
 
 def lotes_replay():
@@ -51,6 +53,19 @@ def lotes_replay():
     return parametros, dict(sorted(lotes.items()))
 
 
+def muestreos_simulados(**cambios):
+    """Pulsaciones simuladas de los muestreos y nutriciones históricos (`simular_muestreos.py`)."""
+    import simular_muestreos
+    from fermentacion import perturbaciones_co2 as pert
+    from fermentacion.datos import cargar_config
+
+    co2 = pert.leer_co2(RAIZ, cargar_config(RAIZ, "datos_lab025_027.json"))
+    deteccion = cargar_config(RAIZ, DETECCION)["deteccion"]
+    episodios = pert.caracterizar(co2, pert.eventos_registrados(RAIZ), deteccion)
+    simulacion = json.loads((AQUI / "muestreo.json").read_text(encoding="utf-8"))["simulacion"]
+    return simular_muestreos.tabla_eventos(co2, episodios, {**simulacion, **cambios}, deteccion)
+
+
 def version():
     try:
         return subprocess.run(["git", "--no-optional-locks", "rev-parse", "--short", "HEAD"], cwd=RAIZ,
@@ -72,6 +87,7 @@ def main():
         shutil.copy2(RAIZ / "src/fermentacion" / n, destino / "fermentacion" / n)
     for n in [*CONFIGS, parametros.name]:
         shutil.copy2(RAIZ / "configs" / n, destino / "configs" / n)
+    muestreos_simulados().to_csv(destino / "datos/muestreos_simulados.csv", index=False)
     respaldos = RAIZ / "data/original/natural/lab025_027/backups_mas_tiempo"
     for n in ("backup_global_co2.csv", "backup_global_temperatura.csv"):
         shutil.copy2(respaldos / n, destino / "datos" / n)
