@@ -1,0 +1,7 @@
+{
+  "descripcion": "Ajustes propios del replay con mediana causal. El resto (química, gas, R, P0, D_theta, ventanas) se lee sin cambios desde configs/ del repositorio.",
+  "tratamiento_co2": "experimentales/mediana_media_co2.json",
+  "_tratamiento_co2": "De ese archivo se usan mediana_min (20) y reiniciar_hueco_min (2), igual que en notebooks/EKF/ekf_mediana_co2_en_linea.source.ipynb. El bloque de 30 min es ventana_h de configs/ekf.json.",
+  "k_Q": 17.32963394470172,
+  "_origen_k_Q": "Resintonizado con la mediana causal: NIS medio = 1,001 en LAB019–021, R sin cambios (notebooks/EKF/ekf_k_q_mediana_en_linea.source.ipynb). Todavía no está adoptado en configs/ekf.json, que conserva 11,535. Con null se usa ese valor original, útil para separar el efecto de la mediana del efecto de k_Q."
+}
