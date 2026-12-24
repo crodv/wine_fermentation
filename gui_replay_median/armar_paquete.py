@@ -23,8 +23,8 @@ NOMBRE = AQUI.name
 sys.path[:0] = [str(RAIZ / "src"), str(AQUI)]
 
 GUI = RAIZ / "references/codigo_GUI/GUI_Final_corrected.py"
-CODIGO = ["iniciar_replay.py", "panel_replay.py", "dialogo_fermentacion.py", "ventana_ekf.py", "ventana_co2.py",
-          "operacion.py", "respaldos.py", "gestor_ekf.py", "ekf_mediana.py", "ekf_en_linea.py", "replay.py",
+CODIGO = ["iniciar_replay.py", "panel_replay.py", "dialogo_fermentacion.py", "dialogo_volumen.py", "ventana_ekf.py",
+          "operacion.py", "balance.py", "respaldos.py", "gestor_ekf.py", "ekf_mediana.py", "ekf_en_linea.py", "replay.py",
           "CLAUDE.md", "requirements.txt"]
 MODULOS = ["__init__.py", "modelo.py", "gas.py", "ekf.py", "datos.py", "datos_lab025_027.py", "replay_mediana.py"]
 CONFIGS = ["ekf.json", "datos_validacion.json", "co2_instrument.json", "experimentales/mediana_media_co2.json"]
@@ -78,6 +78,8 @@ def main():
     for sub in ("fermentacion", "configs/experimentales", "datos"):     # `salidas/` se conserva
         shutil.rmtree(destino / sub.split("/")[0], ignore_errors=True)
         (destino / sub).mkdir(parents=True)
+    for viejo in destino.glob("*.py"):
+        viejo.unlink()
     for n in CODIGO:
         shutil.copy2(AQUI / n, destino / n)
     shutil.copy2(GUI, destino / GUI.name)
@@ -85,7 +87,8 @@ def main():
         shutil.copy2(RAIZ / "src/fermentacion" / n, destino / "fermentacion" / n)
     for n in [*CONFIGS, parametros.name]:
         shutil.copy2(RAIZ / "configs" / n, destino / "configs" / n)
-    shutil.copy2(AQUI / "configs/ekf_mediana.json", destino / "configs/ekf_mediana.json")
+    for n in ("ekf_mediana.json", "nutricion.json"):
+        shutil.copy2(AQUI / "configs" / n, destino / "configs" / n)
     for n in RESPALDOS:
         shutil.copy2(carpeta_respaldos() / n, destino / "datos" / n)
     contenido = dict(_origen=f"Generado por {NOMBRE}/armar_paquete.py; no editar a mano.",

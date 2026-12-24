@@ -3,15 +3,17 @@
 En la carpeta de la sesión quedan:
 
 - `Backup/backup_global_ekf.csv`: una fila por cierre de 30 min.
-- `Backup/backup_global_eventos.csv`: inicios, nutriciones, fallas, recuperaciones.
-- `Backup/estados/<fermentador>_<lote>_<corrida>.json`: configuración y estado
-  completo del EKF de cada fermentación.
+- `Backup/backup_global_eventos.csv`: inicios, extracciones, nutriciones, fallas,
+  recuperaciones.
+- `Backup/estados/<fermentador>_<lote>_<corrida>.json`: configuración, volumen,
+  extracciones, nutriciones y estado completo del EKF de cada fermentación.
 - `sesion.json`: hora simulada y velocidad del replay.
 
 En cada cierre se escribe primero el CSV y después el estado. Si el programa se
 corta entre ambos, al recuperar se repite ese cierre, sale el mismo resultado y la
-fila no se vuelve a escribir, porque su clave ya existe. Las horas de los
-registros son siempre las del reloj simulado.
+fila no se vuelve a escribir, porque su clave ya existe. Una extracción se guarda
+en el archivo de estado en el momento de confirmarla, sin esperar el cierre. Las
+horas de los registros son siempre las del reloj simulado.
 """
 from __future__ import annotations
 
@@ -22,13 +24,16 @@ import re
 import time
 from pathlib import Path
 
+VERSION = 2                 # formato de los archivos; las sesiones de otra versión no se recuperan
 ESTADOS = ("X", "N", "G", "F", "E", "Cd", "ln_g", "GF")
 COLUMNAS_EKF = ["timestamp", "fermentador", "lote", "corrida", "cierre", "t_h",
                 *ESTADOS, "ganancia", *(f"sd_{s}" for s in ESTADOS),
                 "co2_medido", "co2_predicho", "co2_sin_ekf", "innovacion", "S", "NIS",
-                "valida", "asimilada", "asimilacion", "lecturas", "temperatura",
+                "valida", "asimilada", "asimilacion", "lecturas", "temperatura", "volumen_L",
                 *(f"{s}_sin_ekf" for s in ("X", "N", "G", "F", "E", "GF"))]
-COLUMNAS_EVENTOS = ["timestamp", "fermentador", "lote", "corrida", "t_h", "evento", "detalle"]
+VOLUMEN = ["numero", "volumen_antes_L", "volumen_despues_L", "retirado_mL", "anadido_mL",
+           "modalidad", "fda_g", "sfx_g", "n_g"]         # solo en extracciones y nutriciones
+COLUMNAS_EVENTOS = ["timestamp", "fermentador", "lote", "corrida", "t_h", "evento", "detalle", *VOLUMEN]
 ENTERAS = {"corrida", "cierre", "valida", "asimilada", "lecturas"}
 TEXTO = {"timestamp", "fermentador", "lote", "asimilacion"}
 
@@ -134,7 +139,7 @@ class Respaldos:
         self._bloqueo = _tomar_bloqueo(self.carpeta)
         self.ekf = TablaCSV(self.carpeta / "Backup/backup_global_ekf.csv", COLUMNAS_EKF, ("corrida", "cierre"))
         self.eventos = TablaCSV(self.carpeta / "Backup/backup_global_eventos.csv", COLUMNAS_EVENTOS,
-                                ("timestamp", "corrida", "evento", "detalle"))
+                                ("timestamp", "corrida", "evento", "detalle", "numero"))
 
     def cerrar(self):
         self._bloqueo.close()
@@ -179,7 +184,8 @@ def sesion_recuperable(salidas):
             _tomar_bloqueo(ruta.parent).close()
         except SesionEnUso:                 # abierta ahora en otra ventana
             continue
-        abiertas = [d for d in leer_estados(ruta.parent) if d["situacion"] != "finalizada"]
+        abiertas = [d for d in leer_estados(ruta.parent)
+                    if d["situacion"] != "finalizada" and d["version"] == VERSION]
         if abiertas:
             return ruta.parent, sesion, abiertas
     return None

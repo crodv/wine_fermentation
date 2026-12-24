@@ -1,9 +1,11 @@
 """Gráfico del EKF de un fermentador, que crece con cada cierre de 30 min.
 
-Mismo estilo que las figuras de `notebooks/EKF`: EKF en azul con banda del 95 %,
-modelo sin EKF en gris segmentado y muestras de laboratorio en negro. Las
-muestras aparecen cuando el replay llega a su hora; ninguna entra al EKF. Se
-muestran si el código del lote es el del experimento grabado en ese fermentador.
+EKF en azul con banda del 95 % y muestras de laboratorio en negro. En el panel de
+CO₂, la medición es la que recibe el EKF: mediana causal de 20 min y media del
+bloque de 30 min, convertida con el volumen vigente. Se interrumpe en los bloques
+no válidos, que el EKF no usa. Las muestras aparecen cuando el replay llega a su
+hora; ninguna entra al EKF. Se muestran si el código del lote es el del
+experimento grabado en ese fermentador.
 """
 from __future__ import annotations
 
@@ -16,9 +18,9 @@ import replay
 
 AZUL, GRIS, TINTA = "#0072B2", "#737373", "#191919"
 PANELES = [                 # columna, título, factor, decimales
-    ("CO2", "Flujo de CO₂ [g/(L·h)]", 1., 2), ("GF", "Glucosa + fructosa [g/L]", 1., 1),
-    ("E", "Etanol [g/L]", 1., 1), ("X", "Biomasa viable [g/L]", 1., 2),
-    ("N", "YAN [mg N/L]", 1000., 0), ("ganancia", "Ganancia del CO₂ [–]", 1., 2),
+    ("CO2", "Flujo de CO₂ [g/(L·h)]", 1., 2), ("X", "Biomasa viable [g/L]", 1., 2),
+    ("N", "YAN [mg N/L]", 1000., 0), ("G", "Glucosa [g/L]", 1., 1),
+    ("F", "Fructosa [g/L]", 1., 1), ("E", "Etanol [g/L]", 1., 1),
 ]
 
 
@@ -62,16 +64,6 @@ class VentanaEKF:
     def _columna(self, nombre):
         return np.array([f[nombre] for f in self.app.op.series[self.fermentador]], float)
 
-    def _curvas(self, columna, factor):
-        """(t, EKF, desviación, sin EKF) de un panel."""
-        t = self._columna("t_h")
-        if columna == "CO2":
-            return t, self._columna("co2_predicho"), np.sqrt(self._columna("S")), self._columna("co2_sin_ekf")
-        y = factor * self._columna(columna)
-        if columna == "ganancia":
-            return t, y, None, np.full(len(t), self.app.op.ajustes.gas.ganancia)
-        return t, y, factor * self._columna(f"sd_{columna}"), factor * self._columna(f"{columna}_sin_ekf")
-
     def _muestras(self, ferm, columna, factor, ahora):
         """Mediciones del experimento grabado, en horas desde la inoculación registrada."""
         e = self.app.experimentos[self.fermentador]
@@ -88,40 +80,32 @@ class VentanaEKF:
         for ax, (columna, titulo, factor, _d) in zip(self.ejes, PANELES):
             ax.clear()
             if hay:
-                t, y, sd, sin_ekf = self._curvas(columna, factor)
-                if columna == "ganancia":        # incertidumbre en ln g
-                    delta = 1.96 * self._columna("sd_ln_g")
-                    ax.fill_between(t, y * np.exp(-delta), y * np.exp(delta), color=AZUL, alpha=.25, lw=0,
-                                    label="Banda 95 %")
-                else:
-                    ax.fill_between(t, y - 1.96 * sd, y + 1.96 * sd, color=AZUL, alpha=.25, lw=0, label="Banda 95 %")
-                ax.plot(t, sin_ekf, color=GRIS, ls="--", lw=1.2,
-                        label="Calibrada" if columna == "ganancia" else "Sin EKF")
-                ax.plot(t, y, color=AZUL, lw=1.8, label="EKF antes de corregir" if columna == "CO2" else "EKF")
-                if columna == "CO2":
-                    usada, medido = self._columna("asimilada") > 0, self._columna("co2_medido")
-                    ax.plot(t[usada], medido[usada], ".", color=TINTA, ms=4, label="Medido, corrige")
-                    ax.plot(t[~usada], medido[~usada], "o", mfc="white", mec=GRIS, ms=3.5, mew=.8,
-                            label="Medido, sin corregir")
+                es_co2, t = columna == "CO2", self._columna("t_h")
+                y = factor * self._columna("co2_predicho" if es_co2 else columna)
+                sd = np.sqrt(self._columna("S")) if es_co2 else factor * self._columna(f"sd_{columna}")
+                ax.fill_between(t, y - 1.96 * sd, y + 1.96 * sd, color=AZUL, alpha=.2, lw=0, label="Banda 95 %")
+                if es_co2:
+                    medido = np.where(self._columna("valida") > 0, self._columna("co2_medido"), np.nan)
+                    ax.plot(t, medido, color=TINTA, lw=1.2, label="Medido")
+                ax.plot(t, y, color=AZUL, lw=1.8, label="EKF antes de corregir" if es_co2 else "EKF")
             muestras = self._muestras(ferm, columna, factor, ahora)
             if muestras:
                 ax.scatter(*zip(*muestras), color=TINTA, s=24, zorder=5, label="Muestras", clip_on=False)
-            for tp, _ in op.pulsos[f]:
-                if tp <= ahora:
-                    ax.axvline(tp, color=GRIS, ls=":", lw=1.)
+            for e in ferm.nutriciones if ferm else ():
+                if e["t_h"] <= ahora:
+                    ax.axvline(e["t_h"], color=GRIS, ls=":", lw=1.)
             ax.set_title(titulo, fontsize=10, color=TINTA, loc="left")
             ax.grid(color="#e7e7e7", lw=.8)
             ax.spines[["top", "right"]].set_visible(False)
             ax.spines[["left", "bottom"]].set_color("#c2c2c2")
             ax.tick_params(colors="#666666", labelsize=8)
             ax.set_xlim(0., max(12., 1.04 * ahora))
-            if columna != "ganancia":
-                ax.set_ylim(bottom=0.)
+            ax.set_ylim(bottom=0.)
         for ax in self.ejes[3:]:
             ax.set_xlabel("Horas desde la inoculación", fontsize=9, color="#666666")
         if hay:
-            for ax in (self.ejes[0], self.ejes[1], self.ejes[5]):
-                ax.legend(fontsize=7, frameon=False)
+            for ax in self.ejes[:2]:            # los demás paneles repiten los elementos del segundo
+                ax.legend(fontsize=7, frameon=False, loc="upper left")
         self.canvas.draw_idle()
 
     def _leer(self, evento):
@@ -129,12 +113,15 @@ class VentanaEKF:
         filas = self.app.op.series[self.fermentador]
         if evento.inaxes is None or evento.xdata is None or not filas:
             return
-        fila = filas[min(int(np.searchsorted(self._columna("t_h"), evento.xdata)), len(filas) - 1)]
+        # Mostrar el último cierre disponible en esa hora, nunca el siguiente.
+        indice = int(np.searchsorted(self._columna("t_h"), evento.xdata, side="right")) - 1
+        if indice < 0:
+            self.lectura.set("")
+            return
+        fila = filas[indice]
         partes = [f"t = {fila['t_h']:.1f} h"]
         for columna, titulo, factor, decimales in PANELES[1:]:
             nombre, unidad = titulo.rstrip("]").split(" [")
-            valor = f"{nombre}: {factor * fila[columna]:.{decimales}f}"
-            if columna != "ganancia":
-                valor += f" ± {1.96 * factor * fila[f'sd_{columna}']:.{decimales}f} {unidad}"
-            partes.append(valor)
+            partes.append(f"{nombre}: {factor * fila[columna]:.{decimales}f} "
+                          f"± {1.96 * factor * fila[f'sd_{columna}']:.{decimales}f} {unidad}")
         self.lectura.set("   ".join(partes).replace(".", ","))

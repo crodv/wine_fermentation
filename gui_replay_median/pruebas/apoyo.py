@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 
 import armar_paquete
+import balance
 import replay
 from ekf_mediana import EKFConMediana, cargar_variante
 
@@ -13,6 +14,8 @@ RAIZ = REPLAY.parent
 CONFIGS = dict(carpeta_configs=RAIZ / "configs", parametros=armar_paquete.parametros_calibracion().name,
                ruta_variante=REPLAY / "configs/ekf_mediana.json")
 AJUSTES, MEDIANA = cargar_variante(**CONFIGS)
+NUTRICION = AJUSTES_NUTRICION, RECETA = balance.cargar_nutricion(RAIZ / "configs", REPLAY / "configs/nutricion.json")
+LIQUIDA = {**AJUSTES_NUTRICION, "modalidad": balance.LIQUIDA}
 INICIALES = dict(X=5., N=.252, G=77.5, F=75.83, E=11.917524)
 T0 = replay.a_segundos(replay.dt.datetime(2026, 11, 23, 17, 12))
 
@@ -31,7 +34,7 @@ class FuenteSimulada:
             st = T0 + np.arange(-1795., horas * 3600., 3.)
             t = np.round(16. + .8 * np.sin((st - T0) / 3000.) + azar.normal(0., .1, len(st)), 1)
             self.datos[f] = dict(co2=dict(s=s, flow_sccm=q), temperatura=dict(s=st, T=t))
-        self.masa = [(T0 + round(3600. * nutricion_h), .1848)]
+        self.programadas = [T0 + round(3600. * nutricion_h)]
 
     def _tramo(self, serie, desde, hasta):
         i, j = np.searchsorted(serie["s"], [desde, hasta], side="right")
@@ -44,7 +47,7 @@ class FuenteSimulada:
         return self._tramo(self.datos[f]["temperatura"], desde, hasta)
 
     def nutriciones(self, f, desde, hasta):
-        return [(s, n) for s, n in self.masa if desde < s <= hasta]
+        return [s for s in self.programadas if desde < s <= hasta]
 
 
 class GestorDirecto:
@@ -67,9 +70,9 @@ class GestorDirecto:
         self.motores.pop(f, None)
         self.salida = [x for x in self.salida if x[0] != f]     # el gestor real descarta por número de corrida
 
-    def enviar(self, f, t_h, co2, temperatura, pulsos=()):
+    def enviar(self, f, t_h, co2, temperatura, eventos=()):
         motor = self.motores[f]
-        for fila in motor.procesar(t_h, co2, temperatura, pulsos):
+        for fila in motor.procesar(t_h, co2, temperatura, eventos):
             self.salida.append((f, "cierre", (fila, json.dumps(motor.estado(), allow_nan=False))))
 
     def recoger(self):

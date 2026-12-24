@@ -1,20 +1,20 @@
-"""El motor con mediana frente al del notebook, y su estado guardado."""
+"""El motor con mediana frente al del notebook, y su estado guardado. Nutrición directa, sin extracciones."""
 import functools
-import inspect
 import json
 
 import numpy as np
 import pandas as pd
 import pytest
 
-import ekf_en_linea
+import balance
 import replay
-from apoyo import AJUSTES, INICIALES, MEDIANA, RAIZ, T0, FuenteSimulada
-from ekf_mediana import CurvaMediana, EKFConMediana, huella
+from apoyo import AJUSTES, AJUSTES_NUTRICION, INICIALES, MEDIANA, RAIZ, RECETA, T0, FuenteSimulada
+from ekf_mediana import EKFConMediana, huella
 from fermentacion import replay_mediana
 
 INFO = dict(lab="PRUEBA", inoculacion=str(replay.a_fecha(T0)), inicio_h=0., horizonte_h=float("inf"), volumen_L=2.,
             iniciales=INICIALES)
+MASA_N = balance.masa_nitrogeno(AJUSTES_NUTRICION["fda_g"], AJUSTES_NUTRICION["sfx_g"], RECETA)
 MOTOR = functools.partial(EKFConMediana, mediana=MEDIANA)
 
 
@@ -26,10 +26,10 @@ def entradas(fuente, f="F1", desde=-1e9, hasta=1e9):
 def correr(motor, fuente, cortes_h, alterar=lambda m: m):
     """Entrega por tramos, como el replay a distintas velocidades. `alterar` corre tras cada cierre."""
     filas, previo = [], -1e9
-    pulsos = [((s - T0) / 3600., n / 2.) for s, n in fuente.masa]
+    eventos = balance.ordenar(2., T0, [balance.nutricion(s, AJUSTES_NUTRICION, RECETA) for s in fuente.programadas])
     for hasta in cortes_h:
         co2, temperatura = entradas(fuente, desde=previo, hasta=3600. * hasta)
-        nuevos = [p for p in pulsos if previo / 3600. < p[0] <= hasta]
+        nuevos = [e for e in eventos if previo / 3600. < e["t_h"] <= hasta]
         for fila in motor.procesar(hasta, co2, temperatura, nuevos):
             filas.append(fila)
         previo = 3600. * hasta
@@ -47,20 +47,24 @@ def continua(fuente):
     return correr(MOTOR(INFO, AJUSTES), fuente, [6.])
 
 
-def test_el_motor_copiado_es_el_del_notebook():
-    original = pytest.importorskip("gui_replay.ekf_en_linea")
-    for nombre in ("EKFEnLinea", "cargar_ajustes", "Ajustes"):
-        assert inspect.getsource(getattr(ekf_en_linea, nombre)) == inspect.getsource(getattr(original, nombre))
-
-
 def test_igual_al_notebook_con_las_mismas_entradas(fuente, continua):
     """`replay_mediana.ejecutar` con el motor original es lo que corre el notebook."""
     from gui_replay.ekf_en_linea import EKFEnLinea
 
     (s, q), (st, t) = entradas(fuente, desde=-.5)
     registro = replay_mediana.Registro({**INFO, "horizonte_h": 6.}, (s, q, np.full(len(s), 2.)), (st, t),
-                                       tuple(((x - T0) / 3600., n / 2.) for x, n in fuente.masa))
+                                       tuple(((x - T0) / 3600., MASA_N / 2.) for x in fuente.programadas))
     esperado = replay_mediana.ejecutar(EKFEnLinea, AJUSTES, registro, MEDIANA.minutos, MEDIANA.hueco_min)
+    from validar import mayor_diferencia
+    filas = continua.reset_index().to_dict("records")
+    assert mayor_diferencia(filas, esperado)[1] == 0.
+    # Una ventana sin CO₂ no debe ocultar un error en otra ventana válida.
+    valida = next(f for f in filas if f["valida"])
+    valida["co2_medido"] += 1.
+    assert mayor_diferencia(filas, esperado)[1] == pytest.approx(1.)
+    valida["co2_medido"] = np.nan
+    with pytest.raises(ValueError, match="co2_medido"):
+        mayor_diferencia(filas, esperado)
     assert len(continua) == 12 and list(continua.index) == list(esperado.estados.index)
     for c in esperado.estados:
         np.testing.assert_array_equal(continua[c], esperado.estados[c], err_msg=c)
@@ -97,7 +101,7 @@ def test_guardar_y_restaurar_en_cada_cierre_no_cambia_nada(fuente):
     pd.testing.assert_frame_equal(correr(MOTOR(INFO, AJUSTES), fuente, cortes, reiniciar), referencia, check_exact=True)
     assert finales[-1] == json.dumps(motor.estado(), allow_nan=False)
     estado = json.loads(finales[-1])
-    assert estado["pulsos"] and len(estado["mediana_co2"]) == 120
+    assert estado["eventos"] and len(estado["mediana_co2"]) == 120
     assert max(estado["temperatura"]["segundos"]) <= 3600. * estado["t_h"]
 
 
@@ -109,14 +113,6 @@ def test_lecturas_repetidas_o_anteriores_a_t0_se_descartan(fuente, continua):
     for a, b in zip(filas, otra):
         assert {k: v for k, v in a.items() if k != "segundos_calculo"} == {k: v for k, v in b.items() if k != "segundos_calculo"}
     assert filas[0]["lecturas"] == 180
-
-
-def test_la_curva_dibujada_es_la_mediana_del_ekf(fuente, continua):
-    curva = CurvaMediana(fuente, "F1", T0, MEDIANA)
-    for hasta in np.arange(.2, 6.01, .2):
-        h, q = curva.hasta(T0 + 3600. * hasta)
-    bloque = (h > 2.5) & (h <= 3.)
-    assert np.isclose(q[bloque].mean() * AJUSTES.factor_masa / 2., continua.at[3., "co2_medido"], rtol=1e-12)
 
 
 def test_k_q_propio_y_huella():

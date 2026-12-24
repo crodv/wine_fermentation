@@ -32,10 +32,10 @@ def preparar_entorno():
 
 
 def abrir_fuente(carpeta, experimentos):
-    """CSV de los sensores más las nutriciones de cada experimento."""
+    """CSV de los sensores más la hora de las nutriciones de cada experimento."""
     import replay
 
-    nutriciones = {f: [(replay.a_segundos(datetime.fromisoformat(n["hora"])), n["masa_n_g"]) for n in e["nutriciones"]]
+    nutriciones = {f: [replay.a_segundos(datetime.fromisoformat(n["hora"])) for n in e["nutriciones"]]
                    for f, e in experimentos.items()}
     return replay.FuenteCSV(carpeta, nutriciones)
 
@@ -109,6 +109,7 @@ def main():
 
     if not (CARPETA / "datos/lotes_replay.json").exists():
         sys.exit("Faltan los datos. Ejecuta el replay desde la carpeta que genera armar_paquete.py.")
+    import balance
     import replay
     from ekf_mediana import cargar_variante
     from gestor_ekf import GestorEKF
@@ -138,10 +139,12 @@ def main():
     print("Leyendo los CSV…", flush=True)
     fuente = abrir_fuente(CARPETA / "datos", experimentos)
     ajustes, mediana = cargar_variante(**configs)
+    nutricion = balance.cargar_nutricion(CARPETA / "configs")
     gestor = GestorEKF(experimentos, configs, ajustes.config.ventana_h)
     try:
         # La GUI crea ./Backup y ./Proceso donde corre: aquí nunca son los del tablero.
         os.chdir(salida)
+        from operacion import ultima_hora
         from panel_replay import AppReplay
 
         inoculacion = [datetime.fromisoformat(e["inoculacion"]) for e in experimentos.values()]
@@ -152,10 +155,9 @@ def main():
         reloj = replay.Reloj(min(inoculacion), max(fin), velocidad)
         documentos = leer_estados(salida)
         if sesion:
-            # La hora se anota cada pocos segundos: nunca volver antes de un cierre ya guardado.
-            cierres = [replay.a_segundos(datetime.fromisoformat(d["actualizado"])) for d in recuperar]
-            reloj.t = min(max([sesion["reloj_s"], *cierres]), reloj.fin)
-        AppReplay(experimentos, fuente, reloj, gestor, respaldos, ajustes, mediana, datos["parametros"],
+            # La hora se anota cada pocos segundos: nunca volver antes de un cierre o evento ya guardado.
+            reloj.t = min(max([sesion["reloj_s"], *map(ultima_hora, recuperar)]), reloj.fin)
+        AppReplay(experimentos, fuente, reloj, gestor, respaldos, ajustes, mediana, datos["parametros"], nutricion,
                   max((d["corrida"] for d in documentos), default=0) + 1, recuperar, cerrar, args.automatico).mainloop()
         return 0
     finally:

@@ -6,9 +6,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+import balance
 import operacion
 import respaldos
-from apoyo import AJUSTES, CONFIGS, INICIALES, MEDIANA, T0, FuenteSimulada, GestorDirecto
+from apoyo import AJUSTES, CONFIGS, INICIALES, LIQUIDA, MEDIANA, NUTRICION, T0, FuenteSimulada, GestorDirecto
 
 H = 3600.
 FUENTE = FuenteSimulada()
@@ -17,7 +18,7 @@ FUENTE = FuenteSimulada()
 def abrir(carpeta, corrida=1, ajustes=AJUSTES):
     archivos = respaldos.Respaldos(carpeta)
     return operacion.Operacion(("F1", "F2", "F3"), FUENTE, GestorDirecto(), archivos, ajustes, MEDIANA,
-                               CONFIGS["parametros"], corrida)
+                               CONFIGS["parametros"], NUTRICION, corrida)
 
 
 def avanzar(op, desde_h, hasta_h, paso_h=.21):
@@ -87,16 +88,15 @@ def test_interrumpida_y_reanudada_es_igual_a_continua(continua, tmp_path, corte_
     a, b = (respaldos.leer_estados(c) for c in (tmp_path, continua["carpeta"]))
     assert a == b                                                       # estado completo, incluidas covarianzas
     assert [f["t_h"] for f in op.series["F1"]] == [f["t_h"] for f in continua["op"].series["F1"]]
-    assert op.pulsos == continua["op"].pulsos
+    assert op.actuales["F1"].eventos == continua["op"].actuales["F1"].eventos
 
 
 def test_corte_entre_el_csv_y_el_estado_no_duplica(continua, tmp_path, monkeypatch):
     op = abrir(tmp_path)
     op.registrar("F1", "LAB-F1", T0, 2., INICIALES, T0)
-    avanzar(op, 0., 2.6)
-    real = op.respaldos.guardar_estado
+    avanzar(op, 0., 2.9)
     monkeypatch.setattr(op.respaldos, "guardar_estado", lambda *a: (_ for _ in ()).throw(OSError("disco lleno")))
-    avanzar(op, 2.6, 3.1)
+    avanzar(op, 2.9, 3.1)
     assert "disco lleno" in op.aviso_disco
     cortar(op)
     with open(op.respaldos.ekf.ruta, "a", encoding="utf-8") as f:
@@ -106,7 +106,6 @@ def test_corte_entre_el_csv_y_el_estado_no_duplica(continua, tmp_path, monkeypat
     avanzar(op, 3.1, 6.)
     cortar(op)
     assert tabla(tmp_path) == [f for f in tabla(continua["carpeta"]) if f["fermentador"] == "F1"]
-    assert real is not None
 
 
 def test_disco_con_falla_pasajera_se_reintenta(tmp_path, monkeypatch):
@@ -203,3 +202,152 @@ def test_se_ofrece_la_sesion_abierta_mas_reciente(tmp_path):
     respaldos.descartar_sesion(carpeta)
     assert respaldos.sesion_recuperable(tmp_path) is None
     assert json.loads((carpeta / "sesion.json").read_text(encoding="utf-8"))["reloj_s"] == T0
+
+
+# ----- extracciones y nutrición líquida -----
+RETIROS = [(1.2, 50.), (2.8, 50.), (3.5, 30.)]              # F1; el último, en el límite de una ventana
+
+
+def con_eventos(op, desde, hasta):
+    """Avanza de `desde` a `hasta` y registra cada retiro al llegar a su hora."""
+    for h, mL in [r for r in RETIROS if desde < r[0] <= hasta]:
+        avanzar(op, desde, h)
+        op.extraer("F1", mL, T0 + H * h)
+        desde = h
+    if hasta > desde:
+        avanzar(op, desde, hasta)
+
+
+def iniciar(carpeta):
+    op = abrir(carpeta)
+    op.registrar("F1", "LAB-F1", T0, 2., INICIALES, T0, LIQUIDA)
+    op.registrar("F2", "LAB-F2", T0, 2., INICIALES, T0)
+    return op
+
+
+def volumen(carpeta):
+    columnas = ("fermentador", "t_h", "evento", "numero", "volumen_antes_L", "volumen_despues_L", "retirado_mL",
+                "anadido_mL", "modalidad", "fda_g", "sfx_g", "n_g")
+    return [tuple(e[c] for c in columnas) for e in tabla(carpeta, "eventos") if e["numero"]]
+
+
+@pytest.fixture(scope="module")
+def con_volumen(tmp_path_factory):
+    carpeta = tmp_path_factory.mktemp("volumen")
+    op = iniciar(carpeta)
+    con_eventos(op, 0., 5.)
+    cortar(op)
+    return carpeta
+
+
+def test_registro_completo_de_eventos(con_volumen, continua):
+    n = balance.masa_nitrogeno(.4, 1., NUTRICION[1])
+    filas = [f for f in volumen(con_volumen) if f[0] == "F1"]
+    assert [(f[1], f[2], f[3], *(round(float(x), 6) for x in f[4:6]), f[6], f[7]) for f in filas] == [
+        ("1.2", "extraccion", "1", 2., 1.95, "50.0", ""), ("2.7", "nutricion", "2", 1.95, 2.05, "", "100.0"),
+        ("2.8", "extraccion", "3", 2.05, 2., "50.0", ""), ("3.5", "extraccion", "4", 2., 1.97, "30.0", "")]
+    assert filas[1][8:] == ("liquida", "0.4", "1.0", str(n))
+    d1, d2 = respaldos.leer_estados(con_volumen)
+    assert (d1["volumen_L"], round(d1["volumen_actual_L"], 6), d1["nutricion"]["modalidad"]) == (2., 1.97, "liquida")
+    assert [e["fecha_hora"] for e in d1["eventos"]] == ["2026-11-23 18:24:00", "2026-11-23 19:54:00", "2026-11-23 20:00:00",
+                                                        "2026-11-23 20:42:00"]
+    # F2 no se entera de lo que pasa en F1.
+    assert (d2["volumen_actual_L"], [e["modalidad"] for e in d2["eventos"]]) == (2., ["directa"])
+    otro = lambda c: [f for f in tabla(c) if f["fermentador"] == "F2" and float(f["t_h"]) <= 5.]
+    assert otro(con_volumen) == otro(continua["carpeta"])
+
+
+@pytest.mark.parametrize("corte_h, perder", [
+    (1.19, False), (1.2, False), (1.3, False), (1.6, True),     # antes, justo después y con el cierre sin guardar
+    (2.75, False), (2.85, False), (3.5, False), (3.9, True)])
+def test_recuperar_con_eventos_es_igual_a_continua(con_volumen, tmp_path, corte_h, perder):
+    op = iniciar(tmp_path)
+    con_eventos(op, 0., corte_h - .35 if perder else corte_h)
+    op.gestor.perder = perder
+    con_eventos(op, corte_h - .35 if perder else corte_h, corte_h)
+    cortar(op)
+    documentos = respaldos.leer_estados(tmp_path)
+    assert max(map(operacion.ultima_hora, documentos)) <= T0 + H * corte_h
+    op = reabrir(tmp_path, corte_h)
+    con_eventos(op, corte_h, 5.)
+    cortar(op)
+    orden = lambda c: sorted((tuple(f.values()) for f in tabla(c)))
+    assert orden(tmp_path) == orden(con_volumen)
+    assert sorted(volumen(tmp_path)) == sorted(volumen(con_volumen))
+    assert respaldos.leer_estados(tmp_path) == respaldos.leer_estados(con_volumen)     # estado, covarianza y eventos
+
+
+def test_corte_entre_guardar_la_extraccion_y_el_csv(con_volumen, tmp_path, monkeypatch):
+    op = iniciar(tmp_path)
+    avanzar(op, 0., 1.2)
+    monkeypatch.setattr(op.respaldos.eventos, "agregar", lambda fila: (_ for _ in ()).throw(PermissionError("en uso")))
+    op.extraer("F1", 50., T0 + H * 1.2)
+    assert op.aviso_disco and not volumen(tmp_path)
+    cortar(op)
+    op = reabrir(tmp_path, 1.2)
+    con_eventos(op, 1.2, 5.)
+    cortar(op)
+    assert sorted(volumen(tmp_path)) == sorted(volumen(con_volumen))
+
+
+def test_extraccion_que_no_se_pudo_guardar_no_se_registra(tmp_path, monkeypatch):
+    op = iniciar(tmp_path)
+    avanzar(op, 0., 1.)
+    monkeypatch.setattr(op.respaldos, "guardar_estado", lambda *a: (_ for _ in ()).throw(OSError("disco lleno")))
+    with pytest.raises(OSError):
+        op.extraer("F1", 50., T0 + H)
+    monkeypatch.undo()
+    assert not op.actuales["F1"].eventos
+    for mL in (0., -1., 2000.):
+        with pytest.raises(ValueError):
+            op.extraer("F1", mL, T0 + H)
+    with pytest.raises(ValueError, match="volumen inicial"):
+        op.extraer("F3", 50., T0 + H)
+    assert not op.actuales["F1"].eventos and not volumen(tmp_path)
+    cortar(op)
+
+
+def test_cambiar_la_modalidad_antes_y_despues_del_pulso(con_volumen, tmp_path):
+    """Se puede elegir después de iniciar. No hay pulsos dobles ni cambian los ya registrados."""
+    op = abrir(tmp_path)
+    op.registrar("F1", "LAB-F1", T0, 2., INICIALES, T0)
+    avanzar(op, 0., 2.)
+    op.ajustar_nutricion("F1", LIQUIDA, T0 + H * 2.)
+    avanzar(op, 2., 2.9)
+    op.ajustar_nutricion("F1", NUTRICION[0], T0 + H * 2.9)
+    cortar(op)
+    op = reabrir(tmp_path, 2.9)
+    avanzar(op, 2.9, 4.)
+    [nutricion] = op.actuales["F1"].eventos
+    assert nutricion["modalidad"] == "liquida" and op.actuales["F1"].volumen == (2.1, 0., 100.)
+    assert len(volumen(tmp_path)) == 1
+    cortar(op)
+
+
+def test_extraccion_con_condiciones_pendientes(con_volumen, tmp_path):
+    """Queda registrada y entra al cálculo cuando se completan, también si se corrige el volumen inicial."""
+    op = abrir(tmp_path)
+    op.registrar("F1", "LAB-F1", T0, 1.8, {**INICIALES, "N": None}, T0, LIQUIDA)
+    con_eventos(op, 0., 3.9)
+    assert [round(e["volumen_despues_L"], 6) for e in op.actuales["F1"].eventos] == [1.75, 1.85, 1.8, 1.77]
+    cortar(op)
+    op = reabrir(tmp_path, 3.9)
+    with pytest.raises(ValueError, match="volumen inicial"):
+        op.completar("F1", "LAB-F1", T0, None, INICIALES, T0 + H * 3.9)
+    op.completar("F1", "LAB-F1", T0, 2., INICIALES, T0 + H * 3.9)
+    avanzar(op, 3.9, 5.)
+    cortar(op)
+    propias = lambda c: [f for f in tabla(c) if f["fermentador"] == "F1"]
+    assert propias(tmp_path) == propias(con_volumen)
+    assert respaldos.leer_estados(tmp_path)[0]["ekf"] == respaldos.leer_estados(con_volumen)[0]["ekf"]
+
+
+def test_sesion_de_otra_version_no_se_ofrece(tmp_path):
+    op = abrir(tmp_path / "2026-01-01")
+    op.registrar("F1", "LAB-A", T0, 2., INICIALES, T0)
+    op.respaldos.guardar_sesion(dict(reloj_s=T0, velocidad=60., terminada=False))
+    cortar(op)
+    assert respaldos.sesion_recuperable(tmp_path)
+    [ruta] = (tmp_path / "2026-01-01").glob("Backup/estados/*.json")
+    ruta.write_text(ruta.read_text(encoding="utf-8").replace('"version": 2', '"version": 1'), encoding="utf-8")
+    assert respaldos.sesion_recuperable(tmp_path) is None

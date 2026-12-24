@@ -9,6 +9,8 @@
 - Se agregan la barra del replay, el cuadro del EKF por fermentador y su gráfico.
 - «Nueva fermentación» y «Finalizar» por fermentador. El CO₂ entra al EKF sin
   botón de muestreo: lo trata la mediana causal de `ekf_mediana.py`.
+- «Registrar extracción» y «Nutrición»: solo cambian el volumen y la dosis
+  (`balance.py`). No excluyen lecturas ni mueven bombas.
 
 Los relés y las bombas no se mueven: la GUI corre con `SIMULADOR=1` (lo fija
 `iniciar_replay.py` antes de importar este módulo). Los botones de control
@@ -24,8 +26,8 @@ from tkinter import messagebox, ttk
 import GUI_Final_corrected as base
 import replay
 from dialogo_fermentacion import DialogoFermentacion
-from operacion import ACTIVA, PENDIENTE, Operacion, sello
-from ventana_co2 import VentanaCO2, estado_ventana
+from dialogo_volumen import DialogoExtraccion, DialogoNutricion
+from operacion import ACTIVA, PENDIENTE, Operacion, sello, texto_asimilacion
 from ventana_ekf import VentanaEKF
 
 PASO_MS = 200               # intervalo del ciclo del replay
@@ -33,12 +35,13 @@ CIERRES_EN_ESPERA = 2       # el reloj espera si el EKF se atrasa más que esto
 GUARDAR_SESION_S = 2.       # cada cuánto se anota la hora simulada
 HORAS_AL_RECUPERAR = 6.     # caudal que se vuelve a cargar en pantalla
 ESTIMACIONES = [            # etiqueta, columna, factor, decimales, unidad
-    ("Azúcar G+F", "GF", 1., 1, "g/L"), ("Etanol", "E", 1., 1, "g/L"),
-    ("Biomasa", "X", 1., 2, "g/L"), ("YAN", "N", 1000., 0, "mg N/L"),
+    ("Glucosa", "G", 1., 1, "g/L"), ("Fructosa", "F", 1., 1, "g/L"),
+    ("Etanol", "E", 1., 1, "g/L"), ("Biomasa", "X", 1., 2, "g/L"),
+    ("YAN", "N", 1000., 0, "mg N/L"),
 ]
 
 
-AMBAR, CELESTE, ROJO, NEUTRO = "#F3C969", "#CFE5F2", "#C8553D", "#F2F2F2"
+AMBAR, CELESTE, NEUTRO, GRIS = "#F3C969", "#CFE5F2", "#F2F2F2", "#666666"
 
 
 def numero(valor, decimales):
@@ -67,7 +70,7 @@ class PanelReplay(base.LightFermenterPanel):
             ttk.Label(caja, textvariable=self.ekf_valores[columna], font=("Segoe UI", 10, "bold")).grid(
                 row=fila, column=col + 1, sticky="w")
         acciones = ttk.Frame(caja)
-        acciones.grid(row=3, column=0, columnspan=4, sticky="ew", pady=(4, 0))
+        acciones.grid(row=4, column=0, columnspan=4, sticky="ew", pady=(4, 0))
         acciones.columnconfigure(0, weight=1)
         self.btn_fermentacion = tk.Button(acciones, text="Nueva fermentación", bg=NEUTRO, font=("Segoe UI", 10, "bold"),
                                           command=lambda: self.app.abrir_fermentacion(self.name))
@@ -77,16 +80,21 @@ class PanelReplay(base.LightFermenterPanel):
         self.btn_finalizar.grid(row=0, column=1, sticky="ew", padx=2)
         self._fondo_caja = ttk.Style().lookup("TFrame", "background") or NEUTRO
         self.estado_lote = tk.Label(caja, anchor="w", padx=6, font=("Segoe UI", 10))
-        self.estado_lote.grid(row=4, column=0, columnspan=4, sticky="ew", padx=2, pady=(2, 0))
+        self.estado_lote.grid(row=5, column=0, columnspan=4, sticky="ew", padx=2, pady=(2, 0))
         self.ultima_ventana = tk.StringVar(value="Última ventana: --")
-        ttk.Label(caja, textvariable=self.ultima_ventana).grid(row=5, column=0, columnspan=4, sticky="w", padx=4)
+        ttk.Label(caja, textvariable=self.ultima_ventana).grid(row=6, column=0, columnspan=4, sticky="w", padx=4)
+        self.volumen = tk.StringVar()
+        ttk.Label(caja, textvariable=self.volumen, foreground=GRIS, font=("Segoe UI", 9), justify="left").grid(
+            row=7, column=0, columnspan=4, sticky="w", padx=4)
         botones = ttk.Frame(caja)
-        botones.grid(row=6, column=0, columnspan=4, sticky="ew", pady=(2, 4))
-        botones.columnconfigure((0, 1), weight=1)
-        for i, (texto, abrir) in enumerate((("Gráfico EKF", self.app.abrir_ekf),
-                                            ("CO₂ y mediana", self.app.abrir_co2))):
-            ttk.Button(botones, text=texto, command=lambda a=abrir: a(self.name)).grid(
-                row=0, column=i, sticky="ew", padx=2)
+        botones.grid(row=8, column=0, columnspan=4, sticky="ew", pady=(2, 4))
+        botones.columnconfigure((0, 1, 2), weight=1)
+        _, self.btn_extraccion, self.btn_nutricion = [
+            ttk.Button(botones, text=texto, command=lambda a=abrir: a(self.name))
+            for texto, abrir in (("Gráfico EKF", self.app.abrir_ekf), ("Registrar extracción", self.app.abrir_extraccion),
+                                 ("Nutrición", self.app.abrir_nutricion))]
+        for i, boton in enumerate(botones.winfo_children()):
+            boton.grid(row=0, column=i, sticky="ew", padx=2)
 
     def update_process(self):
         """Muestra lo último que entregó el CSV; no ejecuta el control ni escribe archivos."""
@@ -108,7 +116,7 @@ class PanelReplay(base.LightFermenterPanel):
             self.flow_str.set(f"{muestras[-1][1]:.2f} SCCM")
 
     def mostrar_fermentacion(self, ferm):
-        """Lote, inoculación y lo que falta por ingresar."""
+        """Lote, inoculación, volumen y lo que falta por ingresar."""
         pendiente = ferm is not None and ferm.situacion == PENDIENTE
         self.caja_ekf.configure(text=f"EKF · {ferm.lote}" if ferm else "EKF")
         self.btn_fermentacion.configure(text="Completar condiciones" if pendiente else "Nueva fermentación",
@@ -119,8 +127,17 @@ class PanelReplay(base.LightFermenterPanel):
         elif pendiente:
             texto, fondo = "Falta: " + ", ".join(ferm.faltantes), AMBAR
         else:
-            texto = f"Inoculado {replay.a_fecha(ferm.t0):%d-%m-%Y %H:%M} · {numero(ferm.volumen_L, 2)} L"
+            texto = f"Inoculado {replay.a_fecha(ferm.t0):%d-%m-%Y %H:%M}"
             fondo = CELESTE
+        con_volumen = ferm is not None and bool(ferm.volumen_L)
+        self.btn_extraccion.configure(state="normal" if con_volumen else "disabled")
+        self.btn_nutricion.configure(state="normal" if ferm else "disabled")
+        if con_volumen:
+            actual, retirado, anadido = ferm.volumen
+            self.volumen.set(f"Volumen: {numero(actual, 3)} L (inicial {numero(ferm.volumen_L, 3)} L)\n"
+                             f"Retirado: {numero(retirado, 0)} mL · Añadido: {numero(anadido, 0)} mL")
+        else:
+            self.volumen.set("Volumen: --\nRetirado: -- · Añadido: --")
         self.estado_lote.configure(text=texto, bg=fondo, fg="#191919")
 
     def mostrar_ekf(self, ferm, filas, ahora, pendientes, error, iniciando):
@@ -141,23 +158,23 @@ class PanelReplay(base.LightFermenterPanel):
         if ultima is None:
             self.ultima_ventana.set("Última ventana: --")
         else:
-            texto = estado_ventana(ultima["valida"], ultima["asimilada"])[1].lower()
+            texto = texto_asimilacion(ultima["valida"], ultima["asimilada"])
             self.ultima_ventana.set(f"Última ventana, {numero(ultima['t_h'], 1)} h: {texto}")
 
 
 class AppReplay(base.App):
     """La GUI del tablero alimentada por los CSV y con el EKF en línea."""
 
-    def __init__(self, experimentos, fuente, reloj, gestor, respaldos, ajustes, mediana, parametros, corrida=1,
-                 recuperar=(), descartar=(), automatico=False):
+    def __init__(self, experimentos, fuente, reloj, gestor, respaldos, ajustes, mediana, parametros, nutricion,
+                 corrida=1, recuperar=(), descartar=(), automatico=False):
         """`experimentos`: LAB025–027 por fermentador, para precargar y mostrar sus muestras.
-        `recuperar` y `descartar`: documentos de `respaldos.leer_estados`.
+        `nutricion`: de `balance.cargar_nutricion`. `recuperar` y `descartar`: documentos de `respaldos.leer_estados`.
         `automatico` inicia los tres experimentos con sus condiciones reales."""
         self.experimentos, self.fuente, self.reloj, self.gestor = experimentos, fuente, reloj, gestor
         self.respaldos = respaldos
-        self.op = Operacion(experimentos, fuente, gestor, respaldos, ajustes, mediana, parametros, corrida)
+        self.op = Operacion(experimentos, fuente, gestor, respaldos, ajustes, mediana, parametros, nutricion, corrida)
         self.ultima_temperatura = {}
-        self._graficos_ekf, self._graficos_co2 = {}, {}
+        self._graficos_ekf = {}
         self._dialogo = None
         self._marcas = deque(maxlen=50)          # (reloj real, hora simulada)
         self._memoria_desde = None               # tras recuperar, hora del primer caudal en memoria
@@ -253,6 +270,28 @@ class AppReplay(base.App):
 
         self._dialogo = DialogoFermentacion(self, fermentador, aceptar, pendiente)
 
+    def _abrir_cuadro(self, fermentador, clase, *args, accion):
+        """Cuadro de volumen o de nutrición. `accion(valor)` lo registra a la hora del reloj."""
+        if self.dialogo_abierto:
+            self._dialogo.lift()
+            return
+
+        def aceptar(valor):
+            try:
+                accion(fermentador, valor, self.reloj.t)
+            except (ValueError, OSError) as e:
+                return str(e)
+            self._guardar_sesion()
+            return ""
+
+        self._dialogo = clase(self, self.op.actuales[fermentador], *args, aceptar)
+
+    def abrir_extraccion(self, fermentador):
+        self._abrir_cuadro(fermentador, DialogoExtraccion, accion=self.op.extraer)
+
+    def abrir_nutricion(self, fermentador):
+        self._abrir_cuadro(fermentador, DialogoNutricion, self.op.receta, accion=self.op.ajustar_nutricion)
+
     def finalizar_fermentacion(self, fermentador):
         ferm = self.op.actuales[fermentador]
         if ferm and messagebox.askyesno("Finalizar", f"¿Finalizar {ferm.lote} en {fermentador}?\n"
@@ -334,18 +373,12 @@ class AppReplay(base.App):
             print(f"[SESIÓN] No se pudo guardar: {e}")
 
     # ----- gráficos -----
-    def _abrir(self, abiertos, clase, fermentador):
-        existente = abiertos.get(fermentador)
+    def abrir_ekf(self, fermentador):
+        existente = self._graficos_ekf.get(fermentador)
         if existente is not None and existente.top.winfo_exists():
             existente.top.lift()
             return
-        abiertos[fermentador] = clase(self, fermentador)
-
-    def abrir_ekf(self, fermentador):
-        self._abrir(self._graficos_ekf, VentanaEKF, fermentador)
-
-    def abrir_co2(self, fermentador):
-        self._abrir(self._graficos_co2, VentanaCO2, fermentador)
+        self._graficos_ekf[fermentador] = VentanaEKF(self, fermentador)
 
     def _read_recent_backup(self, days=10, fermenter=None, path=None):
         """La ventana de temperatura lee aquí lo ya entregado, una lectura por minuto."""

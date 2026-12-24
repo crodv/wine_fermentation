@@ -12,9 +12,11 @@ función a lo registrado hasta el cierre de la ventana, y en el borde usa solo l
 que ya existe. Nada posterior al cierre de una ventana entra en su cálculo, por
 lo que el resultado no depende de la velocidad del replay.
 
-Copia del motor de `gui_replay/ekf_en_linea.py`, para que las dos versiones del
-replay sean independientes. La clase no cambia; lo comprueba
-`pruebas/test_motor_mediana.py`. La mediana y el estado que se guarda están en
+Parte del motor de `gui_replay/ekf_en_linea.py`. Se diferencia en que los pulsos
+de YAN son eventos de volumen (`balance.py`): cada uno puede además diluir los
+estados, y el CO₂ se convierte con el volumen vigente en cada lectura. Con
+nutrición directa y sin extracciones da exactamente lo mismo que el original
+(`pruebas/test_motor_mediana.py`). La mediana y el estado que se guarda están en
 `ekf_mediana.py`, y los procesos en `gestor_ekf.py`.
 """
 from __future__ import annotations
@@ -29,6 +31,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
+import balance
 from fermentacion import datos, ekf, gas as capa_gas, modelo
 
 # Registro de temperatura que se conserva antes de la ventana abierta. El filtro
@@ -67,9 +70,8 @@ class EKFEnLinea:
     """EKF de un lote que avanza ventana a ventana.
 
     `info` describe el lote: `lab`, `inoculacion` (hora local sin zona),
-    `inicio_h`, `horizonte_h`, `volumen_L`, `iniciales` (X, N, G, F, E en g/L) y
-    `pulsos` (pares hora, g N/L). El tiempo de las lecturas va en segundos desde
-    la inoculación.
+    `inicio_h`, `horizonte_h`, `volumen_L` (inicial) e `iniciales` (X, N, G, F, E
+    en g/L). El tiempo de las lecturas va en segundos desde la inoculación.
     """
 
     def __init__(self, info, ajustes):
@@ -88,26 +90,32 @@ class EKFEnLinea:
         self.cierres = int(np.floor(self.inicio / c.ventana_h + 1e-9))   # ventanas ya cerradas
         self.validas = deque(maxlen=c.ventanas_validas_consecutivas)
         self.z_modelo, self.emision_modelo = z0.copy(), 0.      # simulación sin EKF
-        self.pulsos = {}
+        self.eventos = []                        # de `balance.ordenar`, por número
+        self.aplicados = 0                       # cuántos ya cambiaron el estado
         self._co2 = [np.zeros(0), np.zeros(0)]                  # h, g/(L·h)
         self._temp = [np.zeros(0), np.zeros(0)]                 # s, °C
         self._ultima_temperatura = None
         self.detalle_ventana = {}                               # columnas extra del diagnóstico
-        for t, dosis in info.get("pulsos", ()):
-            self.agregar_pulso(t, dosis)
 
     # ----- entradas -----
-    def agregar_pulso(self, t_h, dosis_g_l):
-        """Pulso de YAN. Debe informarse antes de que cierre su ventana."""
-        t = round(float(t_h), 10)
-        if t <= self.t:
-            raise ValueError(f"El pulso de t = {t:.3f} h es anterior a lo ya calculado ({self.t:.3f} h)")
-        self.pulsos[t] = self.pulsos.get(t, 0.) + float(dosis_g_l)
+    def agregar_evento(self, evento):
+        """Extracción o nutrición. Debe informarse antes de que cierre su ventana, en orden."""
+        if evento["numero"] != len(self.eventos) + 1:
+            raise ValueError(f"Falta un evento de volumen antes del número {evento['numero']}")
+        if round(evento["t_h"], 10) < self.t:
+            raise ValueError(f"El evento de t = {evento['t_h']:.3f} h es anterior a lo ya calculado ({self.t:.3f} h)")
+        self.eventos.append(evento)
+
+    def volumen_en(self, horas):
+        """Volumen [L] en cada instante. En el instante exacto de un evento vale todavía el anterior,
+        igual que una medición que coincide con un pulso se evalúa antes de la dosis."""
+        pasados = np.searchsorted([e["t_h"] for e in self.eventos], horas, side="left")
+        return np.array([self.volumen, *(e["volumen_despues_L"] for e in self.eventos)])[pasados]
 
     def agregar_co2(self, segundos, flujo_sccm):
-        """Caudal crudo del sensor (no el filtrado de la GUI) en SCCM."""
+        """Caudal crudo del sensor (no el filtrado de la GUI) en SCCM. Los eventos se agregan antes."""
         h = np.asarray(segundos, float) / 3600.
-        q = np.asarray(flujo_sccm, float) * self.ajustes.factor_masa / self.volumen
+        q = np.asarray(flujo_sccm, float) * self.ajustes.factor_masa / self.volumen_en(h)
         self._co2 = [np.r_[self._co2[0], h], np.r_[self._co2[1], q]]
 
     def agregar_temperatura(self, segundos, temperatura_c):
@@ -159,18 +167,47 @@ class EKFEnLinea:
         return malla, np.full(len(malla), self._ultima_temperatura)
 
     def _malla(self, fin):
-        """Instantes del filtro en (t, fin]: pasos de predicción, pulsos y cierre."""
+        """Instantes del filtro en (t, fin]: pasos de predicción, eventos y cierre."""
         paso = self.ajustes.config.paso_h
         n = int(np.ceil((fin - self.inicio) / paso)) + 1
         pasos = np.round(self.inicio + np.arange(n) * paso, 10)
-        puntos = np.unique(np.r_[pasos, list(self.pulsos), round(fin, 10)])
+        puntos = np.unique(np.r_[pasos, [round(e["t_h"], 10) for e in self.eventos[self.aplicados:]], round(fin, 10)])
         return puntos[(puntos > self.t) & (puntos <= round(fin, 10))]
 
     def _antes_de_corregir(self):
         """Gancho para variantes experimentales (`ekf_intervenciones.py`)."""
 
+    def _aplicar_eventos(self):
+        """Salto del estado en los eventos que ocurren en el instante actual.
+
+        Con f = V_antes / V_después: X, N, G, F, E y Cd se multiplican por f, y N recibe además
+        m_N / V_después. Una extracción no cambia concentraciones y en la nutrición directa f = 1.
+        ln g y el CO₂ ya emitido en la ventana (por litro) no cambian.
+
+        El error se transforma con el jacobiano del salto, J = diag(f, …, f, 1, 1), sobre la
+        representación lineal conjunta de `ekf._Ventana`. Equivale a C ← J·C·Jᵀ y conserva las
+        correlaciones con la ganancia y con la emisión de la ventana. La masa de N y los volúmenes
+        se conocen, así que no agregan incertidumbre.
+
+        El azúcar inicial, referencia de la activación del CO₂, se diluye igual: si no, la dilución
+        contaría como azúcar consumido."""
+        while self.aplicados < len(self.eventos) and round(self.eventos[self.aplicados]["t_h"], 10) <= self.t:
+            e = self.eventos[self.aplicados]
+            self.aplicados += 1
+            if e["tipo"] != balance.NUTRICION:
+                continue
+            f, dosis = e["volumen_antes_L"] / e["volumen_despues_L"], e["n_g"] / e["volumen_despues_L"]
+            v, fisicos = self.ventana, slice(0, len(ekf.ESTADOS_EKF))
+            for vector in (v.media, self.z_modelo):
+                vector[fisicos] *= f
+                vector[1] += dosis
+            for error in (v.mapa, v.ruido):
+                error[fisicos] *= f
+            self.prediccion.s0 *= f
+
     def _cerrar(self, fin):
         reloj = time.perf_counter()
+        self._aplicar_eventos()                  # los registrados justo después del cierre anterior
         a, c = self.ajustes, self.ajustes.config
         flujo, lecturas, valida = self.flujo_medio(fin)
         self.validas.append(valida)
@@ -194,15 +231,13 @@ class EKFEnLinea:
                 self.emision_modelo = 0.
             ekf.registrar(self.ventana, estados, sd, sd_gf)
             sin_ekf.append(self.z_modelo.copy())
-            if t in self.pulsos:
-                self.ventana.media[1] += self.pulsos[t]
-                self.z_modelo[1] += self.pulsos[t]
             self.t = t
+            self._aplicar_eventos()              # después de corregir y registrar
         tabla = ekf.tabla_estados(malla, estados, sd, sd_gf)
         modelo_solo = pd.DataFrame(np.array(sin_ekf), index=malla, columns=ekf.COLUMNAS)
         for s in modelo.ESTADOS:
             tabla[f"{s}_sin_ekf"] = modelo_solo[s]
         tabla["GF_sin_ekf"] = modelo_solo.G + modelo_solo.F
         tabla["temperatura"] = np.interp(malla, tiempos, temperaturas)
-        fila.update(lecturas=lecturas, **self.detalle_ventana, segundos_calculo=time.perf_counter() - reloj)
+        fila.update(lecturas=lecturas, volumen=float(self.volumen_en(fin)), **self.detalle_ventana, segundos_calculo=time.perf_counter() - reloj)
         return dict(estados=tabla, ventana=fila)

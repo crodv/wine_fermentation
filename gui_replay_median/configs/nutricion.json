@@ -1,0 +1,8 @@
+{
+  "descripcion": "Nutrición por omisión del replay. Se puede cambiar por fermentador en la interfaz.",
+  "modalidad": "directa",
+  "_modalidad": "directa: volumen añadido despreciable, como se registró en LAB025–027. liquida: solución que además suma volumen y diluye.",
+  "volumen_solucion_mL": 100.0,
+  "_volumen_solucion_mL": "Solo se usa en la modalidad líquida: volumen que recibe cada reactor.",
+  "_receta": "FDA y SFX por reactor, y su aporte de N, se leen de configs/datos_validacion.json (lab022_024.pulso)."
+}

@@ -1,0 +1,17 @@
+{
+  "temperatura": {
+    "huecos_max_min": 2,
+    "mediana": "20min",
+    "media": "45min"
+  },
+  "co2_ventanas": {
+    "ventana_h": 0.5,
+    "lecturas_min": 30,
+    "hueco_max_h": 0.03333333333333333,
+    "volumen_molar_L_mol": 24.16
+  },
+  "mediana_co2": {
+    "minutos": 20,
+    "hueco_min": 2
+  }
+}

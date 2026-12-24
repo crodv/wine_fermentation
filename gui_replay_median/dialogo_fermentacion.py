@@ -6,16 +6,12 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 import replay
+from dialogo_volumen import CamposNutricion, leer_numero
 from operacion import CONDICIONES
 
 FORMATOS_FECHA = [f"{dia} {hora}" for dia in ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y") for hora in ("%H:%M:%S", "%H:%M")]
 CAMPOS = [("volumen", "Volumen inicial", "L", 1., False), *CONDICIONES]
 HEREDADAS = "media de LAB019–021, no se midió"
-
-
-def leer_numero(texto):
-    """Acepta coma o punto decimal."""
-    return float(texto.strip().replace(",", "."))
 
 
 def leer_fecha(texto):
@@ -30,8 +26,8 @@ def leer_fecha(texto):
 class DialogoFermentacion(tk.Toplevel):
     """Datos de una fermentación. Con `previa` completa una inoculación ya registrada.
 
-    `aceptar(datos)` recibe lote, t0 (None = hora actual), volumen_L e iniciales en
-    g/L, con None en lo que falta. Devuelve un mensaje de error, o vacío si resultó."""
+    `aceptar(datos)` recibe lote, t0 (None = hora actual), volumen_L, iniciales en
+    g/L, con None en lo que falta, y los ajustes de nutrición. Devuelve un mensaje de error, o vacío si resultó."""
 
     def __init__(self, app, fermentador, aceptar, previa=None):
         super().__init__(app)
@@ -83,10 +79,13 @@ class DialogoFermentacion(tk.Toplevel):
         entrada.grid(row=1, column=1, padx=4, pady=(0, 4))
         entrada.bind("<Key>", lambda _e: self.modo.set("manual"))
 
+        self.nutricion = CamposNutricion(caja, previa.nutricion if previa else app.op.nutricion, app.op.receta)
+        self.nutricion.grid(row=10, column=0, columnspan=3, sticky="ew", pady=4)
+
         self.nota = tk.StringVar(value="Si falta alguna condición, se registra t0 y el EKF\nparte cuando la completes.")
-        ttk.Label(caja, textvariable=self.nota, justify="left").grid(row=10, column=0, columnspan=3, sticky="w", pady=4)
+        ttk.Label(caja, textvariable=self.nota, justify="left").grid(row=11, column=0, columnspan=3, sticky="w", pady=4)
         pie = ttk.Frame(caja)
-        pie.grid(row=11, column=0, columnspan=3, sticky="e", pady=(6, 0))
+        pie.grid(row=12, column=0, columnspan=3, sticky="e", pady=(6, 0))
         self.btn_iniciar = ttk.Button(pie, text="Guardar" if previa else "Iniciar", command=self.iniciar)
         self.btn_iniciar.grid(row=0, column=0, padx=4)
         ttk.Button(pie, text="Cancelar", command=self.cerrar).grid(row=0, column=1, padx=4)
@@ -122,7 +121,7 @@ class DialogoFermentacion(tk.Toplevel):
     def copiar(self):
         origen = self._copiables[self.copia.get()]
         self.llenar(origen.volumen_L, origen.iniciales)
-        self.nota.set(f"Condiciones copiadas de {origen.fermentador} ({origen.lote}).\nEl código del lote y t0 no se copian.")
+        self.nota.set(f"Condiciones copiadas de {origen.fermentador} ({origen.lote}).\nEl código del lote, t0 y la nutrición no se copian.")
 
     # ----- leer -----
     def leer(self):
@@ -150,6 +149,10 @@ class DialogoFermentacion(tk.Toplevel):
                 datos["t0"] = replay.a_segundos(leer_fecha(self.textos["t0"].get()))
             except ValueError as e:
                 errores.append(str(e))
+        try:
+            datos["nutricion"] = self.nutricion.leer()
+        except ValueError as e:
+            errores.append(str(e))
         if errores:
             raise ValueError("\n".join(errores))
         return datos

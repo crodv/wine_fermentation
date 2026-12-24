@@ -55,7 +55,7 @@ def _trabajar(entrada, salida, fermentador, configs):
                 elif m["tipo"] == "detener":
                     motor = None
                 elif motor is not None and m["corrida"] == corrida:
-                    for fila in motor.procesar(m["t_h"], m["co2"], m["temperatura"], m["pulsos"]):
+                    for fila in motor.procesar(m["t_h"], m["co2"], m["temperatura"], m["eventos"]):
                         salida.put((fermentador, "cierre", corrida, (fila, json.dumps(motor.estado(), allow_nan=False))))
                         if interrumpido():
                             break
@@ -104,12 +104,12 @@ class GestorEKF:
         self.errores.pop(fermentador, None)
         self.entradas[fermentador].put(dict(tipo="detener"))
 
-    def enviar(self, fermentador, t_h, co2, temperatura, pulsos=()):
-        """`co2` y `temperatura`: pares (segundos desde la inoculación, valores)."""
+    def enviar(self, fermentador, t_h, co2, temperatura, eventos=()):
+        """`co2` y `temperatura`: pares (segundos desde la inoculación, valores). `eventos`: de `balance.ordenar`."""
         cierres = max(0, int(np.floor(t_h / self.ventana_h + 1e-9)))
-        if len(co2[0]) or len(temperatura[0]) or len(pulsos) or cierres > self.enviados[fermentador]:
+        if len(co2[0]) or len(temperatura[0]) or len(eventos) or cierres > self.enviados[fermentador]:
             self.entradas[fermentador].put(dict(tipo="lecturas", corrida=self.corridas[fermentador], t_h=t_h, co2=co2,
-                                                temperatura=temperatura, pulsos=list(pulsos)))
+                                                temperatura=temperatura, eventos=list(eventos)))
             self.enviados[fermentador] = max(cierres, self.enviados[fermentador])
 
     def recoger(self):

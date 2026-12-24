@@ -7,10 +7,13 @@ from pathlib import Path
 
 import pytest
 
-from apoyo import CONFIGS, INICIALES, T0, FuenteSimulada, GestorDirecto
+import balance
+from apoyo import CONFIGS, INICIALES, LIQUIDA, RECETA, T0, FuenteSimulada, GestorDirecto
 from gestor_ekf import GestorEKF
 
 FUENTE = FuenteSimulada()
+EVENTOS = balance.ordenar(2., T0, [balance.extraccion(T0 + 4000, 50.),
+                                   *(balance.nutricion(s, LIQUIDA, RECETA) for s in FUENTE.programadas)])
 INFO = dict(lab="LOTE", inoculacion="2026-11-23 17:12:00", inicio_h=0., horizonte_h=float("inf"), volumen_L=2.,
             iniciales=INICIALES)
 
@@ -19,7 +22,7 @@ def enviar(gestor, f, desde_h, hasta_h):
     desde, hasta = T0 + 3600. * desde_h - (0. if desde_h else 1.), T0 + 3600. * hasta_h
     c, t = FUENTE.co2(f, desde, hasta), FUENTE.temperatura(f, desde, hasta)
     gestor.enviar(f, hasta_h, (c["s"] - T0, c["flow_sccm"]), (t["s"] - T0, t["T"]),
-                  [((s - T0) / 3600., n / 2.) for s, n in FUENTE.nutriciones(f, desde, hasta)])
+                  [e for e in EVENTOS if desde < e["s"] <= hasta])
 
 
 def recoger(gestor, listo, limite=60.):

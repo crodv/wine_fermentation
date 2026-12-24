@@ -5,10 +5,11 @@ Hereda de `EKFEnLinea` sin cambiar ecuaciones. Cada lectura de caudal pasa por
 salida en bloques de 30 min. Es el tratamiento de
 `notebooks/EKF/ekf_mediana_co2_en_linea.source.ipynb`.
 
-El motor solo recibe lecturas y pulsos hasta el cierre que está calculando y
-entrega una fila por cierre, como `replay_mediana.ejecutar`. Por eso el estado
-guardado en un cierre no contiene nada posterior: para reanudar basta volver a
-entregar las lecturas siguientes a ese cierre.
+El motor solo recibe lecturas y eventos de volumen hasta el cierre que está
+calculando y entrega una fila por cierre, como `replay_mediana.ejecutar`. Por eso
+el estado guardado en un cierre no contiene nada posterior: para reanudar basta
+volver a entregar las lecturas siguientes a ese cierre y la lista de eventos. Los
+eventos van numerados y los que ya cambiaron el estado se descartan.
 """
 from __future__ import annotations
 
@@ -54,7 +55,7 @@ class EKFConMediana(EKFEnLinea):
         self._ultima = dict(co2=-np.inf, temperatura=-np.inf)   # hora de la última lectura, s
         vacio = (np.zeros(0), np.zeros(0))
         self._espera = dict(co2=vacio, temperatura=vacio)       # recibidas, posteriores al último cierre
-        self._pulsos_en_espera = []
+        self._eventos_en_espera = []
 
     def _nuevas(self, canal, segundos, valores):
         """Lecturas desde la inoculación, finitas y posteriores a la última usada."""
@@ -75,26 +76,33 @@ class EKFConMediana(EKFEnLinea):
     def agregar_temperatura(self, segundos, temperatura_c):
         super().agregar_temperatura(*self._nuevas("temperatura", segundos, temperatura_c))
 
-    def procesar(self, t_h, co2, temperatura, pulsos=()):
+    def procesar(self, t_h, co2, temperatura, eventos=()):
         """Recibe lo ocurrido hasta `t_h` y entrega un resultado por cada bloque que cierra.
 
-        `pulsos`: pares (hora, g N/L). Lo posterior al último cierre queda en espera."""
+        `eventos`: extracciones y nutriciones de `balance.ordenar`, en orden. Se pueden repetir
+        los ya entregados. Lo posterior al último cierre queda en espera."""
         for canal, (s, x) in dict(co2=co2, temperatura=temperatura).items():
             a, b = self._espera[canal]
             self._espera[canal] = (np.r_[a, np.asarray(s, float)], np.r_[b, np.asarray(x, float)])
-        self._pulsos_en_espera += [(float(t), float(d)) for t, d in pulsos]
+        conocidos = len(self.eventos) + len(self._eventos_en_espera)
+        for e in eventos:
+            if e["numero"] <= conocidos:
+                continue
+            if e["numero"] != conocidos + 1:
+                raise ValueError(f"Falta el evento de volumen número {conocidos + 1}")
+            self._eventos_en_espera.append(e)
+            conocidos += 1
         while True:
             fin = (self.cierres + 1) * self.ajustes.config.ventana_h
             if fin > min(float(t_h), self.horizonte) + 1e-9:
                 return
+            while self._eventos_en_espera and self._eventos_en_espera[0]["t_h"] <= fin:
+                self.agregar_evento(self._eventos_en_espera.pop(0))     # antes que el CO₂: definen su volumen
             for canal, agregar in (("temperatura", self.agregar_temperatura), ("co2", self.agregar_co2)):
                 s, x = self._espera[canal]
                 k = int(np.searchsorted(s, fin * 3600., side="right"))
                 self._espera[canal] = (s[k:], x[k:])
                 agregar(s[:k], x[:k])
-            for t, dosis in [p for p in self._pulsos_en_espera if p[0] <= fin]:
-                self.agregar_pulso(t, dosis)
-            self._pulsos_en_espera = [p for p in self._pulsos_en_espera if p[0] > fin]
             [resultado] = self.avanzar(fin)
             yield self._fila(resultado)
 
@@ -104,7 +112,7 @@ class EKFConMediana(EKFEnLinea):
         numero = {k: float(v) for k, v in estado.items()}
         numero.update(co2_medido=float(ventana["medido"]), co2_predicho=float(ventana["predicho"]),
                       co2_sin_ekf=float(ventana["sin_ekf"]), innovacion=float(ventana["innovacion"]),
-                      S=float(ventana["S"]), NIS=float(ventana["NIS"]),
+                      S=float(ventana["S"]), NIS=float(ventana["NIS"]), volumen_L=float(ventana["volumen"]),
                       segundos_calculo=float(ventana["segundos_calculo"]))
         return dict(cierre=self.cierres, t_h=float(ventana["fin_h"]), lecturas=int(ventana["lecturas"]),
                     valida=int(ventana["valida"]), asimilada=int(ventana["asimilada"]), **numero)
@@ -117,7 +125,7 @@ class EKFConMediana(EKFEnLinea):
             t_h=float(self.t), cierres=self.cierres, ventanas_validas=[bool(x) for x in self.validas],
             media=v.media.tolist(), covarianza=v.P0.tolist(), mapa=v.mapa.tolist(), ruido=v.ruido.tolist(),
             modelo_sin_ekf=dict(z=self.z_modelo.tolist(), emision=float(self.emision_modelo)),
-            pulsos=[[t, d] for t, d in sorted(self.pulsos.items())],
+            eventos=list(self.eventos), azucar_inicial=float(self.prediccion.s0),
             mediana_co2=[[float(t), float(q)] for t, q in self.mediana.historial],
             co2_en_ventana=[x.tolist() for x in self._co2],
             temperatura=dict(segundos=self._temp[0].tolist(), grados=self._temp[1].tolist(),
@@ -131,29 +139,11 @@ class EKFConMediana(EKFEnLinea):
         self.t, self.cierres = float(e["t_h"]), int(e["cierres"])
         self.validas = deque(e["ventanas_validas"], maxlen=self.validas.maxlen)
         self.z_modelo, self.emision_modelo = np.array(e["modelo_sin_ekf"]["z"], float), e["modelo_sin_ekf"]["emision"]
-        self.pulsos = {float(t): float(d) for t, d in e["pulsos"]}
+        self.eventos, self.prediccion.s0 = list(e["eventos"]), float(e["azucar_inicial"])
+        self.aplicados = len(self.eventos)              # el estado se guarda con todos aplicados
         self.mediana.historial = deque((t, q) for t, q in e["mediana_co2"])
         self._co2 = [np.array(x, float) for x in e["co2_en_ventana"]]
         temperatura = e["temperatura"]
         self._temp = [np.array(temperatura[k], float) for k in ("segundos", "grados")]
         self._ultima_temperatura = temperatura["ultima_filtrada"]
         self._ultima = {k: -np.inf if x is None else x for k, x in e["ultima_lectura_s"].items()}
-
-
-class CurvaMediana:
-    """Mediana causal de un lote para dibujarla. Se extiende a medida que avanza el reloj."""
-
-    def __init__(self, fuente, fermentador, t0, mediana):
-        self.fuente, self.fermentador, self.t0 = fuente, fermentador, t0
-        self.filtro = MedianaCausal(mediana.minutos, mediana.hueco_min)
-        self.hasta_s, self.horas, self.valores = t0 - 1., [], []
-
-    def hasta(self, segundo):
-        """(horas del lote, SCCM) con las lecturas hasta `segundo`."""
-        r = self.fuente.co2(self.fermentador, self.hasta_s, segundo)
-        for s, q in zip((r["s"] - self.t0).tolist(), r["flow_sccm"].tolist()):
-            if s >= 0. and np.isfinite(q):
-                self.horas.append(s / 3600.)
-                self.valores.append(self.filtro.leer(s, q))
-        self.hasta_s = max(self.hasta_s, segundo)
-        return np.array(self.horas), np.array(self.valores)

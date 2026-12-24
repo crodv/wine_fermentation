@@ -1,0 +1,12 @@
+{
+  "modalidad": "liquida",
+  "volumen_solucion_mL": 100.0,
+  "parametro_bomba_mL_s": 1.087,
+  "receta": {
+    "sfx_g": 1.0,
+    "sfx_fraccion_yan": 0.1,
+    "fda_g": 0.4,
+    "fda_masa_molar_g_mol": 132.1,
+    "n_masa_molar_g_mol": 14.007
+  }
+}

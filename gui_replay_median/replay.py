@@ -55,8 +55,8 @@ class Reloj:
 class FuenteCSV:
     """Respaldos `backup_global_co2.csv` y `backup_global_temperatura.csv` en memoria.
 
-    `nutriciones`: {fermentador: [(segundo, g de N), ...]}. Los respaldos no las
-    registran; vienen de `lotes_replay.json`.
+    `nutriciones`: {fermentador: [segundo, ...]}, la hora de cada una. Los
+    respaldos no las registran; vienen de `lotes_replay.json`.
     """
 
     COLUMNAS = {
@@ -93,5 +93,5 @@ class FuenteCSV:
         return self._tramo(self._temperatura[fermentador], desde, hasta)
 
     def nutriciones(self, fermentador, desde, hasta):
-        """Nutriciones (segundo, g de N) en (desde, hasta]."""
-        return [(s, n) for s, n in self._nutriciones.get(fermentador, ()) if desde < s <= hasta]
+        """Hora de las nutriciones programadas en (desde, hasta]."""
+        return [s for s in self._nutriciones.get(fermentador, ()) if desde < s <= hasta]

@@ -1,0 +1,35 @@
+{
+  "R": 0.00218,
+  "P0": {
+    "X_sd_min": 0.03,
+    "X_sd_relativa": 0.2,
+    "N_sd": 0.015,
+    "G_var": 12.5,
+    "F_var": 37.5,
+    "GF_cov": -12.5,
+    "E_var": 4.0,
+    "Cd_var": 0.0
+  },
+  "ganancia_incierta": {
+    "sd_ln": 0.3
+  },
+  "ventana_h": 0.5,
+  "ventanas_validas_consecutivas": 2,
+  "paso_prediccion_h": 0.08333333333333333,
+  "k_Q": 17.32963394470172,
+  "diferencias_finitas": {
+    "paso_relativo": 0.0001,
+    "escalas": [
+      0.3,
+      0.25,
+      80.0,
+      80.0,
+      15.0,
+      0.2
+    ]
+  },
+  "tolerancias": {
+    "rtol": 1e-09,
+    "atol": 1e-11
+  }
+}
