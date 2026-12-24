@@ -62,16 +62,16 @@ class DialogoFermentacion(tk.Toplevel):
                 row=i, column=1, sticky="w", padx=(8, 4))
             ttk.Label(caja, text=unidad).grid(row=i, column=2, sticky="w")
 
-        tiempo = ttk.LabelFrame(caja, text="Inoculación (t0)")
-        tiempo.grid(row=9, column=0, columnspan=3, sticky="ew", pady=(10, 4))
+        marco_inoculacion = ttk.LabelFrame(caja, text="Inoculación (t0)")
+        marco_inoculacion.grid(row=9, column=0, columnspan=3, sticky="ew", pady=(10, 4))
         self.modo = tk.StringVar(value="manual" if previa else "ahora")
         self.textos["t0"] = tk.StringVar()
         if not previa:
-            ttk.Radiobutton(tiempo, text="Al presionar «Iniciar»", value="ahora", variable=self.modo).grid(
+            ttk.Radiobutton(marco_inoculacion, text="Al presionar «Iniciar»", value="ahora", variable=self.modo).grid(
                 row=0, column=0, columnspan=2, sticky="w", padx=4)
-        ttk.Radiobutton(tiempo, text="Fecha y hora:", value="manual", variable=self.modo).grid(
+        ttk.Radiobutton(marco_inoculacion, text="Fecha y hora:", value="manual", variable=self.modo).grid(
             row=1, column=0, sticky="w", padx=4, pady=(0, 4))
-        entrada = ttk.Entry(tiempo, textvariable=self.textos["t0"], width=20, justify="center")
+        entrada = ttk.Entry(marco_inoculacion, textvariable=self.textos["t0"], width=20, justify="center")
         entrada.grid(row=1, column=1, padx=4, pady=(0, 4))
         entrada.bind("<Key>", lambda _e: self.modo.set("manual"))
 
