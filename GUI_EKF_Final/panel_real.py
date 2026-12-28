@@ -90,11 +90,15 @@ class PanelReal(base.LightFermenterPanel):
         self.app.fuente.agregar("T", self.name, segundos(), self.t)
         super()._csv_write_row()
 
-    def _apply_nutricion_state(self, should_run):
+    def _apply_nutricion_state(self, should_run, *, programada=False):
         anterior = self._nut_led_on
-        super()._apply_nutricion_state(should_run)
-        if anterior != self._nut_led_on:
-            self.app.cambio_bomba(self, self._nut_led_on)
+        super()._apply_nutricion_state(should_run, programada=programada)
+        # Solo una activación iniciada por el calendario abre una dosis automática.
+        if programada and self._nut_led_on and not anterior:
+            self.app.cambio_bomba(self, True)
+        elif self.name in self.app._pulso_en_curso and (not programada or not self._nut_led_on):
+            # El bombeo manual puede continuar, pero la dosis programada termina aquí.
+            self.app.cambio_bomba(self, False)
 
     def mostrar_fermentacion(self, ferm):
         """Lote, inoculación, volumen y lo que falta por ingresar."""
@@ -221,7 +225,7 @@ class AppReal(base.App):
         escribir_atomico(self._ruta_pulsos, json.dumps(self._pulsos, ensure_ascii=False, indent=2))
 
     def cambio_bomba(self, panel, activa):
-        """Registra la dosis al terminar la activación real. No estima otros Hz."""
+        """Registra una activación programada; calcula la dosis al finalizarla."""
         f = panel.name
         try:
             if activa:
@@ -231,7 +235,7 @@ class AppReal(base.App):
                     return
                 if ferm is None or not ferm.volumen_L:
                     return
-                datos = dict(id=uuid.uuid4().hex, corrida=ferm.corrida, inicio=segundos(),
+                datos = dict(id=uuid.uuid4().hex, corrida=ferm.corrida, inicio=segundos(), origen="calendario",
                              fec=panel.freq_nut.get(), ajustes=dict(ferm.nutricion), estado="activa")
                 self._pulsos[f] = datos
                 self._pulso_en_curso[f] = time.monotonic()
@@ -256,6 +260,10 @@ class AppReal(base.App):
         for f, datos in list(self._pulsos.items()):
             if datos["estado"] != "terminada":
                 continue
+            if datos.get("origen") != "calendario":
+                datos["estado"] = "confirmar"
+                self._guardar_pulsos()
+                continue
             ferm = self.op.actuales[f]
             if ferm is None or ferm.corrida != datos["corrida"]:
                 continue
@@ -274,7 +282,7 @@ class AppReal(base.App):
         if ferm is None or not ferm.volumen_L:
             messagebox.showinfo("Nutrición", "Registra primero el lote y su volumen.", parent=self)
             return
-        if f in self._pulso_en_curso:
+        if any(p.name == f and p._nut_led_on for p in self.ferms):
             messagebox.showinfo("Nutrición", "Espera a que termine la bomba.", parent=self)
             return
         def aceptar(fermentador, ajustes, ahora):

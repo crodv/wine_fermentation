@@ -28,8 +28,8 @@ El modo de prueba utiliza una carpeta de datos independiente. La aplicación rea
 - El gráfico contiene CO₂, biomasa viable, YAN, glucosa, fructosa y etanol, con sus bandas del 95 %. El CO₂ medido es el que entra al EKF.
 - Registrar únicamente las extracciones que se retiran definitivamente. La nutrición líquida añade volumen y diluye todas las concentraciones, incluido Cd, junto con la covarianza.
 - La dosis predeterminada por reactor es 0,4 g de FDA y 1 g de SFX en 100 mL. Modificarla en «Nutrición» cuando cambie la composición de la solución.
-- Programar 92 segundos a 1000 Hz en el calendario existente para entregar aproximadamente 100 mL. La aplicación registra la duración efectiva de la bomba al terminar, calcula el volumen con 1,087 mL/s y escala la masa nominal de nutrientes según la concentración de la solución configurada. El pulso entra al EKF al finalizar la activación.
-- «Registrar dosis» permite introducir la nutrición directa o una dosis aplicada y conocida manualmente. Las activaciones a otra frecuencia o interrumpidas por un corte requieren confirmar la dosis real. En la interfaz aparece «Nutrición por confirmar».
+- Programar 92 segundos a 1000 Hz en el calendario existente para entregar aproximadamente 100 mL. La aplicación registra automáticamente solo los bombeos iniciados por el calendario. Calcula el volumen con 1,087 mL/s y escala la masa nominal de nutrientes según la concentración de la solución configurada. El pulso entra al EKF al terminar la activación programada.
+- La bomba manual puede utilizarse para cebado, limpieza o aplicación manual. En caso de nutrición manual, registrar posteriormente el aporte mediante «Registrar dosis». Si una bomba ya está funcionando manualmente al llegar una hora del calendario, confirmar manualmente la dosis aplicada. Las activaciones programadas a otra frecuencia o interrumpidas por un corte requieren confirmar la dosis real.
 
 ## Respaldos
 

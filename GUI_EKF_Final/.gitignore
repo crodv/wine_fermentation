@@ -1,4 +1,8 @@
-Datos/
-Pruebas/
+/Datos/
+/Pruebas/
+# En Windows, Pruebas y pruebas pueden ser la misma carpeta.
+!/pruebas/
+/pruebas/*
+!/pruebas/test_*.py
 __pycache__/
 *.pyc

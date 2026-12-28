@@ -1329,7 +1329,7 @@ class LightFermenterPanel(ttk.Frame):
         self._update_manual_nut_button()
         tnow = now()
         schedule_active = bool(self.nut_running_until and tnow < self.nut_running_until)
-        self._apply_nutricion_state(schedule_active or self.manual_nut_on)
+        self._apply_nutricion_state(schedule_active or self.manual_nut_on, programada=schedule_active)
 
     # -------------- Calendarios --------------
     def edit_cal_sp(self):
@@ -1380,7 +1380,8 @@ class LightFermenterPanel(ttk.Frame):
             messagebox.showerror("Importar calendario", f"No se pudo importar el archivo.\n{e}")
             return None
 
-    def _apply_nutricion_state(self, should_run: bool):
+    def _apply_nutricion_state(self, should_run: bool, *, programada: bool = False):
+        """Control de la bomba; identifica si el calendario solicita el bombeo."""
         if should_run and not self._nut_led_on:
             self.hw.start_stepper(self.stepper_name, self.freq_nut.get())
         elif not should_run and self._nut_led_on:
@@ -1551,7 +1552,7 @@ class LightFermenterPanel(ttk.Frame):
             schedule_active = True
         else:
             self.nut_running_until = None
-        self._apply_nutricion_state(schedule_active or self.manual_nut_on)
+        self._apply_nutricion_state(schedule_active or self.manual_nut_on, programada=schedule_active)
         self.app._record_nut_sample(self.name, tnow, self._nut_led_on)
 
         if self.hw.sim:
